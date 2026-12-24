@@ -99,6 +99,7 @@ Group:Switch:OR(ON,OFF)   gPresence     "gPresence" <icon_presence>
             
             Group gGarden "Giardino" (gPianoterra) ["Garden"]
                 Group gGardenBlind "Pergotenda" (gGarden) ["Blinds"]
+                Group gGardenSpeaker "Speaker" (gGarden) ["Speaker"]
                    
             Group gGarage "Garage" (gPianoterra) ["Garage"]
                 Group gWaterSensor1 "Sensore acqua" (gGarage) ["Sensor"]

@@ -34,11 +34,12 @@ Switch SCD401_Out2 "Uscita 2 Studio" <output> (gSCD40)
 // SENSORI (Read-only)
 // ------------------------------------------------------------------------------
 
-Number SCD401_AirQuality "Qualità Aria Studio [MAP(airquality.map):%s]" <carbondioxide> (gSCD40, gInfluxdbFast, gOfficeHVAC) ["Measurement", "CO2"]
+Number SCD401_AirQuality "Qualità Aria Studio [MAP(airquality.map):%s]" <carbondioxide> (gSCD40, gInfluxdbFast, gOfficeHVAC) ["Measurement", "AirQuality"]
     { channel="matter:node:79ba0f3e8c:1177191750859777324:7#airquality-airquality" }
 
+
 Number:Dimensionless SCD401_CO2 "CO2 Studio [%.0f ppm]" <carbondioxide> (gSCD40, gInfluxdbFast, gOfficeHVAC) ["Measurement", "CO2"]
-    { channel="matter:node:79ba0f3e8c:1177191750859777324:8#airquality-airquality" } 
+    { unit="ppm", channel="matter:node:79ba0f3e8c:1177191750859777324:8#carbondioxideconcentrationmeasurement-measuredvalue" } 
 
 Number:Temperature SCD401_Temperature "Temperatura Studio [%.1f °C]" <temperature> (gSCD40, gInfluxdbFast, gOfficeHVAC) ["Measurement", "Temperature"]
     { channel="matter:node:79ba0f3e8c:1177191750859777324:9#temperaturemeasurement-measuredvalue" }
@@ -129,11 +130,11 @@ Switch SCD402_Out2 "Uscita 2 Letto" <output> (gSCD40)
 // SENSORI (Read-only)
 // ------------------------------------------------------------------------------   
 
-Number SCD402_AirQuality "Qualità Aria Letto [MAP(airquality.map):%s]" <carbondioxide> (gSCD40, gInfluxdbFast, gBedroom1HVAC) ["Measurement", "CO2"]
+Number SCD402_AirQuality "Qualità Aria Letto [MAP(airquality.map):%s]" <carbondioxide> (gSCD40, gInfluxdbFast, gBedroom1HVAC) ["Measurement", "AirQuality"]
     { channel="matter:node:79ba0f3e8c:17913622935080565141:7#airquality-airquality" }
 
-Number:Dimensionless SCD402_CO2 "CO2 Letto [%.0f ppm]" <carbondioxide> (gSCD40, gInfluxdbFast,gBedroom1HVAC) ["Measurement", "CO2"]
-    { channel="matter:node:79ba0f3e8c:17913622935080565141:8#airquality-airquality" } 
+Number:Dimensionless SCD402_CO2 "CO2 Letto [%.0f ppm]" <carbondioxide> (gSCD40, gInfluxdbFast, gBedroom1HVAC) ["Measurement", "CO2"]
+    { unit="ppm", channel="matter:node:79ba0f3e8c:17913622935080565141:8#carbondioxideconcentrationmeasurement-measuredvalue" } 
 
 Number:Temperature SCD402_Temperature "Temperatura Letto [%.1f °C]" <temperature> (gSCD40, gInfluxdbFast, gBedroom1HVAC) ["Measurement", "Temperature"]
     { channel="matter:node:79ba0f3e8c:17913622935080565141:9#temperaturemeasurement-measuredvalue" }
