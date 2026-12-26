@@ -1,0 +1,226 @@
+import org.openhab.core.model.script.ScriptServiceUtil
+import java.util.Map
+
+// ==============================================================================
+// Sensori CO2 SCD40 (Matter): SCD401 = Studio, SCD402 = Letto
+//
+// Le rules sono comuni: il sensore si ricava dai primi 6 caratteri del nome
+// dell'item che ha scatenato la rule (SCD401 / SCD402).
+//
+// - Altitudine e offset: invio al device 10 s dopo l'ultima modifica, così non
+//   parte ogni singolo passo dello slider; dopo altri 10 s salvataggio in EEPROM.
+// - ASC e Low Power: salvataggio in EEPROM dopo 2 s.
+//
+// Nuovo sensore: creare gli stessi item con il nuovo prefisso, aggiungerlo ai
+// trigger e all'elenco nella rule di avvio.
+// ==============================================================================
+
+// Un timer attivo per sensore (chiave = prefisso)
+val Map<String, Timer> timerInvio       = newHashMap
+val Map<String, Timer> timerSalvataggio = newHashMap
+
+// ------------------------------------------------------------------------------
+// Comandi dalla UI -> valori in attesa di invio
+// ------------------------------------------------------------------------------
+
+rule "SCD40: comando altitudine (metri -> in attesa)"
+when
+    Item SCD401_Altitudine received command or
+    Item SCD402_Altitudine received command
+then
+    val String sensore = triggeringItemName.substring(0, 6)
+    var int meters = (receivedCommand as Number).intValue
+
+    if (meters < 0) {
+        meters = 0
+        logWarn(sensore, "Altitudine negativa ricevuta, impostata a 0m")
+    } else if (meters > 5000) {
+        meters = 5000
+        logWarn(sensore, "Altitudine troppo alta, impostata a 5000m")
+    }
+
+    postUpdate(sensore + "_AltitudePending", meters.toString)
+    postUpdate(sensore + "_LastChangeMillis", now.toInstant.toEpochMilli.toString)
+end
+
+rule "SCD40: comando offset temperatura (°C -> in attesa)"
+when
+    Item SCD401_TempOffset received command or
+    Item SCD402_TempOffset received command
+then
+    val String sensore = triggeringItemName.substring(0, 6)
+    var float celsius = (receivedCommand as Number).floatValue
+
+    if (celsius < 0.0f) {
+        celsius = 0.0f
+        logWarn(sensore, "Offset temperatura negativo, impostato a 0°C")
+    } else if (celsius > 10.0f) {
+        celsius = 10.0f
+        logWarn(sensore, "Offset temperatura troppo alto, impostato a 10°C")
+    }
+
+    postUpdate(sensore + "_TempOffsetPending", celsius.toString)
+    postUpdate(sensore + "_LastChangeMillis", now.toInstant.toEpochMilli.toString)
+end
+
+// ------------------------------------------------------------------------------
+// Invio al device dopo 10 secondi di inattività
+// ------------------------------------------------------------------------------
+
+rule "SCD40: invia valori in attesa dopo 10s"
+when
+    Item SCD401_LastChangeMillis changed or
+    Item SCD402_LastChangeMillis changed
+then
+    val String sensore = triggeringItemName.substring(0, 6)
+
+    timerInvio.get(sensore)?.cancel()
+    timerInvio.put(sensore, createTimer(now.plusSeconds(10), [ |
+        timerInvio.remove(sensore)
+        var boolean inviato = false
+
+        val altitudine = ScriptServiceUtil.getItemRegistry.getItem(sensore + "_AltitudePending").state
+        if (altitudine instanceof Number) {
+            val int meters = (altitudine as Number).intValue
+            val float percentage = (meters * 100.0f / 5000.0f)
+            sendCommand(sensore + "_Altitudine_Raw", percentage.toString)
+            logInfo(sensore, "Altitudine inviata: {}m", meters)
+            inviato = true
+        }
+
+        val offset = ScriptServiceUtil.getItemRegistry.getItem(sensore + "_TempOffsetPending").state
+        if (offset instanceof Number) {
+            val float celsius = (offset as Number).floatValue
+            val float percentage = (celsius * 100.0f / 10.0f)
+            sendCommand(sensore + "_TempOffset_Raw", percentage.toString)
+            logInfo(sensore, "Offset temperatura inviato: {}°C", celsius)
+            inviato = true
+        }
+
+        if (inviato) {
+            postUpdate(sensore + "_SendTimestamp", now.toInstant.toEpochMilli.toString)
+        }
+    ]))
+end
+
+// ------------------------------------------------------------------------------
+// Aggiornamenti dal device -> UI
+// ------------------------------------------------------------------------------
+
+rule "SCD40: aggiorna altitudine (dimmer -> metri)"
+when
+    Item SCD401_Altitudine_Raw changed or
+    Item SCD402_Altitudine_Raw changed
+then
+    val String sensore = triggeringItemName.substring(0, 6)
+    if (!(newState instanceof Number)) {
+        logWarn(sensore, triggeringItemName + " è " + newState + ", ignorato")
+        return;
+    }
+    val int percentage = (newState as Number).intValue
+    val int meters     = (percentage * 5000 / 100)
+    postUpdate(sensore + "_Altitudine", meters.toString)
+end
+
+rule "SCD40: aggiorna offset temperatura (dimmer -> °C)"
+when
+    Item SCD401_TempOffset_Raw changed or
+    Item SCD402_TempOffset_Raw changed
+then
+    val String sensore = triggeringItemName.substring(0, 6)
+    if (!(newState instanceof Number)) {
+        logWarn(sensore, triggeringItemName + " è " + newState + ", ignorato")
+        return;
+    }
+    val int percentage = (newState as Number).intValue
+    val float celsius  = (percentage * 10.0f / 100.0f)
+    postUpdate(sensore + "_TempOffset", celsius.toString)
+end
+
+// ------------------------------------------------------------------------------
+// Avvio: riallinea la UI ai valori del device
+// ------------------------------------------------------------------------------
+
+rule "SCD40: inizializzazione all'avvio"
+when
+    System started
+then
+    // Attendi 5 secondi per dare tempo al binding di popolare gli item
+    createTimer(now.plusSeconds(5), [ |
+        #["SCD401", "SCD402"].forEach[ sensore |
+            val altitudine = ScriptServiceUtil.getItemRegistry.getItem(sensore + "_Altitudine_Raw").state
+            if (altitudine instanceof Number) {
+                val int meters = ((altitudine as Number).intValue * 5000 / 100)
+                postUpdate(sensore + "_Altitudine", meters.toString)
+                logInfo(sensore, "Altitudine inizializzata: {}m", meters)
+            } else {
+                logWarn(sensore, sensore + "_Altitudine_Raw è " + altitudine + " al boot, inizializzazione saltata")
+            }
+
+            val offset = ScriptServiceUtil.getItemRegistry.getItem(sensore + "_TempOffset_Raw").state
+            if (offset instanceof Number) {
+                val float celsius = ((offset as Number).intValue * 10.0f / 100.0f)
+                postUpdate(sensore + "_TempOffset", celsius.toString)
+                logInfo(sensore, "Offset temperatura inizializzato: {}°C", celsius)
+            } else {
+                logWarn(sensore, sensore + "_TempOffset_Raw è " + offset + " al boot, inizializzazione saltata")
+            }
+        ]
+    ])
+end
+
+// ------------------------------------------------------------------------------
+// Salvataggio in EEPROM
+// ------------------------------------------------------------------------------
+
+rule "SCD40: salva in EEPROM 10s dopo l'invio"
+when
+    Item SCD401_SendTimestamp changed or
+    Item SCD402_SendTimestamp changed
+then
+    val String sensore = triggeringItemName.substring(0, 6)
+
+    timerSalvataggio.get(sensore)?.cancel()
+    timerSalvataggio.put(sensore, createTimer(now.plusSeconds(10), [ |
+        timerSalvataggio.remove(sensore)
+        logInfo(sensore, "Auto-salvataggio valori continui in EEPROM")
+        sendCommand(sensore + "_Persist", "ON")
+        createTimer(now.plusSeconds(1), [ | sendCommand(sensore + "_Persist", "OFF") ])
+    ]))
+end
+
+rule "SCD40: salva in EEPROM gli switch ASC e Low Power"
+when
+    Item SCD401_ASC      changed or
+    Item SCD401_LowPower changed or
+    Item SCD402_ASC      changed or
+    Item SCD402_LowPower changed
+then
+    val String sensore = triggeringItemName.substring(0, 6)
+
+    createTimer(now.plusSeconds(2), [ |
+        logInfo(sensore, "Auto-salvataggio switch in EEPROM")
+        sendCommand(sensore + "_Persist", "ON")
+        createTimer(now.plusSeconds(1), [ | sendCommand(sensore + "_Persist", "OFF") ])
+    ])
+end
+
+// ------------------------------------------------------------------------------
+// Monitoraggio CO2
+// ------------------------------------------------------------------------------
+
+rule "SCD40: log CO2 elevata"
+when
+    Item SCD401_CO2 changed or
+    Item SCD402_CO2 changed
+then
+    if (!(newState instanceof Number)) return;
+    val String sensore = triggeringItemName.substring(0, 6)
+    val int co2 = (newState as Number).intValue
+
+    if (co2 > 1000) {
+        logWarn(sensore, "CO2 elevato: {} ppm - Arieggia!", co2)
+    } else if (co2 > 800) {
+        logInfo(sensore, "CO2 moderato: {} ppm", co2)
+    }
+end

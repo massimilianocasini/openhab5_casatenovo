@@ -1,0 +1,115 @@
+// ============================================================================
+// Dispositivi di rete (gruppo gNetwork)
+// Uscita di casa e condizionatori: vedi clima_condizionatori.rules
+// ============================================================================
+var Timer timer_ritardo_nginx = null
+var stato_nginx = 1
+rule "Network case"
+    when
+        Member of gNetwork changed
+    then
+    val host = triggeringItem
+    switch(host.state) {
+        case ON: {
+            //logInfo("Network-case", "Host in ON " + host.name)
+            logInfo("Network case ON", "Valore di host.name: " + host.name + " connesso in rete " )
+            if (host.name != "Alice" && host.name != "Graziella" && host.name != "Massimiliano" && host.name != "Nginx_443") {
+                NotificaTelegram.sendCommand("Host " + host.name + " connesso in rete")
+            }
+            else if (host.name == "Nginx_443") { //Se l'host che è andato ON è nginx spegni il timer_ritardo_nginx
+                    timer_ritardo_nginx?.cancel()
+                    timer_ritardo_nginx = null
+                    logInfo("Network case ON", "NGINX connesso (ON), timer_ritardo_nginx spento")
+                    if (stato_nginx == 0) { //invia l'evento solo se il timer_ritardo_nginx era terminato con esecuzione
+                        NotificaTelegram.sendCommand("Host " + host.name + " connesso in rete")
+                        stato_nginx = 1
+                    }
+            }
+        }
+        case OFF: {
+            logInfo("Network case OFF", "Valore di host.name: " + host.name + " perso dalla rete ")
+            if (host.name != "Alice" && host.name != "Graziella" && host.name != "Massimiliano" && host.name != "Nginx_443") {
+                NotificaTelegram.sendCommand("Host " + host.name + " perso dalla rete!!!!")
+            }
+            else if (host.name == "Nginx_443") {
+                logInfo("Network case OFF", "NGINX perso dalla rete (OFF), Parte timer_ritardo_nginx 30min")
+                if (timer_ritardo_nginx === null) {
+                    timer_ritardo_nginx = createTimer(now.plusMinutes(30), [|
+                    NotificaTelegram.sendCommand("Host " + host.name + " perso dalla rete da oltre 30 minuti!")
+                    stato_nginx = 0
+                    ])
+                }
+            }
+        }
+        default: {
+             logInfo("Network case DEFAULT", "Caso default - item: " + host.name + " stato: " + host.state)
+        }
+    }
+end
+
+// ============================================================================
+// Dispositivi MQTT (gruppo gMQTT)
+// ============================================================================
+rule "MQTT stato device case"
+    when
+        Member of gMQTT changed
+    then
+    val host = triggeringItem
+    switch(host.state) {
+        case ON: {
+            //logInfo("Network-case", "Host in ON " + host.name)
+            logInfo("MQTT stato device case ON", "Valore di host.name: " + host.name + " (Tipo: " + host.name.getClass() + ")")
+            {
+                NotificaTelegram.sendCommand("Host " + host.name + " ONLINE")
+            }
+        }
+        case OFF: {
+            logInfo("MQTT stato device case OFF", "Valore di host.name: " + host.name + " (Tipo: " + host.name.getClass() + ")")
+            {
+                NotificaTelegram.sendCommand("Host " + host.name + " OFFLINE !!!")
+            }
+        }
+    }
+end
+
+// ============================================================================
+// Avviso Telegram quando il controller Z-Wave o un nodo passa da ONLINE a OFFLINE.
+//
+// - Se manca la 220V (Prodino0_optoIn2 = 1) non avvisa: ci pensa sicurezza_antifurto.rules.
+// - Se cade il controller, i nodi vanno OFFLINE con dettaglio BRIDGE_OFFLINE:
+//   si manda un solo messaggio (quello del controller) e non uno per nodo.
+//
+// Nuovo nodo o nuovo controller: aggiornare l'elenco dei trigger.
+// ============================================================================
+rule "Z-Wave - nodo o controller offline"
+when
+    Thing "zwave:serial_zstick:1f2db33fb0" changed from ONLINE to OFFLINE or
+    Thing "zwave:device:1f2db33fb0:node2" changed from ONLINE to OFFLINE or
+    Thing "zwave:device:1f2db33fb0:node3" changed from ONLINE to OFFLINE or
+    Thing "zwave:device:1f2db33fb0:node4" changed from ONLINE to OFFLINE or
+    Thing "zwave:device:1f2db33fb0:node6" changed from ONLINE to OFFLINE or
+    Thing "zwave:device:1f2db33fb0:node7" changed from ONLINE to OFFLINE or
+    Thing "zwave:device:1f2db33fb0:node8" changed from ONLINE to OFFLINE or
+    Thing "zwave:device:1f2db33fb0:node10" changed from ONLINE to OFFLINE or
+    Thing "zwave:device:1f2db33fb0:node11" changed from ONLINE to OFFLINE or
+    Thing "zwave:device:1f2db33fb0:node12" changed from ONLINE to OFFLINE or
+    Thing "zwave:device:1f2db33fb0:node13" changed from ONLINE to OFFLINE or
+    Thing "zwave:device:1f2db33fb0:node14" changed from ONLINE to OFFLINE or
+    Thing "zwave:device:1f2db33fb0:node15" changed from ONLINE to OFFLINE or
+    Thing "zwave:device:1f2db33fb0:node16" changed from ONLINE to OFFLINE
+then
+    val String uid = triggeringThing.toString
+    val info = getThingStatusInfo(uid)
+    val String dettaglio = if (info !== null) info.getStatusDetail().toString() else "NONE"
+
+    if (dettaglio == "BRIDGE_OFFLINE") return;
+
+    logWarn("zwave", "Thing " + uid + " OFFLINE (" + dettaglio + ")")
+
+    if (Prodino0_optoIn2.state instanceof Number && (Prodino0_optoIn2.state as Number).intValue == 1) {
+        logInfo("zwave", "Manca la 220V, nessuna notifica per " + uid)
+        return;
+    }
+
+    NotificaTelegram.sendCommand("Z-Wave OFFLINE: " + uid + " (" + dettaglio + ")")
+end

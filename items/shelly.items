@@ -34,7 +34,7 @@ Switch Presa1GarageSwitch "Presa Garage 1" (gGaragePowerOut) ["Switch"] {channel
 Number:Dimensionless Presa1GarageSignal "Presa Garage 1 Segnale" (gGaragePowerOut) ["Measurement", "Level"] {channel="shelly:shelly1mini:5432046b4d7c:device#wifiSignal"}
 Number:Temperature Presa1GarageTemperature "Presa Garage 1 Temperatura" (gGaragePowerOut) ["Measurement", "Temperature"] {channel="shelly:shelly1mini:5432046b4d7c:device#internalTemp"}
 
-// Automazione tapparelle (tapparelle.rules), persistiti su mapdb
+// Automazione tapparelle (aperture_tapparelle.rules), persistiti su mapdb
 String vFaseTapparelle                      "Fase tapparelle [%s]" (gMapDb)
 Switch vTapparellaLettoOverrideManuale      "Override manuale Tapparella Letto" (gMapDb)
 Switch vTapparellaStudioOverrideManuale     "Override manuale Tapparella Studio" (gMapDb)

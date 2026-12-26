@@ -94,3 +94,34 @@ then
      gEqCondMode.sendCommand("DEHUMIDIFIER")
  }
 end
+
+// ============================================================================
+// Spegnimento quando qualcuno esce la mattina (il telefono sparisce dalla rete)
+// ============================================================================
+rule "Condizionatori - Graziella esce la mattina: spegni soggiorno e letto"
+when
+    Item Graziella changed to OFF
+then
+    if (now.hour >= 6 && now.hour <= 9 && DaikinACUnit_Mode_Soggiorno.state == "HEAT" && (DaikinACUnit_Power_Soggiorno.state == ON || DaikinACUnit_Power_Letto.state == ON) && (!isBankHoliday && !isWeekend)) {
+        DaikinACUnit_Power_Soggiorno.sendCommand(OFF)
+        DaikinACUnit_Power_Letto.sendCommand(OFF)
+        logInfo("Clima uscita casa", "Cond Soggiorno e Letto Spento perchè Graziella è uscita, il modo è HEAT e siamo tra le 7 e le 9 e non è festa e non è fine settimana")
+    } else {
+        logInfo("Clima uscita casa", "Graziella uscita ma condizioni non soddisfatte")
+        logInfo("Clima uscita casa", "Ora: " + now.hour + " | Modo: " + DaikinACUnit_Mode_Soggiorno.state + " | Festa: " + isBankHoliday + " | Weekend: " + isWeekend)
+        }
+end
+
+rule "Condizionatori - Alice esce la mattina: spegni cameretta e studio"
+when
+    Item Alice changed to OFF
+then
+    if (now.hour >= 6 && now.hour <= 9 && DaikinACUnit_Mode_Cameretta.state == "HEAT" && DaikinACUnit_Power_Cameretta.state == ON && (!isBankHoliday && !isWeekend )) {
+        DaikinACUnit_Power_Cameretta.sendCommand(OFF)
+        DaikinACUnit_Power_Studio.sendCommand(OFF)
+        logInfo("Clima uscita casa", "Cond Cameretta Spento perchè Alice è assente, il modo è HEAT e siamo tra le 7 e le 9 e non è festa e non è fine settimana")            
+    }  else {
+        logInfo("Clima uscita casa", "Alice è uscita ma condizioni non soddisfatte")
+        logInfo("Clima uscita casa", "Ora: " + now.hour + " | Modo: " + DaikinACUnit_Mode_Cameretta.state + " | Festa: " + isBankHoliday + " | Weekend: " + isWeekend)
+    }
+end

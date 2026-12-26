@@ -1,0 +1,59 @@
+// ============================================================================
+// Item virtuali, senza binding.
+// Quelli legati a un dispositivo (fasi e override di tapparelle e tenda,
+// energia wallbox, valori SCD40...) restano nel file del dispositivo.
+// ============================================================================
+
+// --- Notifiche ---
+
+// Messaggio da inviare su Telegram: basta un sendCommand del testo,
+// l'invio lo fa la rule in sistema_notifiche.rules
+String NotificaTelegram "Notifica Telegram" { autoupdate="false" }
+
+// --- Scene, presenza e comandi generali ---
+Number Scena "Scena" { synonyms="Condizionatore", ga="Scene" }
+//Number Modalita
+
+Group:Switch:AND(OFF,ON) gPresence_Sensors <presence> // all presence sensors belong to this group
+Switch Presence "Someone is Present" <presence> // master presence switch, represents to the rest of OH where someone is home
+Switch Presence_Timer { expire="15m,command=OFF" } // anti-flapping timer
+Switch Presence_Auto <switch>  //Presenza automatica o manuale
+Switch VoglioDormire <switch>
+String Tapparelle  <switch>
+Switch TimerPresa1Soggiorno "Attiva timer presa 1" <switch> (gLivingroomPowerOutlet, gMapDb) ["Switch"]
+Switch TimerPresa1Garage "Attiva timer presa 1" <switch> (gGaragePowerOut, gMapDb) ["Switch"]
+
+// --- Riscaldamento ---
+Number Riscaldamento_Modo    "Modo riscaldamento"  (gMapDb, gCorridor, thermostatGroup) 	{ ga="thermostatMode" } //Riscaldamento automatico (1) o manuale (3) o disabilitato (2)
+Number Riscaldamento_Man_SP "SetPoint Manuale [%.1f °C]" <temperature>  (gMapDb, gCorridor)  //SetPoint manuale riscaldamento
+Number Riscaldamento_Auto_SP "SetPoint Auto [%.1f °C]" <temperature> (gMapDb, gCorridor, thermostatGroup) {ga="thermostatTemperatureSetpoint" [roomHint="Corridoio"]}
+Number Riscaldamento_HvAC "Riscadamento GAS/GAS+ENE" <switch> (gCorridor) {stateDescription="" [options="0=GAS ONLY, 1=GAS+ENE"]} //Riscaldamento con o senza condizionatori
+DateTime RiscaldamentoStart
+Number Riscaldamento_AwayTimer "Away Timer per Riscaldamento"
+Switch Away_check "Controllo se away è attivo"
+
+// --- HVAC (condizionatori inverno/estate) ---
+Number HvACMode  "HVAC Inverno/Estate"    <temperature>  (gMapDb, gCorridor)
+String HvACWinterMode    "HVAC Modo condizionamento Invernale"    <temperature>  (gMapDb, gCorridor) 	//Condizionamento automatico o manuale o disabilitato
+String HvACSummerMode    "HVAC Modo condizionamento Estate"    <temperature>  (gMapDb, gCorridor) 
+Number:Temperature HvACSetPointWinterAuto "HVAC SetPoint automatico Invernale" <temperature>
+Number:Temperature HvACSetPointWinterManual "HVAC SetPoint manuale Invernale" <temperature>
+Number:Temperature HvACSetPointSummerAuto "HVAC SetPoint automatico Estate" <temperature>
+Number:Temperature HvACSetPointSummerManual "HVAC SetPoint manuale Estate" <temperature>
+
+// --- Timer spegnimento condizionatori ---
+Switch DaikinACUnit_ac_timer_on_off_Studio "Timer ON/OFF spegnimento condizionamento Studio"
+Number DaikinACUnit_ac_timer_Studio "Timer contatore condizionamento Studio"
+Switch DaikinACUnit_ac_timer_on_off_Soggiorno "Timer ON/OFF spegnimento condizionamento Soggiorno"
+Number DaikinACUnit_ac_timer_Soggiorno "Timer contatore condizionamento Soggiorno"
+Switch DaikinACUnit_ac_timer_on_off_Cameretta "Timer ON/OFF spegnimento condizionamento Cameretta"
+Number DaikinACUnit_ac_timer_Cameretta "Timer contatore condizionamento Cameretta"
+Switch DaikinACUnit_ac_timer_on_off_Letto "Timer ON/OFF spegnimento condizionamento Letto"
+Number DaikinACUnit_ac_timer_Letto "Timer contatore condizionamento Letto"
+
+// --- Test ---
+Switch Test "Pulsante per test" 
+
+Number PressioneArteriosaMinima "[%.1f]" (gSpeedtest)
+Number PressioneArteriosaMassima "[%.1f]" (gSpeedtest)
+Number Pulsazioni "[%.1f]" (gSpeedtest)

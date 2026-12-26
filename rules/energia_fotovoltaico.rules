@@ -37,7 +37,7 @@ then
 end
 
 
-// L'allarme di superamento del contratto è in prelievo.rules, insieme alla regolazione della wallbox
+// L'allarme di superamento del contratto è in energia_prelievo.rules, insieme alla regolazione della wallbox
 
 rule "Calcolo potenza assorbita dalla casa"
 // M_Total_Real_Power_Value è lo scambio misurato dal contatore SolarEdge sul punto di consegna

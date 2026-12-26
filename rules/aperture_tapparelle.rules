@@ -156,12 +156,11 @@ when
     Item Prodino0_optoIn0 changed
 then
     if (!(newState instanceof Number)) return;
-    val telegramActions = getActions("telegram", "telegram:telegramBot:casatenovo")
     val boolean giorno = vFaseTapparelle.state.toString == "GIORNO"
 
     if ((newState as Number).intValue == 1) {
         logInfo("Antifurto", "Antifurto INSERITO")
-        if (telegramActions !== null) telegramActions.sendTelegram("Antifurto INSerito!")
+        NotificaTelegram.sendCommand("Antifurto INSerito!")
         sendNotification("massimiliano.casini@gmail.com", "Antifurto INSerito")
 
         if (timerInserimento === null) {
@@ -187,7 +186,7 @@ then
             if (mode.state.toString == "HEAT" && power.state == ON) {
                 sendCommand(power.name, "OFF")
                 logInfo("Antifurto", "Condizionatore " + stanza + " spento")
-                if (telegramActions !== null) telegramActions.sendTelegram("Condizionatore " + stanza + " spento")
+                NotificaTelegram.sendCommand("Condizionatore " + stanza + " spento")
             }
         ]
 
@@ -200,7 +199,7 @@ then
         }
     } else {
         logInfo("Antifurto", "Antifurto DISINSERITO")
-        if (telegramActions !== null) telegramActions.sendTelegram("Antifurto DISInserito!")
+        NotificaTelegram.sendCommand("Antifurto DISInserito!")
         sendNotification("massimiliano.casini@gmail.com", "Antifurto DISInserito")
 
         if (timerInserimento !== null) {
@@ -275,4 +274,39 @@ then
     } else if (arresto) {
         obiettivoAuto.remove("Tenda")
     }
+end
+
+// ============================================================================
+// Comando generale: item Tapparelle = UP / DOWN / STOP per tutte
+// ============================================================================
+rule "Switch per chiudere aprire o fermare tapparelle"
+when 
+    Item Tapparelle received command
+then
+switch(receivedCommand.toString.toUpperCase) {
+    case "DOWN" : {
+        logInfo("System", "Chudi Tapparelle" )
+        TapparellaLetto.sendCommand(DOWN)
+        TapparellaStudio.sendCommand(DOWN)
+        TapparellaSoggiorno.sendCommand(DOWN)
+        TapparellaCameretta.sendCommand(DOWN)
+    }
+    case "UP" : {
+        logInfo("System", "Apri Tapparelle" )
+        TapparellaLetto.sendCommand(UP)
+        TapparellaStudio.sendCommand(UP)
+        TapparellaSoggiorno.sendCommand(UP)
+        TapparellaCameretta.sendCommand(UP)  
+    }
+    case "STOP" : {
+        logInfo("System", "STOP Tapparelle" )
+        TapparellaLetto.sendCommand(STOP)
+        TapparellaStudio.sendCommand(STOP)
+        TapparellaSoggiorno.sendCommand(STOP)
+        TapparellaCameretta.sendCommand(STOP)  
+    }
+    default: {
+
+    }
+}
 end

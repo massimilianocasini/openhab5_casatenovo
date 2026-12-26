@@ -23,10 +23,7 @@ if (host.state==ON) {
             pushoverActions.cancelPriorityMessage(receipt)
             receipt = null
         }
-        val telegramAction = getActions("telegram","telegram:telegramBot:casatenovo")
-        if (telegramAction !== null) {
-          telegramAction.sendTelegram("Rilevata acqua sensore " + host.name)
-        }
+        NotificaTelegram.sendCommand("Rilevata acqua sensore " + host.name)
         ElettrovalvolaAcqua.sendCommand(ON)
         logInfo("WaterSensor", "Elettrovalvola ON")
     }

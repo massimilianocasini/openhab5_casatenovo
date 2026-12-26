@@ -1,4 +1,4 @@
-// Inserimento/disinserimento antifurto e relativa gestione tapparelle: vedi tapparelle.rules
+// Inserimento/disinserimento antifurto e relativa gestione tapparelle: vedi aperture_tapparelle.rules
 var alarmcount = 0 //Conteggio numero di allarmi
 var String receiptRete = null
 var String receiptAllarme = null
@@ -8,23 +8,18 @@ when
     Item Prodino0_optoIn1 changed
 then
   val pushoverActions = getActions("pushover", "pushover:pushover-account:account")
-  val telegramActions = getActions("telegram","telegram:telegramBot:casatenovo")
  
   if((Prodino0_optoIn1.state as Number) == 1) { 
     alarmcount = 1
     receiptAllarme = pushoverActions.sendPriorityMessage("Allarme antifurto", "openhab3", 2)
-    if (telegramActions !== null) {
-      telegramActions.sendTelegram("Allarme antifurto")
-    }
+    NotificaTelegram.sendCommand("Allarme antifurto")
     sendNotification("massimiliano.casini@gmail.com", "Antifurto Allarme")
 
   }
   else if ((Prodino0_optoIn1.state as Number) == 0) {
     if (alarmcount == 1) {
         pushoverActions.sendMessage("FINE Allarme antifurto", "openhab3")
-        if (telegramActions !== null) {
-          telegramActions.sendTelegram("FINE Allarme antifurto")
-        }
+        NotificaTelegram.sendCommand("FINE Allarme antifurto")
         alarmcount = 0
     }
     // Cancella il messaggio priority SOLO quando l'allarme finisce
@@ -46,20 +41,15 @@ then
     return;
   }
   val pushoverActions = getActions("pushover", "pushover:pushover-account:account")
-  val telegramActions = getActions("telegram","telegram:telegramBot:casatenovo")
   if ((Prodino0_optoIn2.state as Number) == 1) {      // Mancanza 220V
         logInfo("Rule Alarm", "Mancanza 220V rilevata") 
         receiptRete = pushoverActions.sendPriorityMessage("Mancanza 220V", "openhab3", 2)
         sendNotification("massimiliano.casini@gmail.com", "Mancanza rete 220V")
-        if (telegramActions !== null) {
-          telegramActions.sendTelegram("Mancanza 220V")
-        }
+        NotificaTelegram.sendCommand("Mancanza 220V")
     }
   else if ((Prodino0_optoIn2.state as Number) == 0) { // Ripristino 220V
         logInfo("Rule Alarm", "Ripristino 220V")  
-        if (telegramActions !== null) {
-          telegramActions.sendTelegram("Ripristino 220V")
-        }
+        NotificaTelegram.sendCommand("Ripristino 220V")
         pushoverActions.sendMessage("Ripristino 220V", "openhab3")
         sendNotification("massimiliano.casini@gmail.com", "Ripristino rete 220V")
         // Cancella il messaggio priority SOLO quando l'allarme finisce

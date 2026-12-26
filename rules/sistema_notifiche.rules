@@ -1,0 +1,20 @@
+// ============================================================================
+// Unico punto di invio dei messaggi Telegram.
+//
+// Dalle altre rules:  NotificaTelegram.sendCommand("testo")
+// Il testo è inviato così com'è: il carattere % non va raddoppiato.
+// ============================================================================
+rule "Notifiche - invia su Telegram"
+when
+    Item NotificaTelegram received command
+then
+    val String testo = receivedCommand.toString
+    val telegramActions = getActions("telegram", "telegram:telegramBot:casatenovo")
+    if (telegramActions === null) {
+        logWarn("notifiche", "Bot Telegram non disponibile, messaggio perso: {}", testo)
+        return;
+    }
+    val inviato = telegramActions.sendTelegram("%s", testo)
+    if (inviato) logInfo("notifiche", "Telegram inviato: {}", testo)
+    else logWarn("notifiche", "Invio Telegram fallito: {}", testo)
+end
