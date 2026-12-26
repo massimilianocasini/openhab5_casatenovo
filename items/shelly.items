@@ -32,7 +32,7 @@ Dimmer TapparellaCamerettaPosition "Tapparella Cameretta posizione" (gBedroom2Bl
 
 Switch Presa1GarageSwitch "Presa Garage 1" (gGaragePowerOut) ["Switch"] {channel="shelly:shelly1mini:5432046b4d7c:relay#output"}
 Number:Dimensionless Presa1GarageSignal "Presa Garage 1 Segnale" (gGaragePowerOut) ["Measurement", "Level"] {channel="shelly:shelly1mini:5432046b4d7c:device#wifiSignal"}
-Number:Temperature Presa1GarageTemperature "Presa Garage 1 Temperatura" (gGaragePowerOut) ["Measurement", "Temperature"] {channel="shelly:shelly1mini:5432046b4d7c:device#internalTemp"}
+//Number:Temperature Presa1GarageTemperature "Presa Garage 1 Temperatura" (gGaragePowerOut) ["Measurement", "Temperature"] {channel="shelly:shelly1mini:5432046b4d7c:device#internalTemp"}
 
 // Automazione tapparelle (aperture_tapparelle.rules), persistiti su mapdb
 String vFaseTapparelle                      "Fase tapparelle [%s]" (gMapDb)
