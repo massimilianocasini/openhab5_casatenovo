@@ -1,210 +1,44 @@
-rule "zwave:device:77c679d29e:node2"
-when Thing "zwave:device:77c679d29e:node2" changed
-// to “OFFLINE (COMMUNICATION_ERROR)“
+// ============================================================================
+// Avviso Telegram quando il controller Z-Wave o un nodo passa da ONLINE a OFFLINE.
+//
+// - Se manca la 220V (Prodino0_optoIn2 = 1) non avvisa: ci pensa alarm.rules.
+// - Se cade il controller, i nodi vanno OFFLINE con dettaglio BRIDGE_OFFLINE:
+//   si manda un solo messaggio (quello del controller) e non uno per nodo.
+//
+// Nuovo nodo o nuovo controller: aggiornare l'elenco dei trigger.
+// ============================================================================
+rule "Z-Wave - nodo o controller offline"
+when
+    Thing "zwave:serial_zstick:1f2db33fb0" changed from ONLINE to OFFLINE or
+    Thing "zwave:device:1f2db33fb0:node2" changed from ONLINE to OFFLINE or
+    Thing "zwave:device:1f2db33fb0:node3" changed from ONLINE to OFFLINE or
+    Thing "zwave:device:1f2db33fb0:node4" changed from ONLINE to OFFLINE or
+    Thing "zwave:device:1f2db33fb0:node6" changed from ONLINE to OFFLINE or
+    Thing "zwave:device:1f2db33fb0:node7" changed from ONLINE to OFFLINE or
+    Thing "zwave:device:1f2db33fb0:node8" changed from ONLINE to OFFLINE or
+    Thing "zwave:device:1f2db33fb0:node10" changed from ONLINE to OFFLINE or
+    Thing "zwave:device:1f2db33fb0:node11" changed from ONLINE to OFFLINE or
+    Thing "zwave:device:1f2db33fb0:node12" changed from ONLINE to OFFLINE or
+    Thing "zwave:device:1f2db33fb0:node13" changed from ONLINE to OFFLINE or
+    Thing "zwave:device:1f2db33fb0:node14" changed from ONLINE to OFFLINE or
+    Thing "zwave:device:1f2db33fb0:node15" changed from ONLINE to OFFLINE or
+    Thing "zwave:device:1f2db33fb0:node16" changed from ONLINE to OFFLINE
 then
-val String thingUID = "zwave:device:77c679d29e:node2"
-var thingStatusInfo = getThingStatusInfo(thingUID)
-// && (thingStatusInfo.getStatus().toString() == "ONLINE")) {
-    if (thingStatusInfo.getStatus().toString() != "ONLINE" && Prodino0_optoIn2.state == "220VOK")  {
-        val telegramAction = getActions("telegram","telegram:telegramBot:casatenovo")
-        if (telegramAction !== null) {
-          telegramAction.sendTelegram(thingUID + " " + thingStatusInfo.getStatus().toString())
-        }
-        logError("", "Thing status: " + thingUID + " " + thingStatusInfo.getStatus().toString() )
-    } return
-end
+    val String uid = triggeringThing.toString
+    val info = getThingStatusInfo(uid)
+    val String dettaglio = if (info !== null) info.getStatusDetail().toString() else "NONE"
 
-rule "zwave:device:77c679d29e:node3"
-when Thing "zwave:device:77c679d29e:node3" changed
-// to “OFFLINE (COMMUNICATION_ERROR)“
-then
-val String thingUID = "zwave:device:77c679d29e:node3"
-var thingStatusInfo = getThingStatusInfo(thingUID)
-// && (thingStatusInfo.getStatus().toString() == "ONLINE")) {
-    if (thingStatusInfo.getStatus().toString() != "ONLINE" && Prodino0_optoIn2.state == "220VOK") {
-        val telegramAction = getActions("telegram","telegram:telegramBot:casatenovo")
-        if (telegramAction !== null) {
-          telegramAction.sendTelegram(thingUID + " " + thingStatusInfo.getStatus().toString())
-        }
-        logError("", "Thing status: " + thingUID + " " + thingStatusInfo.getStatus().toString() )
-    } return
-end
+    if (dettaglio == "BRIDGE_OFFLINE") return;
 
-rule "zwave:device:77c679d29e:node4"
-when Thing "zwave:device:77c679d29e:node4" changed
-// to “OFFLINE (COMMUNICATION_ERROR)“
-then
-val String thingUID = "zwave:device:77c679d29e:node4"
-var thingStatusInfo = getThingStatusInfo(thingUID)
-// && (thingStatusInfo.getStatus().toString() == "ONLINE")) {
-    if (thingStatusInfo.getStatus().toString() != "ONLINE" && Prodino0_optoIn2.state == "220VOK") {
-        val telegramAction = getActions("telegram","telegram:telegramBot:casatenovo")
-        if (telegramAction !== null) {
-          telegramAction.sendTelegram(thingUID + " " + thingStatusInfo.getStatus().toString())
-        }
-        logError("", "Thing status: " + thingUID + " " + thingStatusInfo.getStatus().toString() )
-    } return
-end
+    logWarn("zwave", "Thing " + uid + " OFFLINE (" + dettaglio + ")")
 
-rule "zwave:device:77c679d29e:node6"
-when Thing "zwave:device:77c679d29e:node6" changed
-// to “OFFLINE (COMMUNICATION_ERROR)“
-then
-val String thingUID = "zwave:device:77c679d29e:node6"
-var thingStatusInfo = getThingStatusInfo(thingUID)
-// && (thingStatusInfo.getStatus().toString() == "ONLINE")) {
-    if (thingStatusInfo.getStatus().toString() != "ONLINE" && Prodino0_optoIn2.state == "220VOK") {
-        val telegramAction = getActions("telegram","telegram:telegramBot:casatenovo")
-        if (telegramAction !== null) {
-          telegramAction.sendTelegram(thingUID + " " + thingStatusInfo.getStatus().toString())
-        }
-        logError("", "Thing status: " + thingUID + " " + thingStatusInfo.getStatus().toString() )
-    } return
-end
+    if (Prodino0_optoIn2.state instanceof Number && (Prodino0_optoIn2.state as Number).intValue == 1) {
+        logInfo("zwave", "Manca la 220V, nessuna notifica per " + uid)
+        return;
+    }
 
-rule "zwave:device:77c679d29e:node7"
-when Thing "zwave:device:77c679d29e:node7" changed
-// to “OFFLINE (COMMUNICATION_ERROR)“
-then
-val String thingUID = "zwave:device:77c679d29e:node7"
-var thingStatusInfo = getThingStatusInfo(thingUID)
-// && (thingStatusInfo.getStatus().toString() == "ONLINE")) {
-    if (thingStatusInfo.getStatus().toString() != "ONLINE" && Prodino0_optoIn2.state == "220VOK") {
-        val telegramAction = getActions("telegram","telegram:telegramBot:casatenovo")
-        if (telegramAction !== null) {
-          telegramAction.sendTelegram(thingUID + " " + thingStatusInfo.getStatus().toString())
-        }
-        logError("", "Thing status: " + thingUID + " " + thingStatusInfo.getStatus().toString() )
-    } return
-end
-
-
-
-rule "zwave:device:77c679d29e:node8"
-when Thing "zwave:device:77c679d29e:node8" changed
-// to “OFFLINE (COMMUNICATION_ERROR)“
-then
-val String thingUID = "zwave:device:77c679d29e:node8"
-var thingStatusInfo = getThingStatusInfo(thingUID)
-// && (thingStatusInfo.getStatus().toString() == "ONLINE")) {
-    if (thingStatusInfo.getStatus().toString() != "ONLINE" && Prodino0_optoIn2.state == "220VOK") {
-        val telegramAction = getActions("telegram","telegram:telegramBot:casatenovo")
-        if (telegramAction !== null) {
-          telegramAction.sendTelegram(thingUID + " " + thingStatusInfo.getStatus().toString())
-        }
-        logError("", "Thing status: " + thingUID + " " + thingStatusInfo.getStatus().toString() )
-    } return
-end
-
-
-rule "zwave:device:77c679d29e:node10"
-when Thing "zwave:device:77c679d29e:node10" changed
-// to “OFFLINE (COMMUNICATION_ERROR)“
-then
-val String thingUID = "zwave:device:77c679d29e:node10"
-var thingStatusInfo = getThingStatusInfo(thingUID)
-// && (thingStatusInfo.getStatus().toString() == "ONLINE")) {
-    if (thingStatusInfo.getStatus().toString() != "ONLINE" && Prodino0_optoIn2.state == "220VOK") {
-        val telegramAction = getActions("telegram","telegram:telegramBot:casatenovo")
-        if (telegramAction !== null) {
-          telegramAction.sendTelegram(thingUID + " " + thingStatusInfo.getStatus().toString())
-        }
-        logError("", "Thing status: " + thingUID + " " + thingStatusInfo.getStatus().toString() )
-    } return
-end
-
-rule "zwave:device:77c679d29e:node11"
-when Thing "zwave:device:77c679d29e:node11" changed
-// to “OFFLINE (COMMUNICATION_ERROR)“
-then
-val String thingUID = "zwave:device:77c679d29e:node11"
-var thingStatusInfo = getThingStatusInfo(thingUID)
-// && (thingStatusInfo.getStatus().toString() == "ONLINE")) {
-    if (thingStatusInfo.getStatus().toString() != "ONLINE" && Prodino0_optoIn2.state == "220VOK") {
-        val telegramAction = getActions("telegram","telegram:telegramBot:casatenovo")
-        if (telegramAction !== null) {
-          telegramAction.sendTelegram(thingUID + " " + thingStatusInfo.getStatus().toString())
-        }
-        logError("", "Thing status: " + thingUID + " " + thingStatusInfo.getStatus().toString() )
-    } return
-end
-
-rule "zwave:device:77c679d29e:node12"
-when Thing "zwave:device:77c679d29e:node12" changed
-// to “OFFLINE (COMMUNICATION_ERROR)“
-then
-val String thingUID = "zwave:device:77c679d29e:node12"
-var thingStatusInfo = getThingStatusInfo(thingUID)
-// && (thingStatusInfo.getStatus().toString() == "ONLINE")) {
-    if (thingStatusInfo.getStatus().toString() != "ONLINE" && Prodino0_optoIn2.state == "220VOK") {
-        val telegramAction = getActions("telegram","telegram:telegramBot:casatenovo")
-        if (telegramAction !== null) {
-          telegramAction.sendTelegram(thingUID + " " + thingStatusInfo.getStatus().toString())
-        }
-        logError("", "Thing status: " + thingUID + " " + thingStatusInfo.getStatus().toString() )
-    } return
-end
-
-rule "zwave:device:77c679d29e:node13"
-when Thing "zwave:device:77c679d29e:node13" changed
-// to “OFFLINE (COMMUNICATION_ERROR)“
-then
-val String thingUID = "zwave:device:77c679d29e:node13"
-var thingStatusInfo = getThingStatusInfo(thingUID)
-// && (thingStatusInfo.getStatus().toString() == "ONLINE")) {
-    if (thingStatusInfo.getStatus().toString() != "ONLINE" && Prodino0_optoIn2.state == "220VOK") {
-        val telegramAction = getActions("telegram","telegram:telegramBot:casatenovo")
-        if (telegramAction !== null) {
-          telegramAction.sendTelegram(thingUID + " " + thingStatusInfo.getStatus().toString())
-        }
-        logError("", "Thing status: " + thingUID + " " + thingStatusInfo.getStatus().toString() )
-    } return
-end
-
-rule "zwave:device:77c679d29e:node14"
-when Thing "zwave:device:77c679d29e:node14" changed
-// to “OFFLINE (COMMUNICATION_ERROR)“
-then
-val String thingUID = "zwave:device:77c679d29e:node14"
-var thingStatusInfo = getThingStatusInfo(thingUID)
-// && (thingStatusInfo.getStatus().toString() == "ONLINE")) {
-    if (thingStatusInfo.getStatus().toString() != "ONLINE" && Prodino0_optoIn2.state == "220VOK") {
-        val telegramAction = getActions("telegram","telegram:telegramBot:casatenovo")
-        if (telegramAction !== null) {
-          telegramAction.sendTelegram(thingUID + " " + thingStatusInfo.getStatus().toString())
-        }
-        logError("", "Thing status: " + thingUID + " " + thingStatusInfo.getStatus().toString() )
-    } return
-end
-
-rule "zwave:device:77c679d29e:node15"
-when Thing "zwave:device:77c679d29e:node15" changed
-// to “OFFLINE (COMMUNICATION_ERROR)“
-then
-val String thingUID = "zwave:device:77c679d29e:node15"
-var thingStatusInfo = getThingStatusInfo(thingUID)
-// && (thingStatusInfo.getStatus().toString() == "ONLINE")) {
-    if (thingStatusInfo.getStatus().toString() != "ONLINE" && Prodino0_optoIn2.state == "220VOK") {
-        val telegramAction = getActions("telegram","telegram:telegramBot:casatenovo")
-        if (telegramAction !== null) {
-          telegramAction.sendTelegram(thingUID + " " + thingStatusInfo.getStatus().toString())
-        }
-        logError("", "Thing status: " + thingUID + " " + thingStatusInfo.getStatus().toString() )
-    } return
-end
-
-rule "zwave:device:77c679d29e:node16"
-when Thing "zwave:device:77c679d29e:node16" changed
-// to “OFFLINE (COMMUNICATION_ERROR)“
-then
-val String thingUID = "zwave:device:77c679d29e:node16"
-var thingStatusInfo = getThingStatusInfo(thingUID)
-// && (thingStatusInfo.getStatus().toString() == "ONLINE")) {
-    if (thingStatusInfo.getStatus().toString() != "ONLINE" && Prodino0_optoIn2.state == "220VOK") {
-        val telegramAction = getActions("telegram","telegram:telegramBot:casatenovo")
-        if (telegramAction !== null) {
-          telegramAction.sendTelegram(thingUID + " " + thingStatusInfo.getStatus().toString())
-        }
-        logError("", "Thing status: " + thingUID + " " + thingStatusInfo.getStatus().toString() )
-    } return
+    val telegramActions = getActions("telegram", "telegram:telegramBot:casatenovo")
+    if (telegramActions !== null) {
+        telegramActions.sendTelegram("Z-Wave OFFLINE: " + uid + " (" + dettaglio + ")")
+    }
 end
