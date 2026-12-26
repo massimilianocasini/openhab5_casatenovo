@@ -1,6 +1,6 @@
 //Dimmer MiniStudio (gOfficeSpeaker) ["Control", "SoundVolume"] { ga="Speaker" [ volumeDefaultPercentage="50", levelStepSize="10", volumeMaxLevel="90" ] }
 // Player MiniStudioControl "Control Mini Studio" (gOfficeSpeaker) ["Status"] {channel="chromecast:chromecast:cc25fe1915b7c21d6172f95b88e8a10f:control"}
-Dimmer MiniStudioVolume "Volume Mini Studio" (gOfficeSpeaker) ["Control", "SoundVolume"] {channel="chromecast:chromecast:cc25fe1915b7c21d6172f95b88e8a10f:volume"}
+Dimmer MiniStudioVolume "Volume Mini Giardino" (gGardenSpeaker) ["Control", "SoundVolume"] {channel="chromecast:chromecast:cc25fe1915b7c21d6172f95b88e8a10f:volume"}
 // String MiniStudioTitle "Titolo Mini Studio" (gOfficeSpeaker) ["Status"] {channel="chromecast:chromecast:cc25fe1915b7c21d6172f95b88e8a10f:title"}
 // String MiniStudioArtist "Artista Mini Studio" (gOfficeSpeaker) ["Status"] {channel="chromecast:chromecast:cc25fe1915b7c21d6172f95b88e8a10f:artist"}
 // Switch MiniStudioMute "Mute Mini Studio" (gOfficeSpeaker) ["Status"] {channel="chromecast:chromecast:cc25fe1915b7c21d6172f95b88e8a10f:mute"}
