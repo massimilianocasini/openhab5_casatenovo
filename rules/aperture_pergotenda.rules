@@ -56,7 +56,7 @@ end
 //     val String thingUID = "zwave:device:1f2db33fb0:node14"
 //     val String url = "http://localhost:8080/rest/things/" + thingUID + "/config"
 //     val String body = '{"config_150_1": 2}'
-//     val headers = newHashMap("Authorization" -> "Bearer oh.pergotenda.VqIFInCiBUeg5qjqCFPGTqcE7L1DPLDrDh6PoOJffr1W4oWwtKTjI6kNXPrXphqSutLrVlbI5oG7phULkOVfg", "Accept" -> "application/json")
+//     val headers = newHashMap("Authorization" -> "Bearer <TOKEN>", "Accept" -> "application/json")
 
 //     logInfo("Pergotenda", "Avvio ricalibrazione motore FGR223 (parametro 150 = 2)")
 
