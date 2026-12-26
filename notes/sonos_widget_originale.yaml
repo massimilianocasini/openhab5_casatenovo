@@ -1,0 +1,471 @@
+uid: sonos_single_speaker_control
+tags:
+- audio
+- multiroom
+- sonos
+props:
+  parameters:
+  - default: Sonos
+    label: Nome Speaker
+    name: speaker_name
+    required: true
+    type: TEXT
+  - default: speaker_2_fill
+    label: Icona
+    name: speaker_icon
+    required: false
+    type: TEXT
+  - context: item
+    label: Item Coordinator (UDN)
+    name: item_coordinator
+    required: true
+    type: TEXT
+  - context: item
+    label: Item Zone Group ID
+    name: item_zonegroupid
+    required: true
+    type: TEXT
+  - context: item
+    label: Item Volume
+    name: item_volume
+    required: true
+    type: TEXT
+  - context: item
+    label: Item Control (Player)
+    name: item_control
+    required: true
+    type: TEXT
+  - context: item
+    label: Item Add to Group
+    name: item_add
+    required: true
+    type: TEXT
+  - context: item
+    label: Item Standalone
+    name: item_standalone
+    required: true
+    type: TEXT
+  - context: item
+    label: Item Current Title
+    name: item_currenttitle
+    required: false
+    type: TEXT
+  - context: item
+    label: Item Current Artist
+    name: item_currentartist
+    required: false
+    type: TEXT
+  - context: item
+    label: Item Album Art
+    name: item_currentalbumart
+    required: false
+    type: TEXT
+  - context: item
+    label: Item State
+    name: item_state
+    required: false
+    type: TEXT
+  - context: item
+    label: Item Mute
+    name: item_mute
+    required: false
+    type: TEXT
+  - context: item
+    default: Sonos_Group_All_Trigger
+    label: Item Trigger Gruppo Tutti
+    name: item_group_all_trigger
+    required: false
+    type: TEXT
+  - default: '0'
+    label: Numero Altri Speaker
+    name: other_speakers_count
+    required: true
+    type: INTEGER
+  - label: Altro Speaker 1 - Nome
+    name: other1_name
+    required: false
+    type: TEXT
+  - context: item
+    label: Altro Speaker 1 - Item Coordinator
+    name: other1_coordinator
+    required: false
+    type: TEXT
+  - context: item
+    label: Altro Speaker 1 - Item Zone Group ID
+    name: other1_zonegroupid
+    required: false
+    type: TEXT
+  - label: Altro Speaker 2 - Nome
+    name: other2_name
+    required: false
+    type: TEXT
+  - context: item
+    label: Altro Speaker 2 - Item Coordinator
+    name: other2_coordinator
+    required: false
+    type: TEXT
+  - context: item
+    label: Altro Speaker 2 - Item Zone Group ID
+    name: other2_zonegroupid
+    required: false
+    type: TEXT
+  - label: Altro Speaker 3 - Nome
+    name: other3_name
+    required: false
+    type: TEXT
+  - context: item
+    label: Altro Speaker 3 - Item Coordinator
+    name: other3_coordinator
+    required: false
+    type: TEXT
+  - context: item
+    label: Altro Speaker 3 - Item Zone Group ID
+    name: other3_zonegroupid
+    required: false
+    type: TEXT
+  - label: Altro Speaker 4 - Nome
+    name: other4_name
+    required: false
+    type: TEXT
+  - context: item
+    label: Altro Speaker 4 - Item Coordinator
+    name: other4_coordinator
+    required: false
+    type: TEXT
+  - context: item
+    label: Altro Speaker 4 - Item Zone Group ID
+    name: other4_zonegroupid
+    required: false
+    type: TEXT
+timestamp: Jan 11, 2026, 8:23:00 PM
+component: f7-card
+config:
+  style:
+    --f7-card-bg-color: rgba(24, 24, 24, 0.95)
+    --f7-card-border-radius: 10px
+    --f7-card-margin-horizontal: 8px
+    --f7-card-margin-vertical: 4px
+    border-radius: 10px
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3)
+    margin: 4px 8px
+    overflow: hidden
+slots:
+  default:
+  - component: f7-card-content
+    config:
+      style:
+        padding: 8px 10px
+    slots:
+      default:
+      - component: f7-row
+        config:
+          style:
+            align-items: center
+            gap: 8px
+        slots:
+          default:
+          - component: div
+            config:
+              style:
+                flex-shrink: 0
+                height: 44px
+                width: 44px
+            slots:
+              default:
+              - component: oh-image
+                config:
+                  item: =props.item_currentalbumart
+                  style:
+                    background: '#282828'
+                    border-radius: 4px
+                    height: 44px
+                    object-fit: cover
+                    width: 44px
+                  visible: =props.item_currentalbumart && items[props.item_currentalbumart]?.state && items[props.item_currentalbumart]?.state !== 'NULL' && items[props.item_currentalbumart]?.state !== 'UNDEF'
+              - component: f7-icon
+                config:
+                  f7: =props.speaker_icon || 'speaker_2_fill'
+                  size: 22
+                  style:
+                    align-items: center
+                    background: '#282828'
+                    border-radius: 4px
+                    color: '#1db954'
+                    display: flex
+                    height: 44px
+                    justify-content: center
+                    width: 44px
+                  visible: =!props.item_currentalbumart || !items[props.item_currentalbumart]?.state || items[props.item_currentalbumart]?.state === 'NULL' || items[props.item_currentalbumart]?.state === 'UNDEF'
+          - component: div
+            config:
+              style:
+                flex: 1
+                min-width: 0
+                overflow: hidden
+            slots:
+              default:
+              - component: f7-row
+                config:
+                  style:
+                    align-items: center
+                    gap: 6px
+                slots:
+                  default:
+                  - component: Label
+                    config:
+                      style:
+                        color: white
+                        font-size: 14px
+                        font-weight: 600
+                      text: =props.speaker_name
+                  - component: f7-chip
+                    config:
+                      style:
+                        --f7-chip-bg-color: '=items[props.item_state]?.state === ''PLAYING'' ? ''#1db954'' : ''#444'''
+                        --f7-chip-font-size: 8px
+                        --f7-chip-height: 14px
+                        --f7-chip-padding-horizontal: 4px
+                        --f7-chip-text-color: white
+                      text: '=items[props.item_state]?.state === ''PLAYING'' ? ''▶'' : ''⏸'''
+                      visible: =props.item_state
+              - component: Label
+                config:
+                  style:
+                    color: '=items[props.item_currenttitle]?.state && items[props.item_currenttitle]?.state !== ''NULL'' ? ''#ccc'' : ''#666'''
+                    font-size: 11px
+                    margin-top: 1px
+                    overflow: hidden
+                    text-overflow: ellipsis
+                    white-space: nowrap
+                  text: '=items[props.item_currenttitle]?.state && items[props.item_currenttitle]?.state !== ''NULL'' && items[props.item_currenttitle]?.state !== ''UNDEF'' ? items[props.item_currenttitle]?.state : ''Nessuna riproduzione'''
+              - component: Label
+                config:
+                  style:
+                    color: '#888'
+                    font-size: 10px
+                    overflow: hidden
+                    text-overflow: ellipsis
+                    white-space: nowrap
+                  text: =items[props.item_currentartist]?.state
+                  visible: =props.item_currentartist && items[props.item_currentartist]?.state && items[props.item_currentartist]?.state !== 'NULL' && items[props.item_currentartist]?.state !== 'UNDEF'
+          - component: div
+            config:
+              style:
+                align-items: center
+                display: flex
+                flex-shrink: 0
+                gap: 0
+            slots:
+              default:
+              - component: oh-button
+                config:
+                  action: command
+                  actionCommand: PREVIOUS
+                  actionItem: =props.item_control
+                  iconF7: backward_fill
+                  iconSize: 14
+                  round: true
+                  style:
+                    --f7-button-text-color: '#888'
+                    height: 28px
+                    min-width: 28px
+                    width: 28px
+              - component: oh-button
+                config:
+                  action: command
+                  actionCommand: '=items[props.item_state]?.state === ''PLAYING'' ? ''PAUSE'' : ''PLAY'''
+                  actionItem: =props.item_control
+                  iconF7: '=items[props.item_state]?.state === ''PLAYING'' ? ''pause_fill'' : ''play_fill'''
+                  iconSize: 18
+                  round: true
+                  style:
+                    --f7-button-text-color: '#1db954'
+                    height: 32px
+                    min-width: 32px
+                    width: 32px
+              - component: oh-button
+                config:
+                  action: command
+                  actionCommand: NEXT
+                  actionItem: =props.item_control
+                  iconF7: forward_fill
+                  iconSize: 14
+                  round: true
+                  style:
+                    --f7-button-text-color: '#888'
+                    height: 28px
+                    min-width: 28px
+                    width: 28px
+      - component: f7-row
+        config:
+          style:
+            align-items: center
+            gap: 6px
+            margin-top: 6px
+        slots:
+          default:
+          - component: oh-button
+            config:
+              action: command
+              actionCommand: '=items[props.item_mute]?.state === ''ON'' ? ''OFF'' : ''ON'''
+              actionItem: =props.item_mute
+              iconF7: '=items[props.item_mute]?.state === ''ON'' ? ''speaker_slash_fill'' : ''speaker_1_fill'''
+              iconSize: 12
+              round: true
+              style:
+                --f7-button-text-color: '=items[props.item_mute]?.state === ''ON'' ? ''#ff4757'' : ''#666'''
+                height: 24px
+                min-width: 24px
+                width: 24px
+              visible: =props.item_mute
+          - component: f7-icon
+            config:
+              f7: speaker_1_fill
+              size: 10
+              style:
+                color: '#555'
+              visible: =!props.item_mute
+          - component: oh-slider
+            config:
+              item: =props.item_volume
+              max: 100
+              min: 0
+              style:
+                --f7-range-bar-active-bg-color: '#1db954'
+                --f7-range-bar-bg-color: '#333'
+                --f7-range-bar-size: 3px
+                --f7-range-knob-color: white
+                --f7-range-knob-size: 12px
+                flex: 1
+          - component: Label
+            config:
+              style:
+                color: '#666'
+                font-size: 10px
+                min-width: 28px
+                text-align: right
+              text: =items[props.item_volume]?.state + '%'
+      - component: f7-row
+        config:
+          style:
+            align-items: center
+            border-top: 1px solid rgba(255,255,255,0.06)
+            flex-wrap: wrap
+            gap: 4px
+            margin-top: 6px
+            padding-top: 6px
+          visible: =props.other_speakers_count >= 1
+        slots:
+          default:
+          - component: f7-icon
+            config:
+              f7: speaker_3_fill
+              size: 10
+              style:
+                color: '#555'
+                margin-right: 2px
+          - component: oh-button
+            config:
+              action: command
+              actionCommand: 'ON'
+              actionItem: =props.item_standalone
+              iconF7: speaker_1
+              iconSize: 9
+              round: true
+              small: true
+              style:
+                --f7-button-bg-color: '=(items[props.item_zonegroupid]?.state?.startsWith(items[props.item_coordinator]?.state) && items[props.item_zonegroupid]?.state !== items[props.other1_zonegroupid]?.state && (props.other_speakers_count < 2 || items[props.item_zonegroupid]?.state !== items[props.other2_zonegroupid]?.state) && (props.other_speakers_count < 3 || items[props.item_zonegroupid]?.state !== items[props.other3_zonegroupid]?.state) && (props.other_speakers_count < 4 || items[props.item_zonegroupid]?.state !== items[props.other4_zonegroupid]?.state)) ? ''#1db954'' : ''transparent'''
+                --f7-button-border-color: '#1db954'
+                --f7-button-font-size: 9px
+                --f7-button-padding-horizontal: 8px
+                --f7-button-text-color: '=(items[props.item_zonegroupid]?.state?.startsWith(items[props.item_coordinator]?.state) && items[props.item_zonegroupid]?.state !== items[props.other1_zonegroupid]?.state && (props.other_speakers_count < 2 || items[props.item_zonegroupid]?.state !== items[props.other2_zonegroupid]?.state) && (props.other_speakers_count < 3 || items[props.item_zonegroupid]?.state !== items[props.other3_zonegroupid]?.state) && (props.other_speakers_count < 4 || items[props.item_zonegroupid]?.state !== items[props.other4_zonegroupid]?.state)) ? ''white'' : ''#1db954'''
+                height: 22px
+                min-width: auto
+              text: Solo
+          - component: oh-button
+            config:
+              action: command
+              actionCommand: =items[props.other1_coordinator]?.state
+              actionItem: =props.item_add
+              round: true
+              small: true
+              style:
+                --f7-button-bg-color: '=items[props.item_zonegroupid]?.state === items[props.other1_zonegroupid]?.state ? ''#1db954'' : ''transparent'''
+                --f7-button-border-color: '=items[props.item_zonegroupid]?.state === items[props.other1_zonegroupid]?.state ? ''#1db954'' : ''#444'''
+                --f7-button-font-size: 9px
+                --f7-button-padding-horizontal: 8px
+                --f7-button-text-color: '=items[props.item_zonegroupid]?.state === items[props.other1_zonegroupid]?.state ? ''white'' : ''#888'''
+                height: 22px
+                min-width: auto
+              text: ='+' + props.other1_name
+              visible: =props.other_speakers_count >= 1 && props.other1_coordinator
+          - component: oh-button
+            config:
+              action: command
+              actionCommand: =items[props.other2_coordinator]?.state
+              actionItem: =props.item_add
+              round: true
+              small: true
+              style:
+                --f7-button-bg-color: '=items[props.item_zonegroupid]?.state === items[props.other2_zonegroupid]?.state ? ''#1db954'' : ''transparent'''
+                --f7-button-border-color: '=items[props.item_zonegroupid]?.state === items[props.other2_zonegroupid]?.state ? ''#1db954'' : ''#444'''
+                --f7-button-font-size: 9px
+                --f7-button-padding-horizontal: 8px
+                --f7-button-text-color: '=items[props.item_zonegroupid]?.state === items[props.other2_zonegroupid]?.state ? ''white'' : ''#888'''
+                height: 22px
+                min-width: auto
+              text: ='+' + props.other2_name
+              visible: =props.other_speakers_count >= 2 && props.other2_coordinator
+          - component: oh-button
+            config:
+              action: command
+              actionCommand: =items[props.other3_coordinator]?.state
+              actionItem: =props.item_add
+              round: true
+              small: true
+              style:
+                --f7-button-bg-color: '=items[props.item_zonegroupid]?.state === items[props.other3_zonegroupid]?.state ? ''#1db954'' : ''transparent'''
+                --f7-button-border-color: '=items[props.item_zonegroupid]?.state === items[props.other3_zonegroupid]?.state ? ''#1db954'' : ''#444'''
+                --f7-button-font-size: 9px
+                --f7-button-padding-horizontal: 8px
+                --f7-button-text-color: '=items[props.item_zonegroupid]?.state === items[props.other3_zonegroupid]?.state ? ''white'' : ''#888'''
+                height: 22px
+                min-width: auto
+              text: ='+' + props.other3_name
+              visible: =props.other_speakers_count >= 3 && props.other3_coordinator
+          - component: oh-button
+            config:
+              action: command
+              actionCommand: =items[props.other4_coordinator]?.state
+              actionItem: =props.item_add
+              round: true
+              small: true
+              style:
+                --f7-button-bg-color: '=items[props.item_zonegroupid]?.state === items[props.other4_zonegroupid]?.state ? ''#1db954'' : ''transparent'''
+                --f7-button-border-color: '=items[props.item_zonegroupid]?.state === items[props.other4_zonegroupid]?.state ? ''#1db954'' : ''#444'''
+                --f7-button-font-size: 9px
+                --f7-button-padding-horizontal: 8px
+                --f7-button-text-color: '=items[props.item_zonegroupid]?.state === items[props.other4_zonegroupid]?.state ? ''white'' : ''#888'''
+                height: 22px
+                min-width: auto
+              text: ='+' + props.other4_name
+              visible: =props.other_speakers_count >= 4 && props.other4_coordinator
+          - component: oh-button
+            config:
+              action: command
+              actionCommand: =items[props.item_coordinator]?.state
+              actionItem: =props.item_group_all_trigger
+              iconF7: speaker_3_fill
+              iconSize: 9
+              round: true
+              small: true
+              style:
+                --f7-button-bg-color: '=(items[props.item_zonegroupid]?.state === items[props.other1_zonegroupid]?.state && (props.other_speakers_count < 2 || items[props.item_zonegroupid]?.state === items[props.other2_zonegroupid]?.state) && (props.other_speakers_count < 3 || items[props.item_zonegroupid]?.state === items[props.other3_zonegroupid]?.state) && (props.other_speakers_count < 4 || items[props.item_zonegroupid]?.state === items[props.other4_zonegroupid]?.state)) ? ''#1db954'' : ''transparent'''
+                --f7-button-border-color: '#1db954'
+                --f7-button-font-size: 9px
+                --f7-button-padding-horizontal: 8px
+                --f7-button-text-color: '=(items[props.item_zonegroupid]?.state === items[props.other1_zonegroupid]?.state && (props.other_speakers_count < 2 || items[props.item_zonegroupid]?.state === items[props.other2_zonegroupid]?.state) && (props.other_speakers_count < 3 || items[props.item_zonegroupid]?.state === items[props.other3_zonegroupid]?.state) && (props.other_speakers_count < 4 || items[props.item_zonegroupid]?.state === items[props.other4_zonegroupid]?.state)) ? ''white'' : ''#1db954'''
+                height: 22px
+                min-width: auto
+              text: Tutti
+              visible: =props.other_speakers_count >= 2 && props.item_group_all_trigger
