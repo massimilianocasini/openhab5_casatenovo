@@ -173,7 +173,7 @@ then
             timerInserimento.reschedule(now.plusMinutes(MINUTI_RIENTRO))
         }
 
-        FGS221_016_SwitchBinary2.sendCommand(OFF) // Presa1 soggiorno
+        FGS221_016_SwitchBinary2.sendCommand(OFF) // Presa2 deodorante soggiorno
         Osram01S.sendCommand(OFF)                 // Luce natale
         FGD211_003_SwitchDimmer.sendCommand(0)    // Luce corridoio
         SonosEraStudio_Control.sendCommand(PAUSE)

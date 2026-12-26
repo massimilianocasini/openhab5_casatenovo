@@ -16,9 +16,9 @@ then
     // Prodino0_optoIn0 == 0 significa antifurto DISINSERITO
     if (Prodino0_optoIn0.state instanceof Number && (Prodino0_optoIn0.state as Number).intValue == 0 && TimerPresa1Soggiorno.state == ON) {
         FGS221_016_SwitchBinary2.sendCommand(ON)
-        logInfo("Presa.rules", "Presa soggiorno1 ON perchè Prodino0_optoIn0 è DISINSERITO")
+        logInfo("Presa.rules", "Presa 2 Soggiorno dedorante ON perchè Prodino0_optoIn0 è DISINSERITO")
     } else {
-        logInfo("Presa.rules", "Presa soggiorno1 NON ON perchè Prodino0_optoIn0 è INSERITO o timer OFF")
+        logInfo("Presa.rules", "Presa 2 Soggiorno dedorante NON ON perchè Prodino0_optoIn0 è INSERITO o timer OFF")
     }
 end
 
@@ -30,10 +30,10 @@ then
     logInfo("Presa.rules", "Presa Garage 1 spenta alle 20")
 end
 
-rule "Presa Soggiorno 1 OFF"
+rule "Presa 2 Soggiorno Deodorante OFF"
 when
     Time cron "0 0 23 ? * * *"
 then
     FGS221_016_SwitchBinary2.sendCommand(OFF)
-    logInfo("Presa.rules", "Presa soggiorno1 OFF alle 23")
+    logInfo("Presa.rules", "Presa 2 Soggiorno dedorante OFF alle 23")
 end
