@@ -22,11 +22,12 @@ import java.util.Set
 //     cambio fascia;
 //   - dopo i movimenti gli override manuali vengono azzerati.
 //
-// ANTIFURTO (solo in fascia GIORNO, in fascia NOTTE le tapparelle non si
-// muovono):
-//   - inserimento: azzera gli override e chiude tutte e 4;
-//   - disinserimento: apre completamente le tapparelle senza override, a meno
-//     che il disinserimento avvenga entro MINUTI_RIENTRO dall'inserimento
+// ANTIFURTO (parziale e totale si distinguono solo dall'orario):
+//   - inserimento tra INIZIO_PARZIALE e FINE_PARZIALE: tapparelle non mosse,
+//     altrimenti farebbero suonare l'allarme;
+//   - inserimento in ogni altro orario: azzera gli override e chiude tutte e 4;
+//   - disinserimento: solo in fascia GIORNO apre completamente le tapparelle
+//     senza override, a meno che avvenga entro MINUTI_RIENTRO dall'inserimento
 //     (in quel caso accende solo la luce corridoio).
 //
 // OVERRIDE MANUALE (nessuna finestra temporale): ogni comando automatico
@@ -48,6 +49,9 @@ val int SOGLIA_LUCE_ESTERNA      = 0
 val int SOGLIA_WATT_TENDA        = 2
 val int TOLLERANZA_POS           = 3   // % di scarto ammesso tra obiettivo e posizione finale
 val int MINUTI_RIENTRO           = 5
+// Fascia dell'inserimento parziale (automatico alle 02:01), in minuti dalla mezzanotte
+val int INIZIO_PARZIALE          = 105 // 01:45
+val int FINE_PARZIALE            = 390 // 06:30
 
 // Posizioni: 0 = aperta, 100 = chiusa. Le posizioni notte lasciano passare un po' di luce.
 val Map<String, Integer> POS_NOTTE  = newHashMap("TapparellaLetto" -> 92, "TapparellaStudio" -> 92,
@@ -68,7 +72,13 @@ var Timer timerInserimento = null
 // Con rispettaOverride = true la tapparella viene saltata se ha l'override attivo.
 // Se è già in posizione non viene comandata (nessun movimento da attendere).
 val Procedures$Procedure5<String, Integer, Boolean, Map<String, Integer>, Map<String, String>> muovi = [ nome, pos, rispettaOverride, obiettivi, direzioni |
-    val attuale = ScriptServiceUtil.getItemRegistry.getItem(nome).state
+    // Shelly Plus (Soggiorno, Cameretta): "open"/"close" sono i fine corsa e valgono più della posizione,
+    // che dopo una ricarica degli items o un riavvio può tornare a un vecchio valore intermedio.
+    val statoRoller = ScriptServiceUtil.getItemRegistry.getItem(nome + "Status").state.toString
+    val boolean plus = nome == "TapparellaSoggiorno" || nome == "TapparellaCameretta"
+    val attuale = if (plus && statoRoller == "open") new DecimalType(0)
+                  else if (plus && statoRoller == "close") new DecimalType(100)
+                  else ScriptServiceUtil.getItemRegistry.getItem(nome).state
     if (rispettaOverride && ScriptServiceUtil.getItemRegistry.getItem("v" + nome + "OverrideManuale").state == ON) {
         logInfo("Tapparelle", nome + " non mossa: override manuale attivo in questa fascia")
     } else if (attuale instanceof Number && Math::abs((attuale as Number).intValue - pos) <= 3) { // 3 = TOLLERANZA_POS
@@ -190,12 +200,15 @@ then
             }
         ]
 
-        if (giorno) {
-            logInfo("Antifurto", "Fascia GIORNO: chiudo tutte le tapparelle e azzero gli override")
+        // Il Prodino non distingue parziale e totale: conta solo l'orario. Con il parziale, muovere
+        // le tapparelle farebbe suonare l'allarme.
+        val int minuti = now.getHour * 60 + now.getMinute
+        if (minuti < INIZIO_PARZIALE || minuti >= FINE_PARZIALE) {
+            logInfo("Antifurto", "Inserimento totale: chiudo tutte le tapparelle e azzero gli override")
             POS_NOTTE.keySet.forEach[ nome | postUpdate("v" + nome + "OverrideManuale", "OFF") ]
             POS_NOTTE.forEach[ nome, pos | muovi.apply(nome, pos, false, obiettivoAuto, direzioneAuto) ]
         } else {
-            logInfo("Antifurto", "Fascia NOTTE: tapparelle non mosse")
+            logInfo("Antifurto", "Orario dell'inserimento parziale: tapparelle non mosse")
         }
     } else {
         logInfo("Antifurto", "Antifurto DISINSERITO")
