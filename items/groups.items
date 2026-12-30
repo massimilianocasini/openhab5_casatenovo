@@ -22,7 +22,7 @@ Group  gHouseAlarm "House Alarm" { ga="SecuritySystem" [ pinNeeded="1234", armLe
 Group:Number:AVG gAvgUmidita "Umidità media interna [%.0f %%]" <humidity> (gPianoterra)
 
 Group:Number:AVG gAvgPressione "Pressione media [%.1f mbar]" (gPianoterra) 
-Group:Switch:OR(ON,OFF) gSwCondPower "Power condizionatori [%d]" <switch>
+Group:Switch:OR(ON,OFF) gSwCondPower "Power condizionatori [%s]" <switch>
 Group:String:EQUALITY gEqCondMode "Modo Lavoro ALL" <settings> (gMapDb)
 Group:Number:EQUALITY gEqCondSetPoint "SetPoint All [%.1f °C]" <temperature> (gMapDb)
 Group:Number:AVG gAvgCondTemp "Temperatura media Daikin [%.1f °C]" <temperature>
