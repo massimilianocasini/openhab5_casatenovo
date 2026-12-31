@@ -1,0 +1,631 @@
+# Pagina riassuntiva Casa e pagine di dettaglio
+version: 1
+pages:
+  overview:
+    component: oh-layout-page
+    config:
+      label: Casa
+      sidebar: true
+      order: '1'
+      icon: f7:house_fill
+    slots:
+      default:
+      - component: oh-block
+        slots:
+          default:
+          - component: oh-grid-row
+            slots:
+              default:
+              - component: oh-grid-col
+                config:
+                  width: '100'
+                  medium: '33'
+                slots:
+                  default:
+                  - component: widget:casa_stato
+                    config:
+                      titolo: Antifurto
+                      icona: f7:shield_fill
+                      stato: '=(items.Prodino_LWT.state === ''OFF'') ? ''Non raggiungibile'' : (items.Prodino0_optoIn1.state === ''1'') ? ''ALLARME'' : (items.Prodino0_optoIn0.state === ''1'') ? ''Inserito'' : (items.Prodino0_optoIn0.state === ''0'') ? ''Disinserito'' : ''Sconosciuto'''
+                      colore: '=(items.Prodino_LWT.state === ''OFF'') ? ''gray'' : (items.Prodino0_optoIn1.state === ''1'') ? ''red'' : (items.Prodino0_optoIn0.state === ''1'') ? ''orange'' : (items.Prodino0_optoIn0.state === ''0'') ? ''green'' : ''gray'''
+                      dettaglio: '=(items.Prodino0_optoIn3.state === ''1'') ? ''Anomalia presente'' : '' '''
+                      pagina: page:casa_dettaglio_sicurezza
+              - component: oh-grid-col
+                config:
+                  width: '100'
+                  medium: '33'
+                slots:
+                  default:
+                  - component: widget:casa_stato
+                    config:
+                      titolo: Caldaia
+                      icona: f7:flame_fill
+                      stato: '=(items.FGS221_002_SwitchBinary2.state === ''ON'') ? ''Accesa'' : (items.FGS221_002_SwitchBinary2.state === ''OFF'') ? ''Spenta'' : ''Sconosciuto'''
+                      colore: '=(items.FGS221_002_SwitchBinary2.state === ''ON'') ? ''red'' : ''gray'''
+                      dettaglio: '=items.Riscaldamento_Modo.state === ''1'' ? ''Automatico, obiettivo '' + items.Riscaldamento_Auto_SP.displayState : items.Riscaldamento_Modo.state === ''3'' ? ''Manuale, obiettivo '' + items.Riscaldamento_Man_SP.displayState : items.Riscaldamento_Modo.state === ''2'' ? ''Riscaldamento disattivato'' : '' '''
+                      pagina: page:casa_dettaglio_clima
+              - component: oh-grid-col
+                config:
+                  width: '100'
+                  medium: '33'
+                slots:
+                  default:
+                  - component: widget:casa_stato
+                    config:
+                      titolo: Wallbox
+                      icona: f7:bolt_car_fill
+                      stato: =items.Wallbox_Status.displayState || items.Wallbox_Status.state
+                      colore: '=(items.Wallbox_Status.state === ''Charging'') ? ''green'' : (items.Wallbox_Status.state === ''Faulted'') ? ''red'' : (items.Wallbox_Status.state === ''Preparing'' || items.Wallbox_Status.state === ''SuspendedEV'' || items.Wallbox_Status.state === ''SuspendedEVSE'' || items.Wallbox_Status.state === ''Finishing'') ? ''orange'' : ''gray'''
+                      dettaglio: ' '
+                      pagina: page:casa_dettaglio_energia
+      - component: oh-block
+        slots:
+          default:
+          - component: oh-grid-row
+            slots:
+              default:
+              - component: oh-grid-col
+                config:
+                  width: '100'
+                  medium: '50'
+                slots:
+                  default:
+                  - component: widget:casa_presenza
+              - component: oh-grid-col
+                config:
+                  width: '100'
+                  medium: '50'
+                slots:
+                  default:
+                  - component: widget:casa_clima
+              - component: oh-grid-col
+                config:
+                  width: '100'
+                  medium: '50'
+                slots:
+                  default:
+                  - component: widget:casa_energia
+              - component: oh-grid-col
+                config:
+                  width: '100'
+                  medium: '50'
+                slots:
+                  default:
+                  - component: widget:casa_sicurezza
+      - component: oh-block
+        slots:
+          default:
+          - component: oh-list-card
+            config:
+              title: Dettagli
+            slots:
+              default:
+              - component: oh-list-item
+                config:
+                  title: Clima e riscaldamento
+                  icon: f7:thermometer
+                  action: navigate
+                  actionPage: page:casa_dettaglio_clima
+              - component: oh-list-item
+                config:
+                  title: Energia e wallbox
+                  icon: f7:bolt_car
+                  action: navigate
+                  actionPage: page:casa_dettaglio_energia
+              - component: oh-list-item
+                config:
+                  title: Sicurezza e aperture
+                  icon: f7:shield
+                  action: navigate
+                  actionPage: page:casa_dettaglio_sicurezza
+              - component: oh-list-item
+                config:
+                  title: Sonos e sistema
+                  icon: f7:music_note_2
+                  action: navigate
+                  actionPage: page:casa_dettaglio_sistema
+  casa_dettaglio_clima:
+    component: oh-layout-page
+    config:
+      label: Clima e riscaldamento
+    slots:
+      default:
+      - component: oh-block
+        config:
+          title: Riscaldamento
+        slots:
+          default:
+          - component: oh-grid-row
+            config: {}
+            slots:
+              default:
+              - component: oh-grid-col
+                config: {}
+                slots:
+                  default:
+                  - component: widget:heating_control_widget_compact
+                    config:
+                      item1: Riscaldamento_Modo
+                      item2: FGS221_002_SwitchBinary2
+                      item3: Riscaldamento_HvAC
+                      item4: Riscaldamento_Man_SP
+                      item5: SonoOffT
+                      item6: Riscaldamento_Auto_SP
+      - component: oh-block
+        config:
+          title: Condizionamento
+        slots:
+          default:
+          - component: oh-grid-cells
+            slots:
+              default:
+              - component: oh-label-cell
+                config:
+                  action: options
+                  actionItem: HvACMode
+                  actionOptions: 1=Inverno,2=Estate,3=Disattivato
+                  color: '= (items.HvACMode.state === ''1'') ? ''green'' : ''red'''
+                  header: HVAC Inverno/Estate
+                  icon: oh:climate
+                  item: HvACMode
+                  label: '= (items.HvACMode.state === ''1'') ? ''Inverno'' : (items.HvACMode.state === ''2'') ? ''Estate'' : (items.HvACMode.state === ''3'') ? ''Disattivato'': ''Not Set'''
+              - component: oh-label-cell
+                config:
+                  action: options
+                  actionItem: HvACWinterMode
+                  actionOptions: 1=AUTO,2=Disattivo,3=Manuale
+                  color: '= (items.HvACWinterMode.state === ''1'') ? ''green'' : ''red'''
+                  header: HVAC Modo
+                  icon: oh:climate
+                  item: HvACWinterMode
+                  label: '= (items.HvACWinterMode.state === ''1'') ? ''AUTO'' : (items.HvACWinterMode.state === ''2'') ? ''Disattivo'' : (items.HvACWinterMode.state === ''3'') ? ''Manuale'': ''Not Set'''
+              - component: oh-label-cell
+                config:
+                  action: options
+                  actionItem: gSwCondPower
+                  actionOptions: ON=ACCENDI,OFF=SPEGNI
+                  color: '= (items.gSwCondPower.state == ''ON'') ? "''green" : "red"'
+                  header: Stato Condizionamento
+                  icon: oh:climate
+                  item: gSwCondPower
+              - component: oh-label-cell
+                config:
+                  action: options
+                  actionItem: gEqCondMode
+                  actionOptions: AUTO=Auto,DEHUMIDIFIER=Deumidificatore,COLD=Freddo,HEAT=Caldo,FAN=Ventilazione
+                  color: '= (items.gEqCondMode.state == "HEAT") ? "red" : (items.gEqCondMode.state == "COLD") ? "blue" : (items.gEqCondMode.state == "DEHUMIDIFIER") ? "lightblue" : "Not Set"'
+                  header: Modo Condizionamento
+                  icon: oh:climate
+                  item: gEqCondMode
+                  'on': true
+              - component: widget:DaikinHVAC_Max
+                config:
+                  MaximumTemperature: 30.0
+                  MinimumTemperature: 20.0
+                  TemperatureStepsize: 0.5
+                  TimerMaximum: 180.0
+                  TimerMinimum: 1.0
+                  TimerScaleSteps: 3.0
+                  TimerScaleSubSteps: 5.0
+                  TimerStep: 1.0
+                  hideTimerFunction: true
+                  itemEnergyCoolingToday: DaikinACUnit_TodayEnergyCooling_Soggiorno
+                  itemEnergyHeatingToday: DaikinACUnit_TodayEnergyHeating_Soggiorno
+                  itemFanSpeed: DaikinACUnit_Fan_Soggiorno
+                  itemIndoorTemp: DaikinACUnit_IndoorTemperature_Soggiorno
+                  itemMode: DaikinACUnit_Mode_Soggiorno
+                  itemOutdoorTemp: DaikinACUnit_OutdoorTemperature_Soggiorno
+                  itemPower: DaikinACUnit_Power_Soggiorno
+                  itemSwing: DaikinACUnit_Fan_Movement_Soggiorno
+                  itemTargetTemp: DaikinACUnit_SetPoint_Soggiorno
+                  itemTimerDuration: DaikinACUnit_ac_timer_Soggiorno
+                  itemTimerSwitch: DaikinACUnit_ac_timer_on_off_Soggiorno
+                  title: Soggiorno
+              - component: widget:DaikinHVAC_Max
+                config:
+                  MaximumTemperature: 30.0
+                  MinimumTemperature: 20.0
+                  TemperatureStepsize: 0.5
+                  TimerMaximum: 180.0
+                  TimerMinimum: 1.0
+                  TimerScaleSteps: 3.0
+                  TimerScaleSubSteps: 5.0
+                  TimerStep: 1.0
+                  hideTimerFunction: true
+                  itemEnergyCoolingToday: DaikinACUnit_TodayEnergyCooling_Letto
+                  itemEnergyHeatingToday: DaikinACUnit_TodayEnergyHeating_Letto
+                  itemFanSpeed: DaikinACUnit_Fan_Letto
+                  itemIndoorTemp: DaikinACUnit_IndoorTemperature_Letto
+                  itemMode: DaikinACUnit_Mode_Letto
+                  itemOutdoorTemp: DaikinACUnit_OutdoorTemperature_Letto
+                  itemPower: DaikinACUnit_Power_Letto
+                  itemSwing: DaikinACUnit_Fan_Movement_Letto
+                  itemTargetTemp: DaikinACUnit_SetPoint_Letto
+                  itemTimerDuration: DaikinACUnit_ac_timer_Letto
+                  itemTimerSwitch: DaikinACUnit_ac_timer_on_off_Letto
+                  title: Letto
+              - component: widget:DaikinHVAC_Max
+                config:
+                  MaximumTemperature: 30.0
+                  MinimumTemperature: 20.0
+                  TemperatureStepsize: 0.5
+                  TimerMaximum: 180.0
+                  TimerMinimum: 1.0
+                  TimerScaleSteps: 3.0
+                  TimerScaleSubSteps: 5.0
+                  TimerStep: 1.0
+                  hideTimerFunction: true
+                  itemEnergyCoolingToday: DaikinACUnit_TodayEnergyCooling_Cameretta
+                  itemEnergyHeatingToday: DaikinACUnit_TodayEnergyHeating_Cameretta
+                  itemFanSpeed: DaikinACUnit_Fan_Cameretta
+                  itemIndoorTemp: DaikinACUnit_IndoorTemperature_Cameretta
+                  itemMode: DaikinACUnit_Mode_Cameretta
+                  itemOutdoorTemp: DaikinACUnit_OutdoorTemperature_Cameretta
+                  itemPower: DaikinACUnit_Power_Cameretta
+                  itemSwing: DaikinACUnit_Fan_Movement_Cameretta
+                  itemTargetTemp: DaikinACUnit_SetPoint_Cameretta
+                  itemTimerDuration: DaikinACUnit_ac_timer_Cameretta
+                  itemTimerSwitch: DaikinACUnit_ac_timer_on_off_Cameretta
+                  title: Cameretta
+              - component: widget:DaikinHVAC_Max
+                config:
+                  MaximumTemperature: 30.0
+                  MinimumTemperature: 20.0
+                  TemperatureStepsize: 0.5
+                  TimerMaximum: 180.0
+                  TimerMinimum: 1.0
+                  TimerScaleSteps: 3.0
+                  TimerScaleSubSteps: 5.0
+                  TimerStep: 1.0
+                  hideTimerFunction: true
+                  itemEnergyCoolingToday: DaikinACUnit_TodayEnergyCooling_Studio
+                  itemEnergyHeatingToday: DaikinACUnit_TodayEnergyHeating_Studio
+                  itemFanSpeed: DaikinACUnit_Fan_Studio
+                  itemIndoorTemp: DaikinACUnit_IndoorTemperature_Studio
+                  itemMode: DaikinACUnit_Mode_Studio
+                  itemOutdoorTemp: DaikinACUnit_OutdoorTemperature_Studio
+                  itemPower: DaikinACUnit_Power_Studio
+                  itemSwing: DaikinACUnit_Fan_Movement_Studio
+                  itemTargetTemp: DaikinACUnit_SetPoint_Studio
+                  itemTimerDuration: DaikinACUnit_ac_timer_Studio
+                  itemTimerSwitch: DaikinACUnit_ac_timer_on_off_Studio
+                  title: Studio
+      - component: oh-block
+        config:
+          title: Temperatura e umidità
+        slots:
+          default:
+          - component: oh-grid-cells
+            slots:
+              default:
+              - component: oh-label-cell
+                config:
+                  action: analyzer
+                  actionAnalyzerCoordSystem: time
+                  actionAnalyzerItems:
+                  - SonoOffT
+                  header: Temperatura Corridoio
+                  icon: oh:temperature
+                  item: SonoOffT
+                  trendItem: SonoOffT
+              - component: oh-label-cell
+                config:
+                  action: analyzer
+                  actionAnalyzerCoordSystem: time
+                  actionAnalyzerItems:
+                  - SonoOffH
+                  header: Umidità Corridoio
+                  icon: oh:humidity
+                  item: SonoOffH
+                  trendItem: SonoOffH
+              - component: oh-label-cell
+                config:
+                  action: analyzer
+                  actionAnalyzerCoordSystem: time
+                  actionAnalyzerItems:
+                  - OneCallAPIweatherandforecast_Current_Temperature
+                  header: Temperatura esterna
+                  icon: oh:temperature
+                  item: OneCallAPIweatherandforecast_Current_Temperature
+                  trendItem: OneCallAPIweatherandforecast_Current_Temperature
+  casa_dettaglio_energia:
+    component: oh-layout-page
+    config:
+      label: Energia e wallbox
+    slots:
+      default:
+      - component: oh-block
+        config:
+          title: Wallbox
+        slots:
+          default:
+          - component: oh-grid-cells
+            slots:
+              default:
+              - component: oh-label-cell
+                config:
+                  action: analyzer
+                  actionAnalyzerCoordSystem: time
+                  actionAnalyzerItems:
+                  - Wallbox_Limit
+                  header: Limite Potenza caricatore
+                  item: Wallbox_Limit
+                  trendItem: Wallbox_Limit
+              - component: oh-label-cell
+                config:
+                  header: Cavo
+                  item: Wallbox_Cable
+              - component: oh-label-cell
+                config:
+                  header: Stato
+                  item: Wallbox_Status
+              - component: oh-label-cell
+                config:
+                  action: analyzer
+                  actionAnalyzerCoordSystem: time
+                  actionAnalyzerItems:
+                  - Wallbox_Power
+                  header: Potenza erogata
+                  item: Wallbox_Power
+                  trendItem: Wallbox_Power
+              - component: oh-label-cell
+                config:
+                  header: Energia ultima sessione
+                  item: Wallbox_Session_Energy
+                  trendItem: Wallbox_Session_Energy
+              - component: oh-label-cell
+                config:
+                  header: Energia caricata oggi
+                  icon: oh:energy
+                  item: Wallbox_Energy_Oggi
+              - component: oh-label-cell
+                config:
+                  header: Energia caricata nel mese
+                  icon: oh:energy
+                  item: Wallbox_Energy_Mese
+              - component: oh-label-cell
+                config:
+                  header: Energia caricata nell'anno
+                  icon: oh:energy
+                  item: Wallbox_Energy_Anno
+              - component: oh-label-cell
+                config:
+                  footer: ="Azzerata il " + items.Wallbox_Energy_Azzerato.displayState
+                  header: Energia parziale
+                  icon: oh:energy
+                  item: Wallbox_Energy_Parziale
+              - component: oh-label-cell
+                config:
+                  action: command
+                  actionCommand: 'ON'
+                  actionItem: Wallbox_Energy_Azzera
+                  header: Azzera parziale
+                  icon: f7:arrow_counterclockwise
+                  label: Azzera
+      - component: oh-block
+        config:
+          title: Potenza e energia
+        slots:
+          default:
+          - component: oh-grid-cells
+            slots:
+              default:
+              - component: oh-label-cell
+                config:
+                  action: analyzer
+                  actionAnalyzerCoordSystem: time
+                  actionAnalyzerItems:
+                  - I_AC_Power_Value
+                  color: green
+                  header: Produzione
+                  icon: oh:solarplant
+                  item: I_AC_Power_Value
+                  trendItem: I_AC_Power_Value
+              - component: oh-label-cell
+                config:
+                  action: analyzer
+                  actionAnalyzerChartType: day
+                  actionAnalyzerCoordSystem: time
+                  actionAnalyzerItems:
+                  - Power_Used
+                  header: Consumo casa
+                  icon: oh:energy
+                  item: Power_Used
+                  trendItem: Power_Used
+              - component: oh-label-cell
+                config:
+                  action: analyzer
+                  actionAnalyzerCoordSystem: time
+                  actionAnalyzerItems:
+                  - SE5000_AggregateDayProduction
+                  header: Produzione odierna
+                  icon: oh:energy
+                  item: SE5000_AggregateDayProduction
+                  trendItem: SE5000_AggregateDayProduction
+              - component: oh-label-cell
+                config:
+                  action: analyzer
+                  actionAnalyzerCoordSystem: time
+                  actionAnalyzerItems:
+                  - SE5000_AggregateDayConsumption
+                  header: Consumo odierno
+                  icon: oh:energy
+                  item: SE5000_AggregateDayConsumption
+                  trendItem: SE5000_AggregateDayConsumption
+              - component: oh-label-cell
+                config:
+                  action: analyzer
+                  actionAnalyzerCoordSystem: time
+                  actionAnalyzerItems:
+                  - M_Total_Real_Power_Value
+                  color: '= (items.M_Total_Real_Power_Value.state >= "0") ? "green" : "red"'
+                  footer: (-) prelievo (+) Immisione
+                  header: Potenza rete
+                  icon: oh:energy
+                  item: M_Total_Real_Power_Value
+                  trendItem: M_Total_Real_Power_Value
+  casa_dettaglio_sicurezza:
+    component: oh-layout-page
+    config:
+      label: Sicurezza e aperture
+    slots:
+      default:
+      - component: oh-block
+        config:
+          title: Sicurezza
+        slots:
+          default:
+          - component: oh-grid-cells
+            slots:
+              default:
+              - component: oh-label-cell
+                config:
+                  action: command
+                  actionCommand: 'ON'
+                  actionItem: Prodino0_ReleOut1
+                  color: '= (items.Prodino0_optoIn0.state == "0") ? "green" : "red"'
+                  header: Stato antifurto
+                  icon: oh:shield
+                  item: Prodino0_optoIn0
+                  'on': 'true'
+                  actionConfirmation: Azionare la chiave dell'antifurto? Lo stato passa da inserito a disinserito o viceversa.
+              - component: oh-label-cell
+                config:
+                  color: '= (items.WaterSensorGarageAcqua.state == "OFF") ? "green" : "red"'
+                  header: Sensore acqua Garage
+                  item: WaterSensorGarageAcqua
+                  'on': 'true'
+              - component: oh-label-cell
+                config:
+                  color: '= (items.WaterSensorCucinaAcqua.state == "OFF") ? "green" : "red"'
+                  header: Sensore acqua Cucina
+                  item: WaterSensorCucinaAcqua
+                  'on': 'true'
+              - component: oh-label-cell
+                config:
+                  actionCommand: 'ON'
+                  actionItem: FGS222_006_SwitchBinary1
+                  color: '= (items.FGBS001_007_SensorBinary1.state == "OFF") ? "green" : "red"'
+                  header: Porta Garage
+                  icon: garage
+                  item: FGBS001_007_SensorBinary1
+                  'on': 'true'
+              - component: oh-label-cell
+                config:
+                  color: '= (items.WaterSensorBagnoVascaAcqua.state == "OFF") ? "green" : "red"'
+                  header: Sensore acqua Bagno Vasca
+                  item: WaterSensorBagnoVascaAcqua
+                  'on': 'true'
+              - component: widget:pergotenda_blinds_widget
+                config:
+                  item: FGR223_014_BlindsControl
+  casa_dettaglio_sistema:
+    component: oh-layout-page
+    config:
+      label: Sonos e sistema
+    slots:
+      default:
+      - component: oh-block
+        config:
+          title: Sonos
+        slots:
+          default:
+          - component: oh-grid-cells
+            slots:
+              default:
+              - component: widget:sonos_single_speaker_control
+                config:
+                  item_add: SonosEraStudio_Add
+                  item_control: SonosEraStudio_Control
+                  item_coordinator: SonosEraStudio_Coordinator
+                  item_currentalbumart: SonosEraStudio_CurrentAlbumArt
+                  item_currentartist: SonosEraStudio_CurrentArtist
+                  item_currenttitle: SonosEraStudio_CurrentTitle
+                  item_mute: SonosEraStudio_Mute
+                  item_standalone: SonosEraStudio_Standalone
+                  item_state: SonosEraStudio_State
+                  item_volume: SonosEraStudio_Volume
+                  item_zonegroupid: SonosEraStudio_ZoneGroupId
+                  other1_coordinator: SonosBeam_Coordinator
+                  other1_name: Soggiorno
+                  other1_zonegroupid: SonosBeam_ZoneGroupId
+                  other2_coordinator: SonosEraLetto_Coordinator
+                  other2_name: Letto
+                  other2_zonegroupid: SonosEraLetto_ZoneGroupId
+                  other_speakers_count: 2.0
+                  speaker_icon: speaker_2_fill
+                  speaker_name: Studio
+              - component: widget:sonos_single_speaker_control
+                config:
+                  item_add: SonosBeam_Add
+                  item_control: SonosBeam_Control
+                  item_coordinator: SonosBeam_Coordinator
+                  item_currentalbumart: SonosBeam_CurrentAlbumArt
+                  item_currentartist: SonosBeam_CurrentArtist
+                  item_currenttitle: SonosBeam_CurrentTitle
+                  item_mute: SonosBeam_Mute
+                  item_standalone: SonosBeam_Standalone
+                  item_state: SonosBeam_State
+                  item_volume: SonosBeam_Volume
+                  item_zonegroupid: SonosBeam_ZoneGroupId
+                  other1_coordinator: SonosEraStudio_Coordinator
+                  other1_name: Studio
+                  other1_zonegroupid: SonosEraStudio_ZoneGroupId
+                  other2_coordinator: SonosEraLetto_Coordinator
+                  other2_name: Letto
+                  other2_zonegroupid: SonosEraLetto_ZoneGroupId
+                  other_speakers_count: 2.0
+                  speaker_icon: speaker_2_fill
+                  speaker_name: Soggiorno
+              - component: widget:sonos_single_speaker_control
+                config:
+                  item_add: SonosEraLetto_Add
+                  item_control: SonosEraLetto_Control
+                  item_coordinator: SonosEraLetto_Coordinator
+                  item_currentalbumart: SonosEraLetto_CurrentAlbumArt
+                  item_currentartist: SonosEraLetto_CurrentArtist
+                  item_currenttitle: SonosEraLetto_CurrentTitle
+                  item_mute: SonosEraLetto_Mute
+                  item_standalone: SonosEraLetto_Standalone
+                  item_state: SonosEraLetto_State
+                  item_volume: SonosEraLetto_Volume
+                  item_zonegroupid: SonosEraLetto_ZoneGroupId
+                  other1_coordinator: SonosEraStudio_Coordinator
+                  other1_name: Studio
+                  other1_zonegroupid: SonosEraStudio_ZoneGroupId
+                  other2_coordinator: SonosBeam_Coordinator
+                  other2_name: Soggiorno
+                  other2_zonegroupid: SonosBeam_ZoneGroupId
+                  other_speakers_count: 2.0
+                  speaker_name: Letto
+      - component: oh-block
+        config:
+          title: Sistema
+        slots:
+          default:
+          - component: oh-grid-cells
+            slots:
+              default:
+              - component: oh-label-cell
+                config:
+                  action: options
+                  actionItem: Cm3panel
+                  actionOptions: sudo /bin/systemctl restart chromium.service=RestartX
+                  item: Cm3panel
+                  label: RestartX
+                  title: Cm3PANEL X restart
+              - component: oh-label-cell
+                config:
+                  action: toggle
+                  actionCommand: 'ON'
+                  actionCommandAlt: 'OFF'
+                  actionItem: VoglioDormire
+                  header: Voglio Dormire
+                  item: VoglioDormire
+              - component: oh-cell
+                config:
+                  action: options
+                  actionCommand: group_all
+                  actionItem: Sonos_Group_Command
+                  actionOptions: group_studio_all=Raggruppa a Studio, group_soggiorno_all=Raggruppa a Soggiorno, group_letto_all=Raggruppa a Letto, ungroup_all=Sciogli gruppo
+                  header: Sonos Multistanza

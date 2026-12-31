@@ -1,0 +1,219 @@
+# Widget riassuntivi della pagina Casa
+version: 1
+widgets:
+  casa_stato:
+    tags:
+    - casa
+    props:
+      parameters:
+        titolo:
+          label: Titolo
+          description: Nome dell'impianto
+          type: TEXT
+          required: true
+        icona:
+          label: Icona
+          description: Icona, es. f7:flame
+          type: TEXT
+          required: false
+        stato:
+          label: Stato
+          description: Testo grande dello stato
+          type: TEXT
+          required: true
+        colore:
+          label: Colore
+          description: Colore dell'icona
+          type: TEXT
+          required: false
+        dettaglio:
+          label: Dettaglio
+          description: Riga piccola sotto lo stato
+          type: TEXT
+          required: false
+        pagina:
+          label: Pagina
+          description: Pagina aperta al tocco
+          type: TEXT
+          required: false
+          context: page
+    component: oh-label-card
+    config:
+      title: =props.titolo
+      label: =props.stato
+      icon: =props.icona
+      iconColor: =props.colore
+      iconSize: 36
+      fontSize: 22px
+      fontWeight: '600'
+      footer: =props.dettaglio
+      action: navigate
+      actionPage: =props.pagina
+  casa_presenza:
+    tags:
+    - casa
+    component: oh-list-card
+    config:
+      title: Presenza
+      simpleList: false
+    slots:
+      default:
+      - component: oh-list-item
+        config:
+          title: Alice
+          icon: f7:person_circle_fill
+          iconColor: '=(items.Alice.state === ''ON'') ? ''green'' : ''gray'''
+          after: '=(items.Alice.state === ''ON'') ? ''In casa'' : (items.Alice.state === ''OFF'') ? ''Fuori'' : ''Sconosciuto'''
+      - component: oh-list-item
+        config:
+          title: Graziella
+          icon: f7:person_circle_fill
+          iconColor: '=(items.Graziella.state === ''ON'') ? ''green'' : ''gray'''
+          after: '=(items.Graziella.state === ''ON'') ? ''In casa'' : (items.Graziella.state === ''OFF'') ? ''Fuori'' : ''Sconosciuto'''
+      - component: oh-list-item
+        config:
+          title: Massimiliano
+          icon: f7:person_circle_fill
+          iconColor: '=(items.Massimiliano.state === ''ON'') ? ''green'' : ''gray'''
+          after: '=(items.Massimiliano.state === ''ON'') ? ''In casa'' : (items.Massimiliano.state === ''OFF'') ? ''Fuori'' : ''Sconosciuto'''
+      - component: oh-list-item
+        config:
+          title: Elena
+          icon: f7:person_circle_fill
+          iconColor: '=(items.Elena.state === ''ON'') ? ''green'' : ''gray'''
+          after: '=(items.Elena.state === ''ON'') ? ''In casa'' : (items.Elena.state === ''OFF'') ? ''Fuori'' : ''Sconosciuto'''
+  casa_clima:
+    tags:
+    - casa
+    component: oh-list-card
+    config:
+      title: Clima
+      simpleList: false
+    slots:
+      default:
+      - component: oh-label-item
+        config:
+          title: Interna (corridoio)
+          icon: f7:thermometer
+          iconColor: orange
+          item: SonoOffT
+          action: analyzer
+          actionAnalyzerCoordSystem: time
+          actionAnalyzerItems:
+          - SonoOffT
+      - component: oh-label-item
+        config:
+          title: Umidità
+          icon: f7:drop
+          iconColor: blue
+          item: SonoOffH
+          action: analyzer
+          actionAnalyzerCoordSystem: time
+          actionAnalyzerItems:
+          - SonoOffH
+      - component: oh-label-item
+        config:
+          title: Esterna
+          icon: f7:cloud_sun
+          iconColor: gray
+          item: OneCallAPIweatherandforecast_Current_Temperature
+          action: analyzer
+          actionAnalyzerCoordSystem: time
+          actionAnalyzerItems:
+          - OneCallAPIweatherandforecast_Current_Temperature
+      - component: oh-list-item
+        config:
+          title: Condizionatori
+          icon: f7:snow
+          iconColor: '=((items.DaikinACUnit_Power_Soggiorno.state === ''ON'' ? 1 : 0) + (items.DaikinACUnit_Power_Letto.state === ''ON'' ? 1 : 0) + (items.DaikinACUnit_Power_Cameretta.state === ''ON'' ? 1 : 0) + (items.DaikinACUnit_Power_Studio.state === ''ON'' ? 1 : 0)) === 0 ? ''gray'' : ''green'''
+          after: '=((items.DaikinACUnit_Power_Soggiorno.state === ''ON'' ? 1 : 0) + (items.DaikinACUnit_Power_Letto.state === ''ON'' ? 1 : 0) + (items.DaikinACUnit_Power_Cameretta.state === ''ON'' ? 1 : 0) + (items.DaikinACUnit_Power_Studio.state === ''ON'' ? 1 : 0)) === 0 ? ''Spenti'' : ((items.DaikinACUnit_Power_Soggiorno.state === ''ON'' ? 1 : 0) + (items.DaikinACUnit_Power_Letto.state === ''ON'' ? 1 : 0) + (items.DaikinACUnit_Power_Cameretta.state === ''ON'' ? 1 : 0) + (items.DaikinACUnit_Power_Studio.state === ''ON'' ? 1 : 0)) + '' su 4 accesi'''
+          action: navigate
+          actionPage: page:casa_dettaglio_clima
+  casa_energia:
+    tags:
+    - casa
+    component: oh-list-card
+    config:
+      title: Energia
+      simpleList: false
+    slots:
+      default:
+      - component: oh-label-item
+        config:
+          title: Produzione
+          icon: f7:sun_max
+          iconColor: green
+          item: I_AC_Power_Value
+          action: analyzer
+          actionAnalyzerCoordSystem: time
+          actionAnalyzerItems:
+          - I_AC_Power_Value
+      - component: oh-label-item
+        config:
+          title: Consumo casa
+          icon: f7:house
+          iconColor: blue
+          item: Power_Used
+          action: analyzer
+          actionAnalyzerCoordSystem: time
+          actionAnalyzerItems:
+          - Power_Used
+      - component: oh-label-item
+        config:
+          title: '=Number.parseFloat(items.M_Total_Real_Power_Value.state) >= 0 ? ''Immissione in rete'' : ''Prelievo da rete'''
+          icon: f7:bolt
+          iconColor: '=Number.parseFloat(items.M_Total_Real_Power_Value.state) >= 0 ? ''green'' : ''red'''
+          item: M_Total_Real_Power_Value_abs
+          action: analyzer
+          actionAnalyzerCoordSystem: time
+          actionAnalyzerItems:
+          - M_Total_Real_Power_Value
+      - component: oh-list-item
+        config:
+          title: Oggi prodotta / consumata
+          icon: f7:chart_bar
+          iconColor: gray
+          after: =items.SE5000_AggregateDayProduction.displayState + ' / ' + items.SE5000_AggregateDayConsumption.displayState
+          action: navigate
+          actionPage: page:casa_dettaglio_energia
+  casa_sicurezza:
+    tags:
+    - casa
+    component: oh-list-card
+    config:
+      title: Aperture e allagamento
+      simpleList: false
+    slots:
+      default:
+      - component: oh-list-item
+        config:
+          title: Porta garage
+          icon: f7:lock_fill
+          iconColor: '=(items.FGBS001_007_SensorBinary1.state === ''ON'') ? ''red'' : (items.FGBS001_007_SensorBinary1.state === ''OFF'') ? ''green'' : ''gray'''
+          after: '=(items.FGBS001_007_SensorBinary1.state === ''ON'') ? ''APERTA'' : (items.FGBS001_007_SensorBinary1.state === ''OFF'') ? ''Chiusa'' : ''Sconosciuto'''
+          action: navigate
+          actionPage: page:casa_dettaglio_sicurezza
+      - component: oh-list-item
+        config:
+          title: Perdite d'acqua
+          icon: f7:drop_triangle
+          iconColor: '=(items.WaterSensorGarageAcqua.state === ''ON'' || items.WaterSensorCucinaAcqua.state === ''ON'' || items.WaterSensorBagnoVascaAcqua.state === ''ON'') ? ''red'' : (items.WaterSensorGarageAcqua.state === ''OFF'' && items.WaterSensorCucinaAcqua.state === ''OFF'' && items.WaterSensorBagnoVascaAcqua.state === ''OFF'') ? ''green'' : ''orange'''
+          after: '=(items.WaterSensorGarageAcqua.state === ''ON'' || items.WaterSensorCucinaAcqua.state === ''ON'' || items.WaterSensorBagnoVascaAcqua.state === ''ON'') ? ''RILEVATA'' : (items.WaterSensorGarageAcqua.state === ''OFF'' && items.WaterSensorCucinaAcqua.state === ''OFF'' && items.WaterSensorBagnoVascaAcqua.state === ''OFF'') ? ''Nessuna'' : ''Sensore non disponibile'''
+          action: navigate
+          actionPage: page:casa_dettaglio_sicurezza
+      - component: oh-list-item
+        config:
+          title: Pergotenda
+          icon: f7:umbrella
+          iconColor: gray
+          after: '=Number.parseFloat(items.FGR223_014_BlindsControl.state) <= 10 ? ''Chiusa'' : Number.parseFloat(items.FGR223_014_BlindsControl.state) >= 90 ? ''Aperta'' : Number.parseFloat(items.FGR223_014_BlindsControl.state) >= 0 ? ''Semi-aperta'' : ''Sconosciuto'''
+          action: navigate
+          actionPage: page:casa_dettaglio_sicurezza
+      - component: oh-list-item
+        config:
+          title: Rete 220V
+          icon: f7:bolt_circle
+          iconColor: '=(items.Prodino0_optoIn2.state === ''1'') ? ''red'' : (items.Prodino0_optoIn2.state === ''0'') ? ''green'' : ''gray'''
+          after: '=(items.Prodino0_optoIn2.state === ''1'') ? ''MANCANZA'' : (items.Prodino0_optoIn2.state === ''0'') ? ''Presente'' : ''Sconosciuto'''
+          action: navigate
+          actionPage: page:casa_dettaglio_sicurezza
