@@ -832,7 +832,7 @@
         "type": "function",
         "z": "cf493e8bc24e1616",
         "name": "Output Caldaia",
-        "func": "let modo = global.get('riscaldamentoModo') || 1;\nlet stato = global.get('statoCaldaia') || 'OFF';\nlet elenaPresente = global.get('elenaPresente') || false;\nconst consenso = msg.payload === true;\n\n// Se Elena è presente E siamo in modo AUTO, blocca la caldaia\nlet bloccoPresenza = (elenaPresente && modo === 1);\n\nlet out = null;\n\nif (modo !== 2 && consenso && !bloccoPresenza && stato !== 'ON') {\n    out = {payload: 'ON'};\n    global.set('statoCaldaia', 'ON');\n} else if ((!consenso || modo === 2 || bloccoPresenza) && stato !== 'OFF') {\n    out = {payload: 'OFF'};\n    global.set('statoCaldaia', 'OFF');\n}\n\nlet statusText = global.get('statoCaldaia');\nif (bloccoPresenza) statusText += ' (Elena)';\nnode.status({fill: (consenso && !bloccoPresenza) ? 'green' : 'grey', shape: 'dot', text: statusText});\n\nreturn [out, {payload: global.get('statoCaldaia'), blocco: bloccoPresenza}];",
+        "func": "let modo = global.get('riscaldamentoModo') || 1;\nlet stato = global.get('statoCaldaia') || 'OFF';\nlet elenaPresente = global.get('elenaPresente') || false;\nconst consenso = msg.payload === true;\n\n// Se Elena è presente E siamo in modo AUTO, blocca la caldaia\nlet bloccoPresenza = (elenaPresente && modo === 1);\n\nlet out = null;\n\nif (modo !== 2 && consenso && !bloccoPresenza && stato !== 'ON') {\n    out = {payload: 'ON'};\n    global.set('statoCaldaia', 'ON');\n} else if ((!consenso || modo === 2 || bloccoPresenza) && stato !== 'OFF') {\n    out = {payload: 'OFF'};\n    global.set('statoCaldaia', 'OFF');\n}\n\nlet statusText = global.get('statoCaldaia');\nif (bloccoPresenza) statusText += ' (Elena)';\nnode.status({fill: (consenso && !bloccoPresenza) ? 'green' : 'grey', shape: 'dot', text: statusText});\n\nreturn [out, {payload: global.get('statoCaldaia'), blocco: bloccoPresenza, allarme: global.get('caldaiaAllarme') || ''}];",
         "outputs": 2,
         "timeout": 0,
         "noerr": 0,
@@ -921,7 +921,7 @@
         "width": "3",
         "height": "1",
         "head": "",
-        "format": "<template>\n    <div class=\"caldaia-row\">\n        <span class=\"label\">Caldaia</span>\n        <div class=\"stato\">\n            <svg v-if=\"accesa\" viewBox=\"0 0 24 24\" class=\"flame on\">\n                <path d=\"M12 2c-1 4-4 6-4 10 0 3 2 5 4 5s4-2 4-5c0-4-3-6-4-10z\" fill=\"#FF6B35\"/>\n                <path d=\"M12 8c-.5 2-2 3-2 5 0 1.5 1 2.5 2 2.5s2-1 2-2.5c0-2-1.5-3-2-5z\" fill=\"#FFD93D\"/>\n            </svg>\n            <svg v-else viewBox=\"0 0 24 24\" class=\"flame off\">\n                <path d=\"M12 2c-1 4-4 6-4 10 0 3 2 5 4 5s4-2 4-5c0-4-3-6-4-10z\" fill=\"#444\"/>\n            </svg>\n            <span :class=\"statusClass\">{{ statusText }}</span>\n        </div>\n    </div>\n</template>\n<script>\nexport default {\n    data() { return { accesa: false, blocco: false } },\n    computed: {\n        statusText() {\n            if (this.blocco) return 'BLOCCO 👤';\n            return this.accesa ? 'ACCESA' : 'SPENTA';\n        },\n        statusClass() {\n            if (this.blocco) return 'blocked';\n            return this.accesa ? 'on' : 'off';\n        }\n    },\n    watch: {\n        msg(m) {\n            if (m && m.payload !== undefined) {\n                this.accesa = (m.payload === 'ON' || m.payload === true || m.payload === 1);\n                this.blocco = m.blocco || false;\n            }\n        }\n    }\n}\n</script>\n<style>\n.caldaia-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #16213e; border-radius: 8px; font-family: sans-serif; }\n.label { color: #888; font-size: 14px; }\n.stato { display: flex; align-items: center; gap: 8px; }\n.flame { width: 24px; height: 24px; }\n.flame.on { filter: drop-shadow(0 0 6px #FF6B35); animation: flicker 0.4s infinite alternate; }\n@keyframes flicker { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0.85; transform: scale(0.95); } }\n.stato span { font-size: 14px; font-weight: bold; }\n.stato span.on { color: #FF6B35; }\n.stato span.off { color: #666; }\n.stato span.blocked { color: #9C27B0; }\n</style>",
+        "format": "<template>\n    <div class=\"caldaia-row\">\n        <span class=\"label\" :class=\"{ allarme: allarme }\">{{ allarme ? '⚠ ' + allarme : 'Caldaia' }}</span>\n        <div class=\"stato\">\n            <svg v-if=\"accesa\" viewBox=\"0 0 24 24\" class=\"flame on\">\n                <path d=\"M12 2c-1 4-4 6-4 10 0 3 2 5 4 5s4-2 4-5c0-4-3-6-4-10z\" fill=\"#FF6B35\"/>\n                <path d=\"M12 8c-.5 2-2 3-2 5 0 1.5 1 2.5 2 2.5s2-1 2-2.5c0-2-1.5-3-2-5z\" fill=\"#FFD93D\"/>\n            </svg>\n            <svg v-else viewBox=\"0 0 24 24\" class=\"flame off\">\n                <path d=\"M12 2c-1 4-4 6-4 10 0 3 2 5 4 5s4-2 4-5c0-4-3-6-4-10z\" fill=\"#444\"/>\n            </svg>\n            <span :class=\"statusClass\">{{ statusText }}</span>\n        </div>\n    </div>\n</template>\n<script>\nexport default {\n    data() { return { accesa: false, blocco: false, allarme: '' } },\n    computed: {\n        statusText() {\n            if (this.blocco) return 'BLOCCO 👤';\n            return this.accesa ? 'ACCESA' : 'SPENTA';\n        },\n        statusClass() {\n            if (this.blocco) return 'blocked';\n            return this.accesa ? 'on' : 'off';\n        }\n    },\n    watch: {\n        msg(m) {\n            if (m && m.payload !== undefined) {\n                this.accesa = (m.payload === 'ON' || m.payload === true || m.payload === 1);\n                this.blocco = m.blocco || false;\n                this.allarme = m.allarme || '';\n            }\n        }\n    }\n}\n</script>\n<style>\n.caldaia-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #16213e; border-radius: 8px; font-family: sans-serif; }\n.label { color: #888; font-size: 14px; }\n.label.allarme { color: #ff6b6b; font-weight: bold; }\n.stato { display: flex; align-items: center; gap: 8px; }\n.flame { width: 24px; height: 24px; }\n.flame.on { filter: drop-shadow(0 0 6px #FF6B35); animation: flicker 0.4s infinite alternate; }\n@keyframes flicker { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0.85; transform: scale(0.95); } }\n.stato span { font-size: 14px; font-weight: bold; }\n.stato span.on { color: #FF6B35; }\n.stato span.off { color: #666; }\n.stato span.blocked { color: #9C27B0; }\n</style>",
         "storeOutMessages": true,
         "passthru": false,
         "resendOnRefresh": true,
@@ -1947,6 +1947,158 @@
         "wires": [
             [
                 "d87b3404a3f05539"
+            ]
+        ]
+    },
+    {
+        "id": "ca1da1a000000001",
+        "type": "comment",
+        "z": "cf493e8bc24e1616",
+        "name": "=== CONTROLLO STATO REALE CALDAIA ===",
+        "info": "Per cambiare l'intervallo: apri \"Controllo caldaia ogni (s)\", modifica il numero e premi Deploy. Minimo 15 secondi.",
+        "x": 210,
+        "y": 840,
+        "wires": []
+    },
+    {
+        "id": "ca1da1a000000002",
+        "type": "inject",
+        "z": "cf493e8bc24e1616",
+        "name": "Controllo caldaia ogni (s)",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.5,
+        "topic": "",
+        "payload": "60",
+        "payloadType": "num",
+        "x": 170,
+        "y": 900,
+        "wires": [
+            [
+                "ca1da1a000000003"
+            ]
+        ]
+    },
+    {
+        "id": "ca1da1a000000003",
+        "type": "change",
+        "z": "cf493e8bc24e1616",
+        "name": "controlloCaldaiaSec",
+        "rules": [
+            {
+                "t": "set",
+                "p": "controlloCaldaiaSec",
+                "pt": "global",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 430,
+        "y": 900,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ca1da1a000000004",
+        "type": "inject",
+        "z": "cf493e8bc24e1616",
+        "name": "5s",
+        "props": [],
+        "repeat": "5",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "5",
+        "topic": "",
+        "x": 130,
+        "y": 960,
+        "wires": [
+            [
+                "ca1da1a000000005"
+            ]
+        ]
+    },
+    {
+        "id": "ca1da1a000000005",
+        "type": "function",
+        "z": "cf493e8bc24e1616",
+        "name": "Timer controllo",
+        "func": "// Ogni N secondi (variabile globale controlloCaldaiaSec) chiede al relè il suo stato reale e poi lo legge.\n// Uscite: 1 = REFRESH al relè, 2 = lettura stato (al giro successivo, 5 s dopo)\nconst ora = Date.now();\nconst sec = Math.max(15, Number(global.get('controlloCaldaiaSec')) || 60);\nconst attesa = context.get('attesa');\nif (attesa) {\n    context.set('attesa', null);\n    return [null, { richiesto: attesa }];\n}\nlet ultimo = context.get('ultimo');\nif (!ultimo) { context.set('ultimo', ora); return null; }   // all'avvio lascia prima lavorare il termostato\nif (ora - ultimo < sec * 1000) return null;\nif (context.get('inviato') && global.get('caldaiaRisposta') !== ultimo) {\n    if (global.get('caldaiaAllarme') !== 'openHAB non risponde') node.warn('Controllo caldaia: openHAB non risponde');\n    global.set('caldaiaAllarme', 'openHAB non risponde');\n    node.status({ fill: 'red', shape: 'ring', text: 'openHAB non risponde' });\n} else {\n    node.status({ fill: 'green', shape: 'dot', text: 'ogni ' + sec + ' s' });\n}\ncontext.set('ultimo', ora);\ncontext.set('attesa', ora);\ncontext.set('inviato', true);\nreturn [{ payload: 'REFRESH' }, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 960,
+        "wires": [
+            [
+                "ca1da1a000000006"
+            ],
+            [
+                "ca1da1a000000007"
+            ]
+        ]
+    },
+    {
+        "id": "ca1da1a000000006",
+        "type": "openhab4-out",
+        "z": "cf493e8bc24e1616",
+        "name": "Rileggi relè",
+        "controller": "c4421eb9d76916ca",
+        "itemname": "FGS221_002_SwitchBinary2",
+        "topic": "ItemCommand",
+        "payload": "",
+        "x": 540,
+        "y": 940,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ca1da1a000000007",
+        "type": "openhab4-get",
+        "z": "cf493e8bc24e1616",
+        "name": "Stato reale",
+        "controller": "c4421eb9d76916ca",
+        "itemname": "FGS221_002_SwitchBinary2",
+        "x": 540,
+        "y": 1000,
+        "wires": [
+            [
+                "ca1da1a000000008"
+            ]
+        ]
+    },
+    {
+        "id": "ca1da1a000000008",
+        "type": "function",
+        "z": "cf493e8bc24e1616",
+        "name": "Verifica caldaia",
+        "func": "// Confronta lo stato reale con quello voluto dal termostato (statoCaldaia) e, se serve, reinvia il comando.\nglobal.set('caldaiaRisposta', msg.richiesto);\nconst voluto = global.get('statoCaldaia');\nif (voluto !== 'ON' && voluto !== 'OFF') return null;\nconst reale = msg.payload;\n// Se dopo il REFRESH lo stato non è stato aggiornato, il relè non ha risposto: il valore letto non è affidabile\nconst agg = msg.item_data && msg.item_data.lastStateUpdate;\nconst risponde = typeof agg !== 'number' || agg >= msg.richiesto;\nconst prima = global.get('caldaiaAllarme') || '';\n\nif (risponde && reale === voluto) {\n    if (prima) node.warn('Caldaia: stato reale ' + reale + ' confermato');\n    global.set('caldaiaAllarme', '');\n    node.status({ fill: 'green', shape: 'dot', text: reale + ' confermato' });\n    return null;\n}\nconst allarme = risponde ? 'Comando reinviato' : 'Relè non risponde';\nif (allarme !== prima) node.warn('Caldaia: voluto ' + voluto + ', letto ' + reale + (risponde ? '' : ' (non aggiornato)') + ' - reinvio ' + voluto);\nglobal.set('caldaiaAllarme', allarme);\nnode.status({ fill: 'red', shape: 'ring', text: allarme + ': ' + voluto });\nreturn { payload: voluto };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 740,
+        "y": 1000,
+        "wires": [
+            [
+                "182db1d7c70389f2"
             ]
         ]
     }
