@@ -2101,5 +2101,69 @@
                 "182db1d7c70389f2"
             ]
         ]
+    },
+    {
+        "id": "ca5a0b0000000001",
+        "type": "comment",
+        "z": "cf493e8bc24e1616",
+        "name": "=== PROFILO ATTIVO VERSO OPENHAB ===",
+        "info": "",
+        "x": 210,
+        "y": 1080,
+        "wires": []
+    },
+    {
+        "id": "ca5a0b0000000002",
+        "type": "inject",
+        "z": "cf493e8bc24e1616",
+        "name": "30s",
+        "props": [],
+        "repeat": "30",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "10",
+        "topic": "",
+        "x": 130,
+        "y": 1140,
+        "wires": [
+            [
+                "ca5a0b0000000003"
+            ]
+        ]
+    },
+    {
+        "id": "ca5a0b0000000003",
+        "type": "function",
+        "z": "cf493e8bc24e1616",
+        "name": "Profilo attivo",
+        "func": "// Solo lettura: giornoSpeciale è calcolato da \"Calcolo Termostato\"\nconst g = global.get('giornoSpeciale');\nconst nome = g && g.profilo ? g.profilo : '-';\nnode.status({ fill: g ? 'green' : 'grey', shape: 'dot', text: nome });\nreturn { payload: nome };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 1140,
+        "wires": [
+            [
+                "ca5a0b0000000004"
+            ]
+        ]
+    },
+    {
+        "id": "ca5a0b0000000004",
+        "type": "openhab4-out",
+        "z": "cf493e8bc24e1616",
+        "name": "Profilo",
+        "controller": "c4421eb9d76916ca",
+        "itemname": "Riscaldamento_Profilo",
+        "topic": "ItemUpdate",
+        "payload": "",
+        "x": 540,
+        "y": 1140,
+        "wires": [
+            []
+        ]
     }
 ]

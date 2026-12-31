@@ -1,0 +1,2 @@
+// Profilo giornaliero (festivi) attivo nel cronotermostato: aggiornato da Node-RED ogni 30s, "-" = programma settimanale
+String Riscaldamento_Profilo "Profilo riscaldamento [%s]" <calendar> (gMapDb)

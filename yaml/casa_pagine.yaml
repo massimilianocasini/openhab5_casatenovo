@@ -42,7 +42,7 @@ pages:
                       icona: f7:flame_fill
                       stato: '=(items.FGS221_002_SwitchBinary2.state === ''ON'') ? ''Accesa'' : (items.FGS221_002_SwitchBinary2.state === ''OFF'') ? ''Spenta'' : ''Sconosciuto'''
                       colore: '=(items.FGS221_002_SwitchBinary2.state === ''ON'') ? ''red'' : ''gray'''
-                      dettaglio: '=items.Riscaldamento_Modo.state === ''1'' ? ''Automatico, obiettivo '' + items.Riscaldamento_Auto_SP.displayState : items.Riscaldamento_Modo.state === ''3'' ? ''Manuale, obiettivo '' + items.Riscaldamento_Man_SP.displayState : items.Riscaldamento_Modo.state === ''2'' ? ''Riscaldamento disattivato'' : '' '''
+                      dettaglio: '=items.Riscaldamento_Modo.state === ''1'' ? ''Automatico, obiettivo '' + items.Riscaldamento_Auto_SP.displayState + ((!items.Riscaldamento_Profilo.state || [''-'', ''NULL'', ''UNDEF''].includes(items.Riscaldamento_Profilo.state)) ? '''' : '' · Profilo: '' + items.Riscaldamento_Profilo.state) : items.Riscaldamento_Modo.state === ''3'' ? ''Manuale, obiettivo '' + items.Riscaldamento_Man_SP.displayState : items.Riscaldamento_Modo.state === ''2'' ? ''Riscaldamento disattivato'' : '' '''
                       pagina: page:casa_dettaglio_clima
               - component: oh-grid-col
                 config:
