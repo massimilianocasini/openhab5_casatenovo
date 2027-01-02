@@ -9,6 +9,7 @@ end
 rule "Chiusura Acqua in caso di allagamento"
 when 
     Member of gWaterSensor1 changed from OFF to ON or
+    Member of gWaterSensor3 changed from OFF to ON or
     Member of gWaterSensor2 changed from OFF to ON 
 then
     val pushoverActions = getActions("pushover", "pushover:pushover-account:account")
@@ -35,6 +36,7 @@ end
 rule "Fine allagamento"
 when 
     Member of gWaterSensor1 changed from ON to OFF or
+    Member of gWaterSensor3 changed from ON to OFF or
     Member of gWaterSensor2 changed from ON to OFF
 then
     val pushoverActions = getActions("pushover", "pushover:pushover-account:account")

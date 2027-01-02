@@ -1,8 +1,8 @@
 Dimmer SonosBeam_Volume             "Volume Soggiorno [%.1f %%]" <soundvolume>  (gLivingSpeaker) ["SoundVolume", "Control"]  {channel="sonos:Beam:RINCON_542A1BD8C3C601400:volume"}
 String SonosBeam_NotificationSound  "Volume Soggiorno [%.1f %%]"      <soundvolume>  (gLivingSpeaker)                             {channel="sonos:Beam:RINCON_542A1BD8C3C601400:notificationsound"}
-Player SonosBeam_Control         "Control Soggiorno"            <switch>       (gLivingSpeaker) ["Mode", "Status"]                  {channel="sonos:Beam:RINCON_542A1BD8C3C601400:control"}
-Switch SonosBeam_Mute         "Mute Soggiorno"             <soundvolume_mute> (gLivingSpeaker) ["Status"] {channel="sonos:Beam:RINCON_542A1BD8C3C601400:mute"}
-Switch SonosBeam_LED          "LED Soggiorno"              <switch>           (gOfficeSpeaker)["Status"] {channel="sonos:Beam:RINCON_542A1BD8C3C601400:led"}
+Player SonosBeam_Control         "Control Soggiorno"            <switch>       (gLivingSpeaker) ["Control", "MediaControl"]                  {channel="sonos:Beam:RINCON_542A1BD8C3C601400:control"}
+Switch SonosBeam_Mute         "Mute Soggiorno"             <soundvolume_mute> (gLivingSpeaker) ["Switch", "SoundVolume"] {channel="sonos:Beam:RINCON_542A1BD8C3C601400:mute"}
+Switch SonosBeam_LED          "LED Soggiorno"              <switch>           (gLivingSpeaker)["Status"] {channel="sonos:Beam:RINCON_542A1BD8C3C601400:led"}
 String SonosBeam_CurrentTitle "Now playing Soggiorno [%s]" <text>             (gLivingSpeaker)["Status"]{channel="sonos:Beam:RINCON_542A1BD8C3C601400:currenttitle"}
 String SonosBeam_State        "Status Soggiorno [%s]"      <text>             (gLivingSpeaker) ["Status"]{channel="sonos:Beam:RINCON_542A1BD8C3C601400:state"}
 //String SonosBeam_PlayUri      "Playing URI Soggiorno [%s]" <text>             (gLivingSpeaker)["Status"] {channel="sonos:Beam:RINCON_542A1BD8C3C601400:playuri"}
@@ -19,8 +19,8 @@ String SonosBeam_Coordinator         "UDN coordinator Soggiorno"              (g
 
 Dimmer SonosEraStudio_Volume            "Volume Studio[%.1f %%]" <soundvolume>         (gOfficeSpeaker) ["Control", "SoundVolume"] {channel="sonos:Era100:RINCON_F0F6C1A32C0E01400:volume"}
 String SonosEraStudio_NotificationSound "Volume [%.1f %%]" <soundvolume>                (gOfficeSpeaker) {channel="sonos:Era100:RINCON_F0F6C1A32C0E01400:notificationsound"} 
-Player SonosEraStudio_Control        "Control Studio"            <switch>                (gOfficeSpeaker) ["Mode", "Status"] {channel="sonos:Era100:RINCON_F0F6C1A32C0E01400:control"}
-Switch SonosEraStudio_Mute         "Mute Studio"             <soundvolume_mute> (gOfficeSpeaker) ["Status"] {channel="sonos:Era100:RINCON_F0F6C1A32C0E01400:mute"}
+Player SonosEraStudio_Control        "Control Studio"            <switch>                (gOfficeSpeaker) ["Control", "MediaControl"] {channel="sonos:Era100:RINCON_F0F6C1A32C0E01400:control"}
+Switch SonosEraStudio_Mute         "Mute Studio"             <soundvolume_mute> (gOfficeSpeaker) ["Switch", "SoundVolume"] {channel="sonos:Era100:RINCON_F0F6C1A32C0E01400:mute"}
 Switch SonosEraStudio_LED          "LED Studio"              <switch>           (gOfficeSpeaker)["Status"] {channel="sonos:Era100:RINCON_F0F6C1A32C0E01400:led"}
 String SonosEraStudio_CurrentTitle "Now playing Studio [%s]" <text>             (gOfficeSpeaker)["Status"]{channel="sonos:Era100:RINCON_F0F6C1A32C0E01400:currenttitle"}
 String SonosEraStudio_State        "Status Studio [%s]"      <text>             (gOfficeSpeaker) ["Status"]{channel="sonos:Era100:RINCON_F0F6C1A32C0E01400:state"}
@@ -40,8 +40,8 @@ String SonosEraStudio_Favorite "Preferito Studio" <text> (gOfficeSpeaker) ["Stat
 
 Dimmer SonosEraLetto_Volume             "Volume Letto[%.1f %%]"   <soundvolume> (gBedroom1Speaker)        ["Control", "SoundVolume"]      {channel="sonos:Era100:RINCON_C43875933BE401400:volume"}
 String SonosEraLetto_NotificationSound  "Volume Letto [%.1f %%]"          <soundvolume>  (gBedroom1Speaker)   {channel="sonos:Era100:RINCON_C43875933BE401400:notificationsound"}  
-Player SonosEraLetto_Control         "Control Letto"                <switch>       (gBedroom1Speaker)       ["Mode", "Status"]          {channel="sonos:Era100:RINCON_C43875933BE401400:control"}
-Switch SonosEraLetto_Mute         "Mute Letto"                 <soundvolume_mute> (gBedroom1Speaker)       ["Status"] {channel="sonos:Era100:RINCON_C43875933BE401400:mute"}
+Player SonosEraLetto_Control         "Control Letto"                <switch>       (gBedroom1Speaker)       ["Control", "MediaControl"]          {channel="sonos:Era100:RINCON_C43875933BE401400:control"}
+Switch SonosEraLetto_Mute         "Mute Letto"                 <soundvolume_mute> (gBedroom1Speaker)       ["Switch", "SoundVolume"] {channel="sonos:Era100:RINCON_C43875933BE401400:mute"}
 Switch SonosEraLetto_LED          "LED Letto"                  <switch>           (gBedroom1Speaker)["Status"] {channel="sonos:Era100:RINCON_C43875933BE401400:led"}
 String SonosEraLetto_CurrentTitle "Now playing Letto [%s]" <text>             (gBedroom1Speaker)["Status"]{channel="sonos:Era100:RINCON_C43875933BE401400:currenttitle"}
 String SonosEraLetto_State        "Status Letto [%s]"      <text>             (gBedroom1Speaker) ["Status"]{channel="sonos:Era100:RINCON_C43875933BE401400:state"}

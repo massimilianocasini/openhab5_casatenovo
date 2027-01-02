@@ -4,7 +4,7 @@ Group gInfluxdbFast
 Group gInfluxdbChange
 Group:Number:AVG gAvgTemperatura "Temperatura media interna [%.1f °C]" <temperature> (gPianoterra)
 Group gAstroRadation "Astro" 
-Group gWeather "Che tempo che fa" ["WeatherService"]
+Group gWeather "Che tempo che fa" (gCasa) ["WeatherService"]
 Group gMapDb
 Group gSystemInfo
 Group gMQTT
@@ -21,7 +21,6 @@ Group  gHouseAlarm "House Alarm" { ga="SecuritySystem" [ pinNeeded="1234", armLe
 
 Group:Number:AVG gAvgUmidita "Umidità media interna [%.0f %%]" <humidity> (gPianoterra)
 
-Group:Number:AVG gAvgPressione "Pressione media [%.1f mbar]" (gPianoterra) 
 Group:Switch:OR(ON,OFF) gSwCondPower "Power condizionatori [%s]" <switch>
 Group:String:EQUALITY gEqCondMode "Modo Lavoro ALL" <settings> (gMapDb)
 Group:Number:EQUALITY gEqCondSetPoint "SetPoint All [%.1f °C]" <temperature> (gMapDb)
@@ -42,16 +41,15 @@ Group:Switch:OR(ON,OFF)   gPresence     "gPresence" <icon_presence>
             Group gSmartphone "SmartPhone" (gPianoterra) ["Smartphone"]
             
             Group gCorridor "Corridoio" (gPianoterra) ["Corridor"]
-                Group gCorridorTemp "Sensore SONOFF" (gCorridor) ["HVAC"]
+                Group gCorridorTemp "Sensore SONOFF" (gCorridor) ["TemperatureSensor"]
                 Group gCorridorLight "Luce Corridoio" <lightbulb> (gCorridor)  ["Lightbulb"]
                 Group gCorridorMotionDetector "IR Corridoio" (gCorridor) ["MotionDetector"]
                 Group gCorridorCaldaia "Stato caldaia" (gCorridor) ["Boiler"]
+                Group gTermostato "Termostato" <temperature> (gCorridor) ["Thermostat"]
         
-            Group gCorridor2 "Ingresso" (gPianoterra) ["Corridor"]
-                //Group:Dimmer:EQUALITY gIkeaEqualityCorridorB "Ingresso Intesità [%d %%]" <light> (gCorridor2) ["Lightbulb"]
-                //Group:Number:EQUALITY gIkeaEqualityCorridorCT "Ingresso Temperatura [%.0f K]" <light> (gCorridor2) ["Lightbulb"]
-                Group gIkeaCorridorB "Ingresso Intesità [%d %%]" <light> (gCorridor2) ["Lightbulb"]
-                Group:Number gIkeaCorridorCT "Ingresso Temperatura [%.0f K]" <light> (gCorridor2) ["Lightbulb"]
+            Group gCorridor2 "Ingresso" (gPianoterra) ["Entry"]
+                Group:Dimmer:EQUALITY gIkeaEqualityCorridorB "Ingresso Intesità [%d %%]" <light>
+                Group:Number:EQUALITY gIkeaEqualityCorridorCT "Ingresso Temperatura [%.0f K]" <light>
                 Group gCorridor2PowerOutlet "Ingresso Prese " (gCorridor2)  ["PowerOutlet"]
         
             Group gBedroom1 "Camera da letto" <bedroom> (gPianoterra) ["Bedroom"]
@@ -59,7 +57,7 @@ Group:Switch:OR(ON,OFF)   gPresence     "gPresence" <icon_presence>
                 Group gBedroom1Condizionamento "Controllo condizionamento Camera da Letto" (gBedroom1) ["AirConditioner"]
                 Group gBedroom1Blind "Tapparella" (gBedroom1) ["Blinds"]
                 Group gBedroom1Speaker "Speaker Letto" (gBedroom1) ["Speaker"]
-                Group gBedroom1HVAC "Temperatura/Umidità" (gBedroom1) ["HVAC"]
+                Group gBedroom1HVAC "Temperatura/Umidità" (gBedroom1) ["AirQualitySensor"]
 
             Group gBedroom2 "Cameretta" (gPianoterra) ["Bedroom"] { synonyms="Oli's Room" }
             // Group gBedroom2Temp "Termometro" (gBedroom2) ["HVAC"]
@@ -73,10 +71,11 @@ Group:Switch:OR(ON,OFF)   gPresence     "gPresence" <icon_presence>
                 Group gOfficeCondizionamento "Controllo condizionamento Studio" <climate> (gOffice) ["AirConditioner"]
                 Group gOfficeSpeaker "Speaker Studio" (gOffice) ["Speaker"]
                 Group gOfficeBlind "Tapparelle" (gOffice) ["Blinds"]
-                Group gOfficeHVAC "Temperatura/Umidità" (gOffice) ["HVAC"]
+                Group gOfficeHVAC "Temperatura/Umidità" (gOffice) ["AirQualitySensor"]
                 Group gCleaningRobot "Roomba" (gOffice) ["CleaningRobot"]
         
             Group gBagnoVasca "Bagno" (gPianoterra) ["Bathroom"]
+                Group gWaterSensor3 "Sensore acqua" (gBagnoVasca) ["LeakSensor"]
         
             Group gBagnoDoccia "Bagno doccia" (gPianoterra) ["Bathroom"]
         
@@ -87,14 +86,13 @@ Group:Switch:OR(ON,OFF)   gPresence     "gPresence" <icon_presence>
                 Group gQuadroElettrico "Quadro Elettrico" (gLivingroom) ["Sensor"]
                 Group gLivingRoomBlind "Tapparelle" (gLivingroom) ["Blinds"]
                 Group gLivingroomHVAC "Temperatura/Umidità" (gLivingroom) ["HVAC"]
-                Group gLivingroomLight "Luce Soggiorno" <lightbulb> (gLivingroom) ["Lightbulb"]
                 Group gLivingroomMotion "IR Occhio" (gLivingroom) ["MotionDetector"]
-                Group gLivingroomTV "TV" (gLivingroom) ["Projector"]
+                Group gLivingroomTV "TV" (gLivingroom) ["Television"]
                 Group gLivingSpeaker "Speaker Soggiorno" (gLivingroom) ["Speaker"]
 
             Group gKitchen "Cucina" (gPianoterra) ["Kitchen"]
                 Group gKitchenSpeaker "Speaker Cucina" (gKitchen) ["Speaker"]
-                Group gWaterSensor2 "Presenza acqua" (gKitchen) ["Sensor"]
+                Group gWaterSensor2 "Presenza acqua" (gKitchen) ["LeakSensor"]
                 //Group gKitchenPowerOutlet "Prese Cucina" (gKitchen)  ["PowerOutlet"]
             
             Group gGarden "Giardino" (gPianoterra) ["Garden"]
@@ -102,14 +100,17 @@ Group:Switch:OR(ON,OFF)   gPresence     "gPresence" <icon_presence>
                 Group gGardenSpeaker "Speaker" (gGarden) ["Speaker"]
                    
             Group gGarage "Garage" (gPianoterra) ["Garage"]
-                Group gWaterSensor1 "Sensore acqua" (gGarage) ["Sensor"]
+                Group gWaterSensor1 "Sensore acqua" (gGarage) ["LeakSensor"]
                 Group gGarageLight "Luce" <lightbulb> (gGarage) ["Lightbulb"]
                 Group gGarageDoor "Serranda Garage" (gGarage) ["GarageDoor"]
                 Group gGarageMotionDetector "IR Garage" (gGarage) ["MotionDetector"]
                 Group gValve "Elettrovalvola" (gGarage) ["Valve"]
                 Group gInverter "Inverter" (gGarage) ["Inverter"]
-                Group gMeter "Meter Inverter"(gGarage) ["Inverter"]
-                Group gFibaro3 "Termometro" (gGarage) ["HVAC"]
+                Group gMeter "Meter Inverter"(gGarage) ["ElectricMeter"]
+                Group gFibaro3 "Termometro" (gGarage) ["TemperatureSensor"]
                 Group gGaragePowerOut "Prese Garage" (gGarage)  ["PowerOutlet"]
+                Group gWallbox "Wallbox" (gGarage) ["EVSE"]
+                Group gSolarEdge "Impianto fotovoltaico (cloud)" <solarplant> (gGarage) ["SolarPanel"]
+                Group gLavatrice "Lavatrice" (gGarage) ["WashingMachine"]
         
    

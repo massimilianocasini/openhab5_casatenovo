@@ -24,18 +24,18 @@ Switch TimerPresa1Soggiorno "Attiva timer presa 1" <switch> (gLivingroomPowerOut
 Switch TimerPresa1Garage "Attiva timer presa 1" <switch> (gGaragePowerOut, gMapDb) ["Switch"]
 
 // --- Riscaldamento ---
-Number Riscaldamento_Modo    "Modo riscaldamento"  (gMapDb, gCorridor, thermostatGroup) 	{ ga="thermostatMode" } //Riscaldamento automatico (1) o manuale (3) o disabilitato (2)
-Number Riscaldamento_Man_SP "SetPoint Manuale [%.1f °C]" <temperature>  (gMapDb, gCorridor)  //SetPoint manuale riscaldamento
-Number Riscaldamento_Auto_SP "SetPoint Auto [%.1f °C]" <temperature> (gMapDb, gCorridor, thermostatGroup) {ga="thermostatTemperatureSetpoint" [roomHint="Corridoio"]}
-Number Riscaldamento_HvAC "Riscadamento GAS/GAS+ENE" <switch> (gCorridor) {stateDescription="" [options="0=GAS ONLY, 1=GAS+ENE"]} //Riscaldamento con o senza condizionatori
+Number Riscaldamento_Modo    "Modo riscaldamento" (gMapDb, thermostatGroup, gTermostato) ["Control", "Mode"] 	{ ga="thermostatMode" } //Riscaldamento automatico (1) o manuale (3) o disabilitato (2)
+Number Riscaldamento_Man_SP "SetPoint Manuale [%.1f °C]" <temperature> (gMapDb, gTermostato) ["Setpoint", "Temperature"]  //SetPoint manuale riscaldamento
+Number Riscaldamento_Auto_SP "SetPoint Auto [%.1f °C]" <temperature> (gMapDb, thermostatGroup, gTermostato) ["Setpoint", "Temperature"] {ga="thermostatTemperatureSetpoint" [roomHint="Corridoio"]}
+Number Riscaldamento_HvAC "Riscadamento GAS/GAS+ENE" <switch> (gTermostato) ["Control", "Mode"] {stateDescription="" [options="0=GAS ONLY, 1=GAS+ENE"]} //Riscaldamento con o senza condizionatori
 DateTime RiscaldamentoStart
 Number Riscaldamento_AwayTimer "Away Timer per Riscaldamento"
 Switch Away_check "Controllo se away è attivo"
 
 // --- HVAC (condizionatori inverno/estate) ---
-Number HvACMode  "HVAC Inverno/Estate"    <temperature>  (gMapDb, gCorridor)
-String HvACWinterMode    "HVAC Modo condizionamento Invernale"    <temperature>  (gMapDb, gCorridor) 	//Condizionamento automatico o manuale o disabilitato
-String HvACSummerMode    "HVAC Modo condizionamento Estate"    <temperature>  (gMapDb, gCorridor) 
+Number HvACMode  "HVAC Inverno/Estate"    <temperature> (gMapDb, gTermostato) ["Control", "Mode"]
+String HvACWinterMode    "HVAC Modo condizionamento Invernale"    <temperature> (gMapDb, gTermostato) ["Control", "Mode"] 	//Condizionamento automatico o manuale o disabilitato
+String HvACSummerMode    "HVAC Modo condizionamento Estate"    <temperature> (gMapDb, gTermostato) ["Control", "Mode"] 
 Number:Temperature HvACSetPointWinterAuto "HVAC SetPoint automatico Invernale" <temperature>
 Number:Temperature HvACSetPointWinterManual "HVAC SetPoint manuale Invernale" <temperature>
 Number:Temperature HvACSetPointSummerAuto "HVAC SetPoint automatico Estate" <temperature>

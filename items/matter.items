@@ -83,10 +83,10 @@ Dimmer SCD401_TempOffset_Raw "Offset Temperatura Raw Studio [%d]" (gSCD40)
 // ------------------------------------------------------------------------------
 // Questi item hanno valori intuitivi e gestiscono la conversione automatica
 
-Number:Length SCD401_Altitudine "Altitudine Studio [%d m]" <altitude> (gSCD40)
+Number:Length SCD401_Altitudine "Altitudine Studio [%d m]" <altitude> (gSCD40, gOfficeHVAC)
     ["Measurement"]
 
-Number:Temperature SCD401_TempOffset "Offset Temperatura Studio [%.2f °C]" <temperature_hot> (gSCD40)
+Number:Temperature SCD401_TempOffset "Offset Temperatura Studio [%.2f °C]" <temperature_hot> (gSCD40, gOfficeHVAC)
     ["Setpoint", "Temperature"]
 
 // ------------------------------------------------------------------------------
@@ -178,10 +178,10 @@ Dimmer SCD402_TempOffset_Raw "Offset Temperatura Raw Letto [%d]" (gSCD40)
 // ------------------------------------------------------------------------------
 // Questi item hanno valori intuitivi e gestiscono la conversione automatica
 
-Number:Length SCD402_Altitudine "Altitudine Letto [%d m]" <altitude> (gSCD40)
+Number:Length SCD402_Altitudine "Altitudine Letto [%d m]" <altitude> (gSCD40, gBedroom1HVAC)
     ["Measurement"]
 
-Number:Temperature SCD402_TempOffset "Offset Temperatura Letto [%.2f °C]" <temperature_hot> (gSCD40)
+Number:Temperature SCD402_TempOffset "Offset Temperatura Letto [%.2f °C]" <temperature_hot> (gSCD40, gBedroom1HVAC)
     ["Setpoint", "Temperature"]
 
 // ------------------------------------------------------------------------------

@@ -1,23 +1,23 @@
 // washer
-Switch                 Lavatrice_PowerState                                  "Power State"                        {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:power_state"}
-Contact                Lavatrice_DoorState                                   "Door State"                         {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:door_state"}
-String                 Lavatrice_OperationState                              "Operation State"                    {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:operation_state"}
-Switch                 Lavatrice_RemoteStartAllowanceState                   "Remote Start Allowance State"       {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:remote_start_allowance_state"}
-Switch                 Lavatrice_RemoteControlActiveState                    "Remote Control Activation State"    {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:remote_control_active_state"}
-Switch                 Lavatrice_LocalControlActiveState                     "Local Control Active State"         {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:local_control_active_state"}  
+Switch                 Lavatrice_PowerState                                  "Power State" (gLavatrice) ["Switch", "Power"]                        {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:power_state"}
+Contact                Lavatrice_DoorState                                   "Door State" (gLavatrice) ["Status", "OpenState"]                         {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:door_state"}
+String                 Lavatrice_OperationState                              "Operation State" (gLavatrice) ["Status"]                    {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:operation_state"}
+Switch                 Lavatrice_RemoteStartAllowanceState                   "Remote Start Allowance State" (gLavatrice) ["Status"]       {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:remote_start_allowance_state"}
+Switch                 Lavatrice_RemoteControlActiveState                    "Remote Control Activation State" (gLavatrice) ["Status"]    {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:remote_control_active_state"}
+Switch                 Lavatrice_LocalControlActiveState                     "Local Control Active State" (gLavatrice) ["Status"]         {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:local_control_active_state"}  
 
-String                 Lavatrice_SelectedProgramState                        "Selected Program"                   {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:selected_program_state"}
+String                 Lavatrice_SelectedProgramState                        "Selected Program" (gLavatrice) ["Control", "Mode"]                   {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:selected_program_state"}
 
-String                 Lavatrice_ActiveProgramState                          "Active Program"                     {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:active_program_state"}
+String                 Lavatrice_ActiveProgramState                          "Active Program" (gLavatrice) ["Status", "Mode"]                     {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:active_program_state"}
 
-Number:Time            Lavatrice_RemainingProgramTimeState                   "Remaining Program Time"             {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:remaining_program_time_state"}
-Number:Dimensionless   Lavatrice_ProgramProgressState                        "Progress State"                     {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:program_progress_state"}
+Number:Time            Lavatrice_RemainingProgramTimeState                   "Remaining Program Time" (gLavatrice) ["Status", "Duration"]             {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:remaining_program_time_state"}
+Number:Dimensionless   Lavatrice_ProgramProgressState                        "Progress State" (gLavatrice) ["Status", "Progress"]                     {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:program_progress_state"}
 
-String                 Lavatrice_LaundryCareWasherTemperature                "Temperature"                        {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:laundry_care_washer_temperature"}
+String                 Lavatrice_LaundryCareWasherTemperature                "Temperature" (gLavatrice) ["Control", "Temperature"]                        {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:laundry_care_washer_temperature"}
 
-String                 Lavatrice_LaundryCareWasherSpinSpeed                  "Spin Speed"                         {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:laundry_care_washer_spin_speed"}
-String                  Lavatrice_DryingTarget                                "Drying target"                      {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:dryer_drying_target"}
-String                  Lavatrice_ProgramAction                                 "Basic Control"                    {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:basic_actions_state"}
+String                 Lavatrice_LaundryCareWasherSpinSpeed                  "Spin Speed" (gLavatrice) ["Control", "Speed"]                         {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:laundry_care_washer_spin_speed"}
+String                  Lavatrice_DryingTarget                                "Drying target" (gLavatrice) ["Control"]                      {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:dryer_drying_target"}
+String                  Lavatrice_ProgramAction                                 "Basic Control" (gLavatrice) ["Control"]                    {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:basic_actions_state"}
 // String                 Lavatrice_LaundryCareWasherIdos1Level                 "i-Dos 1 Level"                      {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:laundry_care_washer_idos1_level"}
 // String                 Lavatrice_LaundryCareWasherIdos2Level                 "i-Dos 2 Level"                      {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:laundry_care_washer_idos2_level"}
 // Switch                 Lavatrice_LaundryCareWasherIdos1                      "i-Dos 1 State"                      {channel="homeconnect:washerdryer:api_bridge_at_home:lavatrice:laundry_care_washer_idos1"}

@@ -24,14 +24,14 @@ Switch FGS222_006_SwitchBinary2 "Luce Garage" <light> (gGarageLight) ["Switch", 
 Number  FGBS001_007_SceneNumber "Scene" {channel="zwave:device:1f2db33fb0:node7:scene_number"}
 Switch  FGBS001_007_SensorBinary1 "Stato Serranda Garage "  <blinds> (gGarageDoor) ["OpenState"] {channel="zwave:device:1f2db33fb0:node7:sensor_binary1", stateDescription="" [options="OFF=Chiusa, ON=Aperta"]}
 Switch  FGBS001_007_AlarmGeneral1 "Alarm1" {channel="zwave:device:1f2db33fb0:node7:alarm_general1"}
-Switch  FGBS001_007_SensorBinary2  "IR Garage" <motion> (gGarageMotionDetector) ["Alarm", "Presence"] {channel="zwave:device:1f2db33fb0:node7:sensor_binary2", stateDescription="" [options="OFF=NOMotion, ON=Motion"]}
+Switch  FGBS001_007_SensorBinary2  "IR Garage" <motion> (gGarageMotionDetector) ["Status", "Motion"] {channel="zwave:device:1f2db33fb0:node7:sensor_binary2", stateDescription="" [options="OFF=NOMotion, ON=Motion"]}
 Switch  FGBS001_007_AlarmGeneral2 "Alarm2" {channel="zwave:device:1f2db33fb0:node7:alarm_general2"}
 Number:Temperature  FGBS001_007_SensorTemperature3_DS1820  "Temperatura Universal Bynary Garage[%.1f °C]" <temperature> (gFibaro3, gInfluxdb) ["Measurement", "Temperature"] {channel="zwave:device:1f2db33fb0:node7:sensor_temperature3"} 
 
 //FGMS001 Motion Sensor, Corridoio
 Number:Temperature FGMS001_008_Temp "Temperatura Occhio[%.1f °C]" <temperature> (gLivingroomHVAC, gAvgTemperatura) ["Measurement", "Temperature"] {channel="zwave:device:1f2db33fb0:node8:sensor_temperature"}
-Number:Illuminance FGMS001_008_Lum "Luminosità Occhio [%.1f Lx]" <rgb> (gLivingroomLight) ["Measurement", "Light"] {channel="zwave:device:1f2db33fb0:node8:sensor_luminance"}
-Switch FGMS001_008_All "IR Occhio" <motion> (gLivingroomMotion) ["Status"] {channel="zwave:device:1f2db33fb0:node8:alarm_motion", stateDescription="" [options="OFF=NOMotion, ON=Motion"]}
+Number:Illuminance FGMS001_008_Lum "Luminosità Occhio [%.1f Lx]" <rgb> (gLivingroomMotion) ["Measurement", "Illuminance"] {channel="zwave:device:1f2db33fb0:node8:sensor_luminance"}
+Switch FGMS001_008_All "IR Occhio" <motion> (gLivingroomMotion) ["Status", "Motion"] {channel="zwave:device:1f2db33fb0:node8:alarm_motion", stateDescription="" [options="OFF=NOMotion, ON=Motion"]}
 Number FGMS001_008_Batt "Livello batteria Motion Occhio [%s %%]" <battery> (gLivingroomMotion, gBattery) ["Status", "Energy"] {channel="zwave:device:1f2db33fb0:node8:battery-level"}
 
 // // //FGWP102 Metered Wall Plug Switch
@@ -54,7 +54,7 @@ Switch FGS221_011_SwitchBinary2 "Lumetti Caneretta " {channel="zwave:device:1f2d
 
 //FGBS001 Universal Binary Sensor, Cameretta
 Number FGBS001_012_SceneNumber ""  {channel="zwave:device:1f2db33fb0:node12:scene_number"}
-Switch FGBS001_012_SensorBinary1 "IR Cameretta" <motion> (gBedroom2MotionDetector) ["Alarm", "Presence"] {channel="zwave:device:1f2db33fb0:node12:sensor_binary1", stateDescription="" [options="OFF=NOMotion, ON=Motion"]}
+Switch FGBS001_012_SensorBinary1 "IR Cameretta" <motion> (gBedroom2MotionDetector) ["Status", "Motion"] {channel="zwave:device:1f2db33fb0:node12:sensor_binary1", stateDescription="" [options="OFF=NOMotion, ON=Motion"]}
 Switch FGBS001_012_AlarmGeneral1 "" {channel="zwave:device:1f2db33fb0:node12:alarm_general1"}
 Switch FGBS001_012_SensorBinary2 "Tamper " <shield> {channel="zwave:device:1f2db33fb0:node12:sensor_binary2", stateDescription="" [options="OFF=Tamper, ON=OK"]}
 Switch FGBS001_012_AlarmGeneral2 "" {channel="zwave:device:1f2db33fb0:node12:alarm_general2"}
@@ -64,15 +64,15 @@ Number:Temperature OffSetTemperature3_DS1820 "Temperatura Cameretta [%.1f °C]" 
 //FGBS222 Smart Implant, IR Corridoio
 Number FGBS222_013_SensorTemperature "IR Temperatura corridoio [%.1f °C]" <temperature> {channel="zwave:device:1f2db33fb0:node13:sensor_temperature"}
 Switch FGBS222_013_Input1 "IR Tamper" <shield> {channel="zwave:device:1f2db33fb0:node13:alarm_burglar1", stateDescription="" [options="OFF=Tamper, ON=OK"]}
-Switch FGBS222_013_Input2 "IR Corridoio" <motion> (gCorridorMotionDetector) ["Status"] {channel="zwave:device:1f2db33fb0:node13:alarm_burglar2", stateDescription="" [options="OFF=NOMotion, ON=Motion"]}
+Switch FGBS222_013_Input2 "IR Corridoio" <motion> (gCorridorMotionDetector) ["Status", "Motion"] {channel="zwave:device:1f2db33fb0:node13:alarm_burglar2", stateDescription="" [options="OFF=NOMotion, ON=Motion"]}
 
 //FGR223 Roller Shutter, Pergotenda
 Rollershutter FGR223_014_BlindsControl "Pergotenda [%d %%]" <rollershutter> (gGardenBlind) ["OpenState"] {channel="zwave:device:1f2db33fb0:node14:blinds_control1"}
 Number:Power FGR223_014_MeterWatts  "Potenza istantanea"{channel="zwave:device:1f2db33fb0:node14:meter_watts1"}
 Number:Energy FGR223_014_MeterKwh  "Energia consumata"  {channel="zwave:device:1f2db33fb0:node14:meter_kwh1"}
 //Flag stato Pergotenda (persistiti su mapdb)
-Switch vFlagTendaAperta  "Pergotenda aperta" (gMapDb) ["Status"]
-Switch vFlagTendaChiusa  "Pergotenda chiusa" (gMapDb) ["Status"]
+Switch vFlagTendaAperta  "Pergotenda aperta" (gMapDb, gGardenBlind) ["Status"]
+Switch vFlagTendaChiusa  "Pergotenda chiusa" (gMapDb, gGardenBlind) ["Status"]
 // Automazione tenda (aperture_tapparelle.rules), persistiti su mapdb
 String vFaseTenda                       "Fase tenda [%s]" (gMapDb)
 Switch vTendaOverrideManuale            "Override manuale tenda" (gMapDb)

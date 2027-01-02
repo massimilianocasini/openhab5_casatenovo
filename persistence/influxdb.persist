@@ -22,7 +22,7 @@ Items
 	//gInfluxdb1* : strategy =  everyMinute, restoreOnStartup
 	// everyUpdate sostituito (04/11/2026): troppe scritture su SD -> timeout InfluxDB.
 	// everyChange + everyMinute mantiene grafici continui con al massimo ~1 scrittura/minuto per valori stabili.
-	gAvgTemperatura, gAvgPressione, gAvgUmidita, gAvgTemperatura*, gAvgUmidita*, gAvgPressione*, gInfluxdb*  : strategy = everyChange, everyMinute, restoreOnStartup
+	gAvgTemperatura, gAvgUmidita, gAvgTemperatura*, gAvgUmidita*, gInfluxdb*  : strategy = everyChange, everyMinute, restoreOnStartup
 	gBattery* : strategy = everyChange, restoreOnStartup
 	//gAvgUmidita* : strategy = everyMinute, restoreOnStartup
 	//gAvgPressione : strategy = everyMinute, restoreOnStartup

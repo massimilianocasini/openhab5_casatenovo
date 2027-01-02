@@ -166,6 +166,12 @@ when
     Item Prodino0_optoIn0 changed
 then
     if (!(newState instanceof Number)) return;
+    // All'avvio di openHAB, al ricaricamento dell'item o alla riconnessione del Prodino l'ingresso passa
+    // da NULL/UNDEF a 0: non è un disinserimento, quindi niente notifiche né apertura delle tapparelle
+    if ((previousState == NULL || previousState == UNDEF) && (newState as Number).intValue == 0) {
+        logInfo("Antifurto", "Antifurto disinserito all'avvio/riconnessione del Prodino, nessuna azione")
+        return;
+    }
     val boolean giorno = vFaseTapparelle.state.toString == "GIORNO"
 
     if ((newState as Number).intValue == 1) {
