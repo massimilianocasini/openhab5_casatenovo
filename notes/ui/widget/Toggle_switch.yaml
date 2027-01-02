@@ -1,0 +1,42 @@
+# Backup dall'interfaccia openHAB del 02/01/2027. Ripristino: incollare nella scheda Code di un nuovo widget
+uid: Toggle_switch
+tags: []
+props:
+  parameters:
+  - description: Title
+    label: Title
+    name: title
+    required: false
+    type: TEXT
+  - context: item
+    description: Switch
+    label: Switch
+    name: switch
+    required: false
+    type: TEXT
+timestamp: 2025-08-21T16:53:40.000+0200
+component: f7-card
+config:
+  noBorder: false
+  noShadow: true
+  outline: true
+  padding: true
+slots:
+  content:
+  - component: f7-row
+    slots:
+      default:
+      - component: f7-col
+        slots:
+          default:
+          - component: oh-button
+            config:
+              action: toggle
+              actionCommand: 'ON'
+              actionCommandAlt: 'OFF'
+              actionItem: =(props.switch)
+              color: '=(items[props.switch].state == "OFF") ? "gray" : "blue"'
+              iconColor: '=(items[props.switch].state == "OFF") ? "gray" : "blue"'
+              iconF7: power
+              text: =(props.title)
+              tooltip: ON/OFF

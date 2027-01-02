@@ -1,7 +1,8 @@
+# Backup dall'interfaccia openHAB del 02/01/2027. Ripristino: incollare nella scheda Code di un nuovo widget
 uid: sonos_single_speaker_control
 tags:
-- audio
 - multiroom
+- audio
 - sonos
 props:
   parameters:
@@ -45,7 +46,7 @@ props:
     name: item_mute
     required: false
     type: TEXT
-timestamp: Jan 11, 2026, 8:23:00 PM
+timestamp: 2026-12-26T13:03:10.000+0100
 component: f7-card
 config:
   style:
@@ -75,7 +76,7 @@ slots:
           - component: div
             config:
               style:
-                flex-shrink: 0
+                flex-shrink: 0.0
                 height: 44px
                 width: 44px
             slots:
@@ -83,7 +84,7 @@ slots:
               - component: f7-icon
                 config:
                   f7: =props.speaker_icon || 'speaker_2_fill'
-                  size: 22
+                  size: 22.0
                   style:
                     align-items: center
                     background: '#282828'
@@ -96,8 +97,8 @@ slots:
           - component: div
             config:
               style:
-                flex: 1
-                min-width: 0
+                flex: 1.0
+                min-width: 0.0
                 overflow: hidden
             slots:
               default:
@@ -113,7 +114,7 @@ slots:
                       style:
                         color: white
                         font-size: 14px
-                        font-weight: 600
+                        font-weight: 600.0
                       text: =props.speaker_name
                   - component: f7-chip
                     config:
@@ -140,8 +141,8 @@ slots:
               style:
                 align-items: center
                 display: flex
-                flex-shrink: 0
-                gap: 0
+                flex-shrink: 0.0
+                gap: 0.0
             slots:
               default:
               - component: oh-button
@@ -150,7 +151,7 @@ slots:
                   actionCommand: PREVIOUS
                   actionItem: =props.item_control
                   iconF7: backward_fill
-                  iconSize: 14
+                  iconSize: 14.0
                   round: true
                   style:
                     --f7-button-text-color: '#888'
@@ -163,7 +164,7 @@ slots:
                   actionCommand: '=items[props.item_state]?.state === ''PLAYING'' ? ''PAUSE'' : ''PLAY'''
                   actionItem: =props.item_control
                   iconF7: '=items[props.item_state]?.state === ''PLAYING'' ? ''pause_fill'' : ''play_fill'''
-                  iconSize: 18
+                  iconSize: 18.0
                   round: true
                   style:
                     --f7-button-text-color: '#1db954'
@@ -176,7 +177,7 @@ slots:
                   actionCommand: NEXT
                   actionItem: =props.item_control
                   iconF7: forward_fill
-                  iconSize: 14
+                  iconSize: 14.0
                   round: true
                   style:
                     --f7-button-text-color: '#888'
@@ -197,7 +198,7 @@ slots:
               actionCommand: '=items[props.item_mute]?.state === ''ON'' ? ''OFF'' : ''ON'''
               actionItem: =props.item_mute
               iconF7: '=items[props.item_mute]?.state === ''ON'' ? ''speaker_slash_fill'' : ''speaker_1_fill'''
-              iconSize: 12
+              iconSize: 12.0
               round: true
               style:
                 --f7-button-text-color: '=items[props.item_mute]?.state === ''ON'' ? ''#ff4757'' : ''#666'''
@@ -208,22 +209,22 @@ slots:
           - component: f7-icon
             config:
               f7: speaker_1_fill
-              size: 10
+              size: 10.0
               style:
                 color: '#555'
               visible: =!props.item_mute
           - component: oh-slider
             config:
               item: =props.item_volume
-              max: 100
-              min: 0
+              max: 100.0
+              min: 0.0
               style:
                 --f7-range-bar-active-bg-color: '#1db954'
                 --f7-range-bar-bg-color: '#333'
                 --f7-range-bar-size: 3px
                 --f7-range-knob-color: white
                 --f7-range-knob-size: 12px
-                flex: 1
+                flex: 1.0
           - component: Label
             config:
               style:
@@ -247,7 +248,7 @@ slots:
           - component: f7-icon
             config:
               f7: speaker_3_fill
-              size: 10
+              size: 10.0
               style:
                 color: '#555'
                 margin-right: 2px
@@ -257,7 +258,7 @@ slots:
               actionCommand: 'ON'
               actionItem: =props.item_standalone
               iconF7: speaker_1
-              iconSize: 9
+              iconSize: 9.0
               round: true
               small: true
               style:

@@ -1,0 +1,147 @@
+# Backup dall'interfaccia openHAB del 02/01/2027. Ripristino: incollare nella scheda Code di una nuova pagina layout
+uid: page_0ea7d1d3d3
+tags: []
+props:
+  parameters: []
+  parameterGroups: []
+timestamp: 2025-09-13T17:32:08.000+0200
+component: oh-layout-page
+config:
+  fixedType: canvas
+  gridEnable: true
+  label: condizionamento
+  layoutType: fixed
+  scale: false
+  screenHeight: 440.0
+  screenWidth: 780.0
+  showFullscreenIcon: true
+  sidebar: true
+slots:
+  canvas:
+  - component: oh-canvas-layer
+    config: {}
+    slots:
+      default:
+      - component: oh-canvas-item
+        config:
+          h: 60.0
+          w: 180.0
+          x: 580.0
+          y: 180.0
+        slots:
+          default:
+          - component: widget:Toggle_switch
+            config:
+              switch: DaikinACUnit_Power_Cameretta
+              title: Cameretta
+      - component: oh-canvas-item
+        config:
+          h: 80.0
+          w: 340.0
+          x: 220.0
+          y: 20.0
+        slots:
+          default:
+          - component: oh-clock-card
+            config:
+              outline: true
+              timeFontSize: 40px
+      - component: oh-canvas-item
+        config:
+          h: 120.0
+          w: 180.0
+          x: 20.0
+          y: 140.0
+        slots:
+          default:
+          - component: oh-label-card
+            config:
+              icon: oh:temperature
+              item: SonoOffT
+              outline: true
+              title: Temp Interna
+      - component: oh-canvas-item
+        config:
+          h: 60.0
+          w: 180.0
+          x: 580.0
+          y: 100.0
+        slots:
+          default:
+          - component: widget:Toggle_switch
+            config:
+              switch: DaikinACUnit_Power_Studio
+              title: Studio
+      - component: oh-canvas-item
+        config:
+          h: 60.0
+          w: 180.0
+          x: 580.0
+          y: 20.0
+        slots:
+          default:
+          - component: widget:Toggle_switch
+            config:
+              switch: DaikinACUnit_Power_Soggiorno
+              title: Soggiorno
+      - component: oh-canvas-item
+        config:
+          h: 60.0
+          w: 180.0
+          x: 580.0
+          y: 260.0
+        slots:
+          default:
+          - component: widget:Toggle_switch
+            config:
+              switch: DaikinACUnit_Power_Letto
+              title: Letto
+      - component: oh-canvas-item
+        config:
+          h: 60.0
+          w: 200.0
+          x: 280.0
+          y: 120.0
+        slots:
+          default:
+          - component: oh-label-card
+            config:
+              action: options
+              actionItem: gEqCondMode
+              actionOptions: AUTO=Auto,DEHUMIDIFIER=Deumidificatore,COLD=Freddo,HEAT=Caldo,FAN=Ventilazione
+              item: gEqCondMode
+              outline: true
+      - component: oh-canvas-item
+        config:
+          h: 100.0
+          w: 180.0
+          x: 20.0
+          y: 20.0
+        slots:
+          default:
+          - component: oh-label-card
+            config:
+              icon: oh:temperature
+              item: OneCallAPIweatherandforecast_Current_Temperature
+              outline: true
+              title: Temp Esterna
+      - component: oh-canvas-item
+        config:
+          h: 100.0
+          w: 200.0
+          x: 280.0
+          y: 200.0
+        slots:
+          default:
+          - component: oh-stepper-card
+            config:
+              item: gEqCondSetPoint
+              large: true
+              max: 29.0
+              min: 20.0
+              outline: true
+              step: 0.5
+              title: SetPoint ALL
+  default: []
+  grid: []
+  masonry: []

@@ -1,0 +1,138 @@
+# Backup dall'interfaccia openHAB del 02/01/2027. Ripristino: incollare nella scheda Code di una nuova pagina layout
+uid: page_199c939fb8
+tags: []
+props:
+  parameters: []
+  parameterGroups: []
+timestamp: 2026-09-28T19:19:22.000+0200
+component: oh-layout-page
+config:
+  fixedType: canvas
+  gridEnable: true
+  label: Tapparelle
+  layoutType: fixed
+  scale: false
+  screenHeight: 440.0
+  screenWidth: 780.0
+  sidebar: true
+slots:
+  canvas:
+  - component: oh-canvas-layer
+    config: {}
+    slots:
+      default:
+      - component: oh-canvas-item
+        config:
+          h: 120.0
+          w: 160.0
+          x: 600.0
+          y: 160.0
+        slots:
+          default:
+          - component: oh-label-card
+            config:
+              action: options
+              actionItem: TapparellaCameretta
+              actionOptions: UP=APRI, DOWN=CHIUDI
+              icon: oh:blinds
+              iconUseState: true
+              item: TapparellaCameretta
+              label: '=items.TapparellaCameretta.state == "0" ? "APERTA" : items.TapparellaCameretta.state == "100" ? "CHIUSA" : "SEMIAPERTA"'
+              title: Cameretta
+              vertical: true
+      - component: oh-canvas-item
+        config:
+          h: 120.0
+          w: 160.0
+          x: 600.0
+          y: 300.0
+        slots:
+          default:
+          - component: oh-label-card
+            config:
+              action: options
+              actionItem: TapparellaLetto
+              actionOptions: UP=APRI, DOWN=CHIUDI
+              icon: oh:blinds
+              iconUseState: true
+              item: TapparellaLetto
+              label: '=items.TapparellaLetto.state == "0" ? "APERTA" : items.TapparellaLetto.state == "100" ? "CHIUSA" : "SEMIAPERTA"'
+              title: Letto
+              vertical: true
+      - component: oh-canvas-item
+        config:
+          h: 140.0
+          w: 160.0
+          x: 40.0
+          y: 20.0
+        slots:
+          default:
+          - component: oh-label-card
+            config:
+              action: options
+              actionItem: TapparellaSoggiorno
+              actionOptions: UP=APRI, DOWN=CHIUDI
+              icon: oh:blinds
+              iconUseState: true
+              item: TapparellaSoggiorno
+              label: '=items.TapparellaSoggiorno.state == "0" ? "APERTA" : items.TapparellaSoggiorno.state == "100" ? "CHIUSA" : "SEMIAPERTA"'
+              title: Soggiorno
+              vertical: true
+      - component: oh-canvas-item
+        config:
+          h: 120.0
+          w: 160.0
+          x: 600.0
+          y: 20.0
+        slots:
+          default:
+          - component: oh-label-card
+            config:
+              action: options
+              actionCommand: UP
+              actionCommandAlt: DOWN
+              actionItem: TapparellaStudio
+              actionOptions: UP=APRI, DOWN=CHIUDI
+              icon: oh:blinds
+              iconUseState: true
+              item: TapparellaStudio
+              label: '=items.TapparellaStudio.state == "0" ? "APERTA" : items.TapparellaStudio.state == "100" ? "CHIUSA" : "SEMIAPERTA" '
+              title: Studio
+              vertical: true
+      - component: oh-canvas-item
+        config:
+          h: 140.0
+          w: 160.0
+          x: 40.0
+          y: 200.0
+        slots:
+          default:
+          - component: oh-label-card
+            config:
+              action: command
+              actionItem: FGR223_014_BlindsControl
+              icon: oh:blinds
+              iconUseState: true
+              item: TapparellaSoggiorno
+              label: '=items.FGR223_014_BlindsControl.state > "95" ? "Tnd APERTA" : items.FGR223_014_BlindsControl.state < "4" ? "Tnd CHIUSA" : "Tnd SEMIAPERTA"'
+              title: Tenda giardino
+              vertical: true
+      - component: oh-canvas-item
+        config:
+          h: 150.0
+          w: 200.0
+          x: 280.0
+          y: 60.0
+        slots:
+          default:
+          - component: oh-label-card
+            config:
+              action: options
+              actionItem: gTappparelle
+              actionOptions: UP=APRI, DOWN=CHIUDI
+              icon: oh:blinds
+              item: gTappparelle
+              label: Apri/Chiudi Gruppo
+  default: []
+  grid: []
+  masonry: []

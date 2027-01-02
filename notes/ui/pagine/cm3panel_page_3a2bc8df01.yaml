@@ -1,0 +1,253 @@
+# Backup dall'interfaccia openHAB del 02/01/2027. Ripristino: incollare nella scheda Code di una nuova pagina layout
+uid: page_3a2bc8df01
+tags: []
+props:
+  parameters: []
+  parameterGroups: []
+timestamp: 2026-12-26T14:46:11.000+0100
+component: oh-layout-page
+config:
+  fixedType: canvas
+  gridEnable: true
+  label: cm3panel
+  layoutType: fixed
+  scale: false
+  screenHeight: 440.0
+  screenWidth: 780.0
+  showFullscreenIcon: true
+  sidebar: true
+slots:
+  canvas:
+  - component: oh-canvas-layer
+    config: {}
+    slots:
+      default:
+      - component: oh-canvas-item
+        config:
+          h: 80.0
+          w: 200.0
+          x: 560.0
+          y: 260.0
+        slots:
+          default:
+          - component: oh-label-card
+            config:
+              fontSize: 20px
+              footer: Letto
+              icon: carbondioxide
+              item: SCD402_AirQuality
+      - component: oh-canvas-item
+        config:
+          h: 80.0
+          w: 200.0
+          x: 560.0
+          y: 340.0
+        slots:
+          default:
+          - component: oh-label-card
+            config:
+              icon: fire
+              iconUseState: true
+              item: FGS221_002_SwitchBinary2
+              outline: true
+      - component: oh-canvas-item
+        config:
+          h: 200.0
+          w: 180.0
+          x: 20.0
+          y: 20.0
+        slots:
+          default:
+          - component: oh-gauge-card
+            config:
+              bgColor: rgb(0,255,0)
+              border: true
+              borderBgColor: rgb(255,0,0)
+              disabled: false
+              item: SE5000_AggregateDayAutoconsumo
+              max: 100.0
+              min: 0.0
+              responsive: true
+              size: 120.0
+              title: Autoconsumo
+              type: circle
+      - component: oh-canvas-item
+        config:
+          h: 120.0
+          w: 180.0
+          x: 200.0
+          y: 100.0
+        slots:
+          default:
+          - component: oh-label-card
+            config:
+              actionAnalyzerChartType: day
+              fontSize: 30px
+              item: I_AC_Power_Value
+              outline: true
+              title: Produzione
+      - component: oh-canvas-item
+        config:
+          h: 120.0
+          w: 180.0
+          x: 380.0
+          y: 100.0
+        slots:
+          default:
+          - component: oh-label-card
+            config:
+              actionAnalyzerChartType: day
+              actionAnalyzerItems:
+              - Power_Used
+              fontSize: 30px
+              item: Power_Used
+              outline: true
+              style:
+                text-align: center
+              title: Assorbita
+      - component: oh-canvas-item
+        config:
+          h: 100.0
+          w: 180.0
+          x: 20.0
+          y: 220.0
+        slots:
+          default:
+          - component: oh-label-card
+            config:
+              fontSize: 20px
+              item: SE5000_AggregateDayConsumption
+              outline: true
+              title: Consumo odierno
+      - component: oh-canvas-item
+        config:
+          h: 100.0
+          w: 180.0
+          x: 200.0
+          y: 220.0
+        slots:
+          default:
+          - component: oh-label-card
+            config:
+              fontSize: 20px
+              item: SE5000_AggregateDayProduction
+              outline: true
+              title: Produz. odierna
+      - component: oh-canvas-item
+        config:
+          h: 100.0
+          w: 180.0
+          x: 20.0
+          y: 320.0
+        slots:
+          default:
+          - component: oh-label-card
+            config:
+              fontSize: 15px
+              item: Wallbox_Status
+              outline: true
+              title: Stato Carica WB
+      - component: oh-canvas-item
+        config:
+          h: 100.0
+          w: 180.0
+          x: 200.0
+          y: 320.0
+        slots:
+          default:
+          - component: oh-label-card
+            config:
+              fontSize: 20px
+              item: Wallbox_Limit
+              outline: true
+              title: Limite potenza WB
+      - component: oh-canvas-item
+        config:
+          h: 60.0
+          w: 200.0
+          x: 560.0
+          y: 140.0
+        slots:
+          default:
+          - component: widget:Toggle_switch
+            config:
+              switch: DaikinACUnit_Power_Cameretta
+              title: Cameretta
+      - component: oh-canvas-item
+        config:
+          h: 80.0
+          w: 360.0
+          x: 200.0
+          y: 20.0
+        slots:
+          default:
+          - component: oh-clock-card
+            config:
+              timeFontSize: 50px
+      - component: oh-canvas-item
+        config:
+          h: 100.0
+          w: 180.0
+          x: 380.0
+          y: 220.0
+        slots:
+          default:
+          - component: oh-label-card
+            config:
+              fontSize: 20px
+              item: SonoOffT
+              outline: true
+              title: Interna
+      - component: oh-canvas-item
+        config:
+          h: 60.0
+          w: 200.0
+          x: 560.0
+          y: 80.0
+        slots:
+          default:
+          - component: widget:Toggle_switch
+            config:
+              switch: DaikinACUnit_Power_Studio
+              title: Studio
+      - component: oh-canvas-item
+        config:
+          h: 60.0
+          w: 200.0
+          x: 560.0
+          y: 20.0
+        slots:
+          default:
+          - component: widget:Toggle_switch
+            config:
+              switch: DaikinACUnit_Power_Soggiorno
+              title: Soggiorno
+      - component: oh-canvas-item
+        config:
+          h: 60.0
+          w: 200.0
+          x: 560.0
+          y: 200.0
+        slots:
+          default:
+          - component: widget:Toggle_switch
+            config:
+              switch: DaikinACUnit_Power_Letto
+              title: Letto
+      - component: oh-canvas-item
+        config:
+          h: 100.0
+          w: 180.0
+          x: 380.0
+          y: 320.0
+        slots:
+          default:
+          - component: oh-label-card
+            config:
+              fontSize: 20px
+              item: OneCallAPIweatherandforecast_Current_Temperature
+              outline: true
+              title: Esterna
+  default: []
+  grid: []
+  masonry: []

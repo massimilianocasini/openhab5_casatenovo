@@ -1,0 +1,178 @@
+# Backup dall'interfaccia openHAB del 02/01/2027. Ripristino: incollare nella scheda Code di un nuovo widget
+uid: heating_control_widget_compact
+tags: []
+props:
+  parameters:
+  - context: item
+    label: Modalità Riscaldamento
+    name: item1
+    required: true
+    type: TEXT
+  - context: item
+    label: Stato Caldaia
+    name: item2
+    required: true
+    type: TEXT
+  - context: item
+    label: Tipo Riscaldamento
+    name: item3
+    required: true
+    type: TEXT
+  - context: item
+    label: Manual SetPoint
+    name: item4
+    required: true
+    type: TEXT
+  - context: item
+    label: Primo Sensore temperatura
+    name: item5
+    required: true
+    type: TEXT
+  - context: item
+    label: AUTO SetPoint
+    name: item6
+    required: true
+    type: TEXT
+timestamp: 2025-08-28T16:43:19.000+0200
+component: f7-card
+config:
+  title: Controllo Riscaldamento
+slots:
+  default:
+  - component: f7-row
+    config:
+      style:
+        display: flex
+        flex-wrap: wrap
+        gap: 8px
+        justify-content: space-between
+    slots:
+      default:
+      - component: f7-col
+        config:
+          large: 50.0
+          medium: 50.0
+          width: 100.0
+        slots:
+          default:
+          - component: oh-label-card
+            config:
+              action: options
+              actionItem: =props.item1
+              actionOptions: 1=Auto,2=Disattivo,3=Manuale
+              fontSize: 16px
+              icon: f7:thermometer
+              item: =props.item1
+              label: '=items[props.item1].state === ''1'' ? ''Auto'' : items[props.item1].state === ''2'' ? ''Disattivo'' : items[props.item1].state === ''3'' ? ''Manuale'' : ''Sconosciuta'''
+              style:
+                font-size: '=window.innerWidth < 768 ? ''12px'' : ''14px'''
+              title: Modalità
+      - component: f7-col
+        config:
+          large: 50.0
+          medium: 50.0
+          width: 100.0
+        slots:
+          default:
+          - component: f7-block
+            config:
+              style:
+                background-color: '=items[props.item2].state == ''ON'' ? ''red'' : ''transparent'''
+            slots:
+              default:
+              - component: oh-label-card
+                config:
+                  fontSize: 12px
+                  icon: f7:flame
+                  item: =props.item2
+                  style:
+                    background-color: transparent
+                    class: '=items[props.item2].state == ''ON'' ? ''red-text'' : ''black-text'''
+                    font-size: '=window.innerWidth < 768 ? ''12px'' : ''14px'''
+                  title: Stato Caldaia
+  - component: f7-row
+    config:
+      display: flex
+      flex-wrap: wrap
+      gap: 8px
+      justify-content: space-between
+    slots:
+      default:
+      - component: f7-col
+        config:
+          large: 50.0
+          medium: 50.0
+          width: 100.0
+        slots:
+          default:
+          - component: oh-label-card
+            config:
+              action: options
+              actionItem: =props.item3
+              actionOptions: 0=GAS,1=GAS+ELE
+              fontSize: 12px
+              icon: f7:wind
+              item: =props.item3
+              label: '=items[props.item3].state === ''0'' ? ''GAS'' : items[props.item3].state === ''1'' ? ''GAS+ELE'':''Sconosciuta'''
+              style:
+                font-size: '=window.innerWidth < 768 ? ''12px'' : ''14px'''
+              title: Tipo
+      - component: f7-col
+        config:
+          large: 50.0
+          medium: 50.0
+          width: 100.0
+        slots:
+          default:
+          - component: oh-stepper-card
+            config:
+              icon: f7:thermometer
+              item: =props.item4
+              max: 30.0
+              min: 15.0
+              step: 0.5
+              style:
+                font-size: '=window.innerWidth < 768 ? ''12px'' : ''14px'''
+              title: =props.item4
+              unit: °C
+  - component: f7-row
+    config:
+      style:
+        display: flex
+        flex-wrap: wrap
+        gap: 8px
+        justify-content: space-between
+    slots:
+      default:
+      - component: f7-col
+        config:
+          large: 50.0
+          medium: 50.0
+          width: 100.0
+        slots:
+          default:
+          - component: oh-label-card
+            config:
+              fontSize: 16px
+              icon: f7:thermometer
+              item: =props.item5
+              style:
+                font-size: '=window.innerWidth < 768 ? ''12px'' : ''14px'''
+              title: =props.item5
+              trendItem: =props.item5
+      - component: f7-col
+        config:
+          large: 50.0
+          medium: 50.0
+          width: 100.0
+        slots:
+          default:
+          - component: oh-label-card
+            config:
+              fontSize: 16px
+              icon: f7:thermometer
+              item: =props.item6
+              style:
+                font-size: '=window.innerWidth < 768 ? ''12px'' : ''14px'''
+              title: =props.item6
+              trendItem: =props.item6
