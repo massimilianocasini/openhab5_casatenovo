@@ -516,7 +516,7 @@ pages:
                   header: Sensore acqua Bagno Vasca
                   item: WaterSensorBagnoVascaAcqua
                   'on': 'true'
-              - component: widget:pergotenda_blinds_widget
+              - component: widget:casa_pergotenda
                 config:
                   item: FGR223_014_BlindsControl
   casa_dettaglio_sistema:

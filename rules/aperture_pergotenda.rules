@@ -10,11 +10,11 @@ then
     if (pos <= SOGLIA_APERTA && vFlagTendaAperta.state != ON) {
         vFlagTendaAperta.postUpdate(ON)
         vFlagTendaChiusa.postUpdate(OFF)
-        NotificaTelegram.sendCommand("Pergotenda chiusa, telo avvolto (" + pos + "%)")
+        NotificaTelegram.sendCommand("Pergotenda aperta, telo esposto al sole (" + pos + "%)")
     } else if (pos >= SOGLIA_CHIUSA && vFlagTendaChiusa.state != ON) {
         vFlagTendaChiusa.postUpdate(ON)
         vFlagTendaAperta.postUpdate(OFF)
-        NotificaTelegram.sendCommand("Pergotenda aperta, telo esposto al sole (" + pos + "%)")
+        NotificaTelegram.sendCommand("Pergotenda chiusa, telo avvolto (" + pos + "%)")
     } else if (pos > SOGLIA_APERTA && pos < SOGLIA_CHIUSA) {
         vFlagTendaAperta.postUpdate(OFF)
         vFlagTendaChiusa.postUpdate(OFF)

@@ -206,7 +206,7 @@ widgets:
           title: Pergotenda
           icon: f7:umbrella
           iconColor: gray
-          after: '=Number.parseFloat(items.FGR223_014_BlindsControl.state) <= 10 ? ''Chiusa'' : Number.parseFloat(items.FGR223_014_BlindsControl.state) >= 90 ? ''Aperta'' : Number.parseFloat(items.FGR223_014_BlindsControl.state) >= 0 ? ''Semi-aperta'' : ''Sconosciuto'''
+          after: '=Number.parseFloat(items.FGR223_014_BlindsControl.state) <= 10 ? ''Aperta'' : Number.parseFloat(items.FGR223_014_BlindsControl.state) >= 90 ? ''Chiusa'' : Number.parseFloat(items.FGR223_014_BlindsControl.state) >= 0 ? ''Semi-aperta'' : ''Sconosciuto'''
           action: navigate
           actionPage: page:casa_dettaglio_sicurezza
       - component: oh-list-item
@@ -217,3 +217,137 @@ widgets:
           after: '=(items.Prodino0_optoIn2.state === ''1'') ? ''MANCANZA'' : (items.Prodino0_optoIn2.state === ''0'') ? ''Presente'' : ''Sconosciuto'''
           action: navigate
           actionPage: page:casa_dettaglio_sicurezza
+  # Copia di pergotenda_blinds_widget con dicitura corretta: 0 = aperta, 100 = chiusa
+  casa_pergotenda:
+    tags:
+    - casa
+    props:
+      parameters:
+        item:
+          label: Rollershutter Item
+          description: Rollershutter Item (es. FGR223_014_BlindsControl)
+          type: TEXT
+          context: item
+          required: true
+        title:
+          label: Titolo Widget
+          description: Titolo da visualizzare nel widget
+          type: TEXT
+          default: Pergotenda
+          required: false
+        step:
+          label: Passo Slider
+          description: Incremento dello slider (es. 5, 10)
+          type: INTEGER
+          default: '5'
+          required: false
+        autoItem:
+          label: Item movimento automatico
+          description: Switch che attiva/disattiva il movimento automatico (es. vTendaAutomatica)
+          type: TEXT
+          default: vTendaAutomatica
+          context: item
+          required: false
+    component: f7-card
+    config:
+      outline: true
+      title: =props.title
+    slots:
+      default:
+      - component: f7-row
+        config:
+          class:
+          - justify-content-center
+          - margin-top-half
+        slots:
+          default:
+          - component: Label
+            config:
+              style:
+                color: '= (items[props.item].state <= 10) ? "red" : (items[props.item].state >= 90) ? "green" : "orange"'
+                font-size: 18px
+                font-weight: bold
+              text: '= (items[props.item].state <= 10) ? "Aperta" : (items[props.item].state >= 90) ? "Chiusa" : "Semi-aperta"'
+      - component: f7-row
+        config:
+          class:
+          - margin-left
+          - margin-right
+          - margin-bottom-half
+        slots:
+          default:
+          - component: oh-slider
+            config:
+              item: =props.item
+              label: true
+              max: 100.0
+              min: 0.0
+              releaseOnly: true
+              step: =props.step
+              style:
+                width: 100%
+              unit: '%'
+      - component: f7-segmented
+        config:
+          class:
+          - margin-half
+          style:
+            --f7-button-border-radius: 4px
+            --f7-button-padding-horizontal: 0px
+        slots:
+          default:
+          - component: oh-button
+            config:
+              action: command
+              actionCommand: '0'
+              actionItem: =props.item
+              iconF7: arrow_up
+              iconSize: 15px
+              outline: true
+              style:
+                --f7-button-border-color: var(--f7-card-outline-border-color)
+                --f7-button-border-width: 1px
+              text: Apri
+          - component: oh-button
+            config:
+              action: command
+              actionCommand: '50'
+              actionItem: =props.item
+              iconF7: pause
+              iconSize: 15px
+              outline: true
+              style:
+                --f7-button-border-color: var(--f7-card-outline-border-color)
+                --f7-button-border-width: 1px
+              text: 50%
+          - component: oh-button
+            config:
+              action: command
+              actionCommand: '100'
+              actionItem: =props.item
+              iconF7: arrow_down
+              iconSize: 15px
+              outline: true
+              style:
+                --f7-button-border-color: var(--f7-card-outline-border-color)
+                --f7-button-border-width: 1px
+              text: Chiudi
+      - component: f7-row
+        config:
+          class:
+          - align-items-center
+          - justify-content-space-between
+          - margin-left
+          - margin-right
+          - margin-bottom-half
+        slots:
+          default:
+          - component: Label
+            config:
+              style:
+                color: '=(items[props.autoItem || "vTendaAutomatica"].state == "OFF") ? "red" : "green"'
+                font-weight: bold
+              text: '=(items[props.autoItem || "vTendaAutomatica"].state == "OFF") ? "Automatico: DISATTIVO" : "Automatico: ATTIVO"'
+          - component: oh-toggle
+            config:
+              item: =props.autoItem || "vTendaAutomatica"
