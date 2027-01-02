@@ -1,0 +1,898 @@
+# Pagina cm3panel (pannello 780x440) e versione precedente cm3panel_old
+version: 1
+widgets:
+  cm3panel_cruscotto:
+    tags:
+    - casa
+    component: div
+    config:
+      style:
+        width: 780px
+        height: 440px
+        padding: 12px
+        box-sizing: border-box
+        text-align: left
+        background: '#101214'
+        display: grid
+        grid-template-columns: 556px 190px
+        gap: 10px
+    slots:
+      default:
+      - component: div
+        config:
+          style:
+            display: grid
+            grid-template-rows: 88px 196px 112px
+            gap: 10px
+        slots:
+          default:
+          - component: div
+            config:
+              style:
+                background: '#1b1f23'
+                border-radius: 14px
+                padding: 0 16px
+                box-sizing: border-box
+                overflow: hidden
+                display: grid
+                grid-template-columns: 170px 1fr 1fr 1.25fr
+                align-items: center
+                gap: 8px
+            slots:
+              default:
+              - component: oh-clock-card
+                config:
+                  timeFormat: HH:mm
+                  timeFontSize: 50px
+                  timeFontWeight: '500'
+                  noBorder: true
+                  noShadow: true
+                  style:
+                    margin: 0 0 0 -16px
+                    background: transparent
+                    color: '#f2f4f5'
+                    --f7-card-content-padding-horizontal: 0px
+                    --f7-card-content-padding-vertical: 0px
+              - component: div
+                config:
+                  style: {}
+                slots:
+                  default:
+                  - component: Label
+                    config:
+                      text: Interna
+                      style:
+                        font-size: 14px
+                        color: '#a9b2b9'
+                        font-weight: '400'
+                        white-space: nowrap
+                        line-height: '1.25'
+                  - component: Label
+                    config:
+                      text: '=(!items.SonoOffT.state || [''-'',''NULL'',''UNDEF''].includes(items.SonoOffT.state)) ? ''–'' : (items.SonoOffT.displayState || items.SonoOffT.state)'
+                      style:
+                        font-size: 26px
+                        color: '#f2f4f5'
+                        font-weight: '500'
+                        white-space: nowrap
+                        line-height: '1.25'
+              - component: div
+                config:
+                  style: {}
+                slots:
+                  default:
+                  - component: Label
+                    config:
+                      text: Esterna
+                      style:
+                        font-size: 14px
+                        color: '#a9b2b9'
+                        font-weight: '400'
+                        white-space: nowrap
+                        line-height: '1.25'
+                  - component: Label
+                    config:
+                      text: '=(!items.OneCallAPIweatherandforecast_Current_Temperature.state || [''-'',''NULL'',''UNDEF''].includes(items.OneCallAPIweatherandforecast_Current_Temperature.state)) ? ''–'' : (items.OneCallAPIweatherandforecast_Current_Temperature.displayState || items.OneCallAPIweatherandforecast_Current_Temperature.state)'
+                      style:
+                        font-size: 26px
+                        color: '#f2f4f5'
+                        font-weight: '500'
+                        white-space: nowrap
+                        line-height: '1.25'
+              - component: div
+                config:
+                  style: {}
+                slots:
+                  default:
+                  - component: Label
+                    config:
+                      text: Aria Letto
+                      style:
+                        font-size: 14px
+                        color: '#a9b2b9'
+                        font-weight: '400'
+                        white-space: nowrap
+                        line-height: '1.25'
+                  - component: Label
+                    config:
+                      text: '=(!items.SCD402_AirQuality.state || [''-'',''NULL'',''UNDEF''].includes(items.SCD402_AirQuality.state)) ? ''–'' : (items.SCD402_AirQuality.displayState || items.SCD402_AirQuality.state)'
+                      style:
+                        font-size: 19px
+                        color: '=[''1'',''2''].includes(items.SCD402_AirQuality.state) ? ''#5fd08a'' : items.SCD402_AirQuality.state === ''3'' ? ''#f6b73c'' : [''4'',''5'',''6''].includes(items.SCD402_AirQuality.state) ? ''#ff7b6b'' : ''#a9b2b9'''
+                        font-weight: '500'
+                        white-space: nowrap
+                        line-height: '1.25'
+          - component: div
+            config:
+              style:
+                background: '#1b1f23'
+                border-radius: 14px
+                padding: 0 16px
+                box-sizing: border-box
+                overflow: hidden
+                display: grid
+                grid-template-columns: 170px 1fr 1fr
+                align-items: center
+                gap: 14px
+            slots:
+              default:
+              - component: f7-gauge
+                config:
+                  type: circle
+                  size: 164
+                  value: '=Number.parseFloat(items.SE5000_AggregateDayAutoconsumo.displayState) >= 0 ? Math.min(Number.parseFloat(items.SE5000_AggregateDayAutoconsumo.displayState) / 100, 1) : 0'
+                  borderWidth: 13
+                  borderColor: '#5fd08a'
+                  borderBgColor: '#2d343a'
+                  valueText: '=Number.parseFloat(items.SE5000_AggregateDayAutoconsumo.displayState) >= 0 ? Math.round(Number.parseFloat(items.SE5000_AggregateDayAutoconsumo.displayState)) + ''%'' : ''–'''
+                  valueFontSize: 34
+                  valueFontWeight: 500
+                  valueTextColor: '#f2f4f5'
+                  labelText: Autoconsumo
+                  labelFontSize: 13
+                  labelTextColor: '#a9b2b9'
+              - component: div
+                config:
+                  style: {}
+                slots:
+                  default:
+                  - component: f7-icon
+                    config:
+                      f7: sun_max_fill
+                      size: 30
+                      style:
+                        color: '#f6b73c'
+                  - component: Label
+                    config:
+                      text: Produzione
+                      style:
+                        font-size: 14px
+                        color: '#a9b2b9'
+                        font-weight: '400'
+                        white-space: nowrap
+                        line-height: '1.25'
+                        margin-top: 4px
+                  - component: Label
+                    config:
+                      text: '=(!items.I_AC_Power_Value.state || [''-'',''NULL'',''UNDEF''].includes(items.I_AC_Power_Value.state)) ? ''–'' : (items.I_AC_Power_Value.displayState || items.I_AC_Power_Value.state)'
+                      style:
+                        font-size: 34px
+                        color: '#f2f4f5'
+                        font-weight: '500'
+                        white-space: nowrap
+                        line-height: '1.25'
+                  - component: div
+                    config:
+                      style:
+                        display: flex
+                        gap: 6px
+                        align-items: baseline
+                    slots:
+                      default:
+                      - component: Label
+                        config:
+                          text: Oggi
+                          style:
+                            font-size: 14px
+                            color: '#a9b2b9'
+                            font-weight: '400'
+                            white-space: nowrap
+                            line-height: '1.25'
+                      - component: Label
+                        config:
+                          text: '=(!items.SE5000_AggregateDayProduction.state || [''-'',''NULL'',''UNDEF''].includes(items.SE5000_AggregateDayProduction.state)) ? ''–'' : (items.SE5000_AggregateDayProduction.displayState || items.SE5000_AggregateDayProduction.state)'
+                          style:
+                            font-size: 18px
+                            color: '#f2f4f5'
+                            font-weight: '500'
+                            white-space: nowrap
+                            line-height: '1.25'
+              - component: div
+                config:
+                  style: {}
+                slots:
+                  default:
+                  - component: f7-icon
+                    config:
+                      f7: house_fill
+                      size: 30
+                      style:
+                        color: '#62b5f0'
+                  - component: Label
+                    config:
+                      text: Assorbita
+                      style:
+                        font-size: 14px
+                        color: '#a9b2b9'
+                        font-weight: '400'
+                        white-space: nowrap
+                        line-height: '1.25'
+                        margin-top: 4px
+                  - component: Label
+                    config:
+                      text: '=(!items.Power_Used.state || [''-'',''NULL'',''UNDEF''].includes(items.Power_Used.state)) ? ''–'' : (items.Power_Used.displayState || items.Power_Used.state)'
+                      style:
+                        font-size: 34px
+                        color: '#f2f4f5'
+                        font-weight: '500'
+                        white-space: nowrap
+                        line-height: '1.25'
+                  - component: div
+                    config:
+                      style:
+                        display: flex
+                        gap: 6px
+                        align-items: baseline
+                    slots:
+                      default:
+                      - component: Label
+                        config:
+                          text: Oggi
+                          style:
+                            font-size: 14px
+                            color: '#a9b2b9'
+                            font-weight: '400'
+                            white-space: nowrap
+                            line-height: '1.25'
+                      - component: Label
+                        config:
+                          text: '=(!items.SE5000_AggregateDayConsumption.state || [''-'',''NULL'',''UNDEF''].includes(items.SE5000_AggregateDayConsumption.state)) ? ''–'' : (items.SE5000_AggregateDayConsumption.displayState || items.SE5000_AggregateDayConsumption.state)'
+                          style:
+                            font-size: 18px
+                            color: '#f2f4f5'
+                            font-weight: '500'
+                            white-space: nowrap
+                            line-height: '1.25'
+          - component: div
+            config:
+              style:
+                display: grid
+                grid-template-columns: 332px 214px
+                gap: 10px
+            slots:
+              default:
+              - component: div
+                config:
+                  style:
+                    background: '#1b1f23'
+                    border-radius: 14px
+                    padding: 0 16px
+                    box-sizing: border-box
+                    overflow: hidden
+                    display: flex
+                    align-items: center
+                    gap: 12px
+                slots:
+                  default:
+                  - component: f7-icon
+                    config:
+                      f7: car_fill
+                      size: 30
+                      style:
+                        color: '=items.Wallbox_Status.state === ''Charging'' ? ''#5fd08a'' : items.Wallbox_Status.state === ''Faulted'' ? ''#ff7b6b'' : ''#a9b2b9'''
+                  - component: div
+                    config:
+                      style:
+                        flex: '1'
+                        min-width: '0'
+                    slots:
+                      default:
+                      - component: Label
+                        config:
+                          text: Wallbox
+                          style:
+                            font-size: 14px
+                            color: '#a9b2b9'
+                            font-weight: '400'
+                            white-space: nowrap
+                            line-height: '1.25'
+                      - component: Label
+                        config:
+                          text: '=(!items.Wallbox_Status.state || [''-'',''NULL'',''UNDEF''].includes(items.Wallbox_Status.state)) ? ''–'' : (items.Wallbox_Status.displayState || items.Wallbox_Status.state)'
+                          style:
+                            font-size: 19px
+                            color: '#f2f4f5'
+                            font-weight: '500'
+                            white-space: nowrap
+                            line-height: '1.25'
+                            overflow: hidden
+                            text-overflow: ellipsis
+                  - component: div
+                    config:
+                      style: {}
+                    slots:
+                      default:
+                      - component: Label
+                        config:
+                          text: Limite
+                          style:
+                            font-size: 14px
+                            color: '#a9b2b9'
+                            font-weight: '400'
+                            white-space: nowrap
+                            line-height: '1.25'
+                      - component: Label
+                        config:
+                          text: '=(!items.Wallbox_Limit.state || [''-'',''NULL'',''UNDEF''].includes(items.Wallbox_Limit.state)) ? ''–'' : (items.Wallbox_Limit.displayState || items.Wallbox_Limit.state)'
+                          style:
+                            font-size: 26px
+                            color: '#f2f4f5'
+                            font-weight: '500'
+                            white-space: nowrap
+                            line-height: '1.25'
+              - component: div
+                config:
+                  style:
+                    background: '=items.FGS221_002_SwitchBinary2.state === ''ON'' ? ''#6b2f12'' : ''#1b1f23'''
+                    border-radius: 14px
+                    padding: 0 16px
+                    box-sizing: border-box
+                    overflow: hidden
+                    display: flex
+                    align-items: center
+                    gap: 12px
+                slots:
+                  default:
+                  - component: f7-icon
+                    config:
+                      f7: flame_fill
+                      size: 30
+                      style:
+                        color: '=items.FGS221_002_SwitchBinary2.state === ''ON'' ? ''#ffb27d'' : ''#a9b2b9'''
+                  - component: div
+                    config:
+                      style: {}
+                    slots:
+                      default:
+                      - component: Label
+                        config:
+                          text: Caldaia
+                          style:
+                            font-size: 14px
+                            color: '=items.FGS221_002_SwitchBinary2.state === ''ON'' ? ''#ffd9c2'' : ''#a9b2b9'''
+                            font-weight: '400'
+                            white-space: nowrap
+                            line-height: '1.25'
+                      - component: Label
+                        config:
+                          text: '=items.FGS221_002_SwitchBinary2.state === ''ON'' ? ''Accesa'' : items.FGS221_002_SwitchBinary2.state === ''OFF'' ? ''Spenta'' : ''Sconosciuto'''
+                          style:
+                            font-size: 19px
+                            color: '#f2f4f5'
+                            font-weight: '500'
+                            white-space: nowrap
+                            line-height: '1.25'
+      - component: div
+        config:
+          style:
+            display: grid
+            grid-template-rows: 22px 81px 81px 81px 81px
+            row-gap: 12px
+        slots:
+          default:
+          - component: Label
+            config:
+              text: Condizionatori
+              style:
+                font-size: 14px
+                color: '#a9b2b9'
+                font-weight: '400'
+                white-space: nowrap
+                line-height: '1.25'
+                padding-left: 4px
+          - component: oh-button
+            config:
+              action: toggle
+              actionItem: DaikinACUnit_Power_Soggiorno
+              actionCommand: 'ON'
+              actionCommandAlt: 'OFF'
+              style:
+                height: 81px
+                width: 190px
+                margin: '0'
+                padding: 0 16px
+                border-radius: 14px
+                justify-content: flex-start
+                text-align: left
+                text-transform: none
+                background: '=items.DaikinACUnit_Power_Soggiorno.state === ''ON'' ? ''#12476b'' : ''#1b1f23'''
+            slots:
+              default:
+              - component: div
+                config:
+                  style:
+                    display: flex
+                    align-items: center
+                    gap: 14px
+                slots:
+                  default:
+                  - component: f7-icon
+                    config:
+                      f7: power
+                      size: 28
+                      style:
+                        color: '=items.DaikinACUnit_Power_Soggiorno.state === ''ON'' ? ''#ffffff'' : ''#a9b2b9'''
+                  - component: div
+                    config:
+                      style: {}
+                    slots:
+                      default:
+                      - component: Label
+                        config:
+                          text: Soggiorno
+                          style:
+                            font-size: 18px
+                            color: '=items.DaikinACUnit_Power_Soggiorno.state === ''ON'' ? ''#ffffff'' : ''#f2f4f5'''
+                            font-weight: '500'
+                            white-space: nowrap
+                            line-height: '1.25'
+                      - component: Label
+                        config:
+                          text: '=items.DaikinACUnit_Power_Soggiorno.state === ''ON'' ? ''Acceso'' : items.DaikinACUnit_Power_Soggiorno.state === ''OFF'' ? ''Spento'' : ''Sconosciuto'''
+                          style:
+                            font-size: 14px
+                            color: '=items.DaikinACUnit_Power_Soggiorno.state === ''ON'' ? ''#cfe6f7'' : ''#a9b2b9'''
+                            font-weight: '400'
+                            white-space: nowrap
+                            line-height: '1.25'
+          - component: oh-button
+            config:
+              action: toggle
+              actionItem: DaikinACUnit_Power_Studio
+              actionCommand: 'ON'
+              actionCommandAlt: 'OFF'
+              style:
+                height: 81px
+                width: 190px
+                margin: '0'
+                padding: 0 16px
+                border-radius: 14px
+                justify-content: flex-start
+                text-align: left
+                text-transform: none
+                background: '=items.DaikinACUnit_Power_Studio.state === ''ON'' ? ''#12476b'' : ''#1b1f23'''
+            slots:
+              default:
+              - component: div
+                config:
+                  style:
+                    display: flex
+                    align-items: center
+                    gap: 14px
+                slots:
+                  default:
+                  - component: f7-icon
+                    config:
+                      f7: power
+                      size: 28
+                      style:
+                        color: '=items.DaikinACUnit_Power_Studio.state === ''ON'' ? ''#ffffff'' : ''#a9b2b9'''
+                  - component: div
+                    config:
+                      style: {}
+                    slots:
+                      default:
+                      - component: Label
+                        config:
+                          text: Studio
+                          style:
+                            font-size: 18px
+                            color: '=items.DaikinACUnit_Power_Studio.state === ''ON'' ? ''#ffffff'' : ''#f2f4f5'''
+                            font-weight: '500'
+                            white-space: nowrap
+                            line-height: '1.25'
+                      - component: Label
+                        config:
+                          text: '=items.DaikinACUnit_Power_Studio.state === ''ON'' ? ''Acceso'' : items.DaikinACUnit_Power_Studio.state === ''OFF'' ? ''Spento'' : ''Sconosciuto'''
+                          style:
+                            font-size: 14px
+                            color: '=items.DaikinACUnit_Power_Studio.state === ''ON'' ? ''#cfe6f7'' : ''#a9b2b9'''
+                            font-weight: '400'
+                            white-space: nowrap
+                            line-height: '1.25'
+          - component: oh-button
+            config:
+              action: toggle
+              actionItem: DaikinACUnit_Power_Cameretta
+              actionCommand: 'ON'
+              actionCommandAlt: 'OFF'
+              style:
+                height: 81px
+                width: 190px
+                margin: '0'
+                padding: 0 16px
+                border-radius: 14px
+                justify-content: flex-start
+                text-align: left
+                text-transform: none
+                background: '=items.DaikinACUnit_Power_Cameretta.state === ''ON'' ? ''#12476b'' : ''#1b1f23'''
+            slots:
+              default:
+              - component: div
+                config:
+                  style:
+                    display: flex
+                    align-items: center
+                    gap: 14px
+                slots:
+                  default:
+                  - component: f7-icon
+                    config:
+                      f7: power
+                      size: 28
+                      style:
+                        color: '=items.DaikinACUnit_Power_Cameretta.state === ''ON'' ? ''#ffffff'' : ''#a9b2b9'''
+                  - component: div
+                    config:
+                      style: {}
+                    slots:
+                      default:
+                      - component: Label
+                        config:
+                          text: Cameretta
+                          style:
+                            font-size: 18px
+                            color: '=items.DaikinACUnit_Power_Cameretta.state === ''ON'' ? ''#ffffff'' : ''#f2f4f5'''
+                            font-weight: '500'
+                            white-space: nowrap
+                            line-height: '1.25'
+                      - component: Label
+                        config:
+                          text: '=items.DaikinACUnit_Power_Cameretta.state === ''ON'' ? ''Acceso'' : items.DaikinACUnit_Power_Cameretta.state === ''OFF'' ? ''Spento'' : ''Sconosciuto'''
+                          style:
+                            font-size: 14px
+                            color: '=items.DaikinACUnit_Power_Cameretta.state === ''ON'' ? ''#cfe6f7'' : ''#a9b2b9'''
+                            font-weight: '400'
+                            white-space: nowrap
+                            line-height: '1.25'
+          - component: oh-button
+            config:
+              action: toggle
+              actionItem: DaikinACUnit_Power_Letto
+              actionCommand: 'ON'
+              actionCommandAlt: 'OFF'
+              style:
+                height: 81px
+                width: 190px
+                margin: '0'
+                padding: 0 16px
+                border-radius: 14px
+                justify-content: flex-start
+                text-align: left
+                text-transform: none
+                background: '=items.DaikinACUnit_Power_Letto.state === ''ON'' ? ''#12476b'' : ''#1b1f23'''
+            slots:
+              default:
+              - component: div
+                config:
+                  style:
+                    display: flex
+                    align-items: center
+                    gap: 14px
+                slots:
+                  default:
+                  - component: f7-icon
+                    config:
+                      f7: power
+                      size: 28
+                      style:
+                        color: '=items.DaikinACUnit_Power_Letto.state === ''ON'' ? ''#ffffff'' : ''#a9b2b9'''
+                  - component: div
+                    config:
+                      style: {}
+                    slots:
+                      default:
+                      - component: Label
+                        config:
+                          text: Letto
+                          style:
+                            font-size: 18px
+                            color: '=items.DaikinACUnit_Power_Letto.state === ''ON'' ? ''#ffffff'' : ''#f2f4f5'''
+                            font-weight: '500'
+                            white-space: nowrap
+                            line-height: '1.25'
+                      - component: Label
+                        config:
+                          text: '=items.DaikinACUnit_Power_Letto.state === ''ON'' ? ''Acceso'' : items.DaikinACUnit_Power_Letto.state === ''OFF'' ? ''Spento'' : ''Sconosciuto'''
+                          style:
+                            font-size: 14px
+                            color: '=items.DaikinACUnit_Power_Letto.state === ''ON'' ? ''#cfe6f7'' : ''#a9b2b9'''
+                            font-weight: '400'
+                            white-space: nowrap
+                            line-height: '1.25'
+pages:
+  page_3a2bc8df01:
+    component: oh-layout-page
+    config:
+      label: cm3panel
+      layoutType: fixed
+      fixedType: canvas
+      gridEnable: true
+      scale: false
+      screenWidth: 780
+      screenHeight: 440
+      showFullscreenIcon: true
+      sidebar: true
+    slots:
+      canvas:
+      - component: oh-canvas-layer
+        config: {}
+        slots:
+          default:
+          - component: oh-canvas-item
+            config:
+              x: 0
+              y: 0
+              w: 780
+              h: 440
+            slots:
+              default:
+              - component: widget:cm3panel_cruscotto
+                config: {}
+  cm3panel_old:
+    component: oh-layout-page
+    config:
+      fixedType: canvas
+      gridEnable: true
+      label: cm3panel_old
+      layoutType: fixed
+      scale: false
+      screenHeight: 440.0
+      screenWidth: 780.0
+      showFullscreenIcon: true
+      sidebar: false
+    slots:
+      canvas:
+      - component: oh-canvas-layer
+        config: {}
+        slots:
+          default:
+          - component: oh-canvas-item
+            config:
+              h: 80.0
+              w: 200.0
+              x: 560.0
+              y: 260.0
+            slots:
+              default:
+              - component: oh-label-card
+                config:
+                  fontSize: 20px
+                  footer: Letto
+                  icon: carbondioxide
+                  item: SCD402_AirQuality
+          - component: oh-canvas-item
+            config:
+              h: 80.0
+              w: 200.0
+              x: 560.0
+              y: 340.0
+            slots:
+              default:
+              - component: oh-label-card
+                config:
+                  icon: fire
+                  iconUseState: true
+                  item: FGS221_002_SwitchBinary2
+                  outline: true
+          - component: oh-canvas-item
+            config:
+              h: 200.0
+              w: 180.0
+              x: 20.0
+              y: 20.0
+            slots:
+              default:
+              - component: oh-gauge-card
+                config:
+                  bgColor: rgb(0,255,0)
+                  border: true
+                  borderBgColor: rgb(255,0,0)
+                  disabled: false
+                  item: SE5000_AggregateDayAutoconsumo
+                  max: 100.0
+                  min: 0.0
+                  responsive: true
+                  size: 120.0
+                  title: Autoconsumo
+                  type: circle
+          - component: oh-canvas-item
+            config:
+              h: 120.0
+              w: 180.0
+              x: 200.0
+              y: 100.0
+            slots:
+              default:
+              - component: oh-label-card
+                config:
+                  actionAnalyzerChartType: day
+                  fontSize: 30px
+                  item: I_AC_Power_Value
+                  outline: true
+                  title: Produzione
+          - component: oh-canvas-item
+            config:
+              h: 120.0
+              w: 180.0
+              x: 380.0
+              y: 100.0
+            slots:
+              default:
+              - component: oh-label-card
+                config:
+                  actionAnalyzerChartType: day
+                  actionAnalyzerItems:
+                  - Power_Used
+                  fontSize: 30px
+                  item: Power_Used
+                  outline: true
+                  style:
+                    text-align: center
+                  title: Assorbita
+          - component: oh-canvas-item
+            config:
+              h: 100.0
+              w: 180.0
+              x: 20.0
+              y: 220.0
+            slots:
+              default:
+              - component: oh-label-card
+                config:
+                  fontSize: 20px
+                  item: SE5000_AggregateDayConsumption
+                  outline: true
+                  title: Consumo odierno
+          - component: oh-canvas-item
+            config:
+              h: 100.0
+              w: 180.0
+              x: 200.0
+              y: 220.0
+            slots:
+              default:
+              - component: oh-label-card
+                config:
+                  fontSize: 20px
+                  item: SE5000_AggregateDayProduction
+                  outline: true
+                  title: Produz. odierna
+          - component: oh-canvas-item
+            config:
+              h: 100.0
+              w: 180.0
+              x: 20.0
+              y: 320.0
+            slots:
+              default:
+              - component: oh-label-card
+                config:
+                  fontSize: 15px
+                  item: Wallbox_Status
+                  outline: true
+                  title: Stato Carica WB
+          - component: oh-canvas-item
+            config:
+              h: 100.0
+              w: 180.0
+              x: 200.0
+              y: 320.0
+            slots:
+              default:
+              - component: oh-label-card
+                config:
+                  fontSize: 20px
+                  item: Wallbox_Limit
+                  outline: true
+                  title: Limite potenza WB
+          - component: oh-canvas-item
+            config:
+              h: 60.0
+              w: 200.0
+              x: 560.0
+              y: 140.0
+            slots:
+              default:
+              - component: widget:Toggle_switch
+                config:
+                  switch: DaikinACUnit_Power_Cameretta
+                  title: Cameretta
+          - component: oh-canvas-item
+            config:
+              h: 80.0
+              w: 360.0
+              x: 200.0
+              y: 20.0
+            slots:
+              default:
+              - component: oh-clock-card
+                config:
+                  timeFontSize: 50px
+          - component: oh-canvas-item
+            config:
+              h: 100.0
+              w: 180.0
+              x: 380.0
+              y: 220.0
+            slots:
+              default:
+              - component: oh-label-card
+                config:
+                  fontSize: 20px
+                  item: SonoOffT
+                  outline: true
+                  title: Interna
+          - component: oh-canvas-item
+            config:
+              h: 60.0
+              w: 200.0
+              x: 560.0
+              y: 80.0
+            slots:
+              default:
+              - component: widget:Toggle_switch
+                config:
+                  switch: DaikinACUnit_Power_Studio
+                  title: Studio
+          - component: oh-canvas-item
+            config:
+              h: 60.0
+              w: 200.0
+              x: 560.0
+              y: 20.0
+            slots:
+              default:
+              - component: widget:Toggle_switch
+                config:
+                  switch: DaikinACUnit_Power_Soggiorno
+                  title: Soggiorno
+          - component: oh-canvas-item
+            config:
+              h: 60.0
+              w: 200.0
+              x: 560.0
+              y: 200.0
+            slots:
+              default:
+              - component: widget:Toggle_switch
+                config:
+                  switch: DaikinACUnit_Power_Letto
+                  title: Letto
+          - component: oh-canvas-item
+            config:
+              h: 100.0
+              w: 180.0
+              x: 380.0
+              y: 320.0
+            slots:
+              default:
+              - component: oh-label-card
+                config:
+                  fontSize: 20px
+                  item: OneCallAPIweatherandforecast_Current_Temperature
+                  outline: true
+                  title: Esterna
+      default: []
+      grid: []
+      masonry: []

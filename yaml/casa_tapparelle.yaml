@@ -1,0 +1,402 @@
+# Pagina Tapparelle e tenda con i relativi widget, pensata per il pannello da 780x440
+version: 1
+widgets:
+  casa_tapparella:
+    tags:
+    - casa
+    props:
+      parameters:
+        item:
+          label: Tapparella
+          description: 'Item Rollershutter: gli item Status, IP e OverrideManuale sono ricavati dal nome'
+          type: TEXT
+          required: true
+          context: item
+        title:
+          label: Titolo
+          description: Nome della stanza
+          type: TEXT
+          required: true
+        gen1:
+          label: Shelly gen1
+          description: open/close indicano il movimento e non il fine corsa
+          type: BOOLEAN
+          required: false
+        notte:
+          label: Posizione notte
+          description: '% usata dalla chiusura notturna'
+          type: INTEGER
+          required: true
+        mattino:
+          label: Posizione mattino
+          description: '% dell''apertura mattutina, vuoto se non prevista'
+          type: INTEGER
+          required: false
+    component: f7-card
+    config:
+      outline: true
+      style:
+        margin: 0 4px 8px 4px
+    slots:
+      default:
+      - component: div
+        config:
+          style:
+            padding: 8px 12px
+        slots:
+          default:
+          - component: div
+            config:
+              style:
+                display: flex
+                align-items: center
+                justify-content: space-between
+                height: 28px
+                white-space: nowrap
+            slots:
+              default:
+              - component: Label
+                config:
+                  text: =props.title
+                  style:
+                    font-size: 16px
+                    font-weight: '600'
+              - component: Label
+                config:
+                  text: '=(items[props.item + ''IP''].state === ''OFF'') ? ''Non risponde'' : (items[props.item + ''Status''].state === (props.gen1 ? ''open'' : ''opening'')) ? ''In apertura…'' : (items[props.item + ''Status''].state === (props.gen1 ? ''close'' : ''closing'')) ? ''In chiusura…'' : (!props.gen1 && items[props.item + ''Status''].state === ''open'' ? 0 : !props.gen1 && items[props.item + ''Status''].state === ''close'' ? 100 : Number.parseFloat(items[props.item].state)) <= 3 ? ''Aperta'' : (!props.gen1 && items[props.item + ''Status''].state === ''open'' ? 0 : !props.gen1 && items[props.item + ''Status''].state === ''close'' ? 100 : Number.parseFloat(items[props.item].state)) >= 90 ? ''Chiusa'' : (!props.gen1 && items[props.item + ''Status''].state === ''open'' ? 0 : !props.gen1 && items[props.item + ''Status''].state === ''close'' ? 100 : Number.parseFloat(items[props.item].state)) >= 0 ? ''Chiusa al '' + Math.round((!props.gen1 && items[props.item + ''Status''].state === ''open'' ? 0 : !props.gen1 && items[props.item + ''Status''].state === ''close'' ? 100 : Number.parseFloat(items[props.item].state))) + ''%'' : ''Sconosciuto'''
+                  style:
+                    font-size: 16px
+                    font-weight: bold
+                    color: '=(items[props.item + ''IP''].state === ''OFF'') ? ''red'' : ((items[props.item + ''Status''].state === (props.gen1 ? ''open'' : ''opening'')) || (items[props.item + ''Status''].state === (props.gen1 ? ''close'' : ''closing''))) ? ''var(--f7-theme-color)'' : (!props.gen1 && items[props.item + ''Status''].state === ''open'' ? 0 : !props.gen1 && items[props.item + ''Status''].state === ''close'' ? 100 : Number.parseFloat(items[props.item].state)) <= 3 ? ''green'' : (!props.gen1 && items[props.item + ''Status''].state === ''open'' ? 0 : !props.gen1 && items[props.item + ''Status''].state === ''close'' ? 100 : Number.parseFloat(items[props.item].state)) >= 0 ? ''orange'' : ''gray'''
+          - component: div
+            config:
+              style:
+                height: 34px
+                padding: 0 8px
+            slots:
+              default:
+              - component: oh-slider
+                config:
+                  visible: =!(items.Prodino0_optoIn0.state !== '0')
+                  item: =props.item
+                  min: 0
+                  max: 100
+                  step: 5
+                  unit: '%'
+                  label: true
+                  releaseOnly: true
+                  style:
+                    width: 100%
+              - component: Label
+                config:
+                  visible: =(items.Prodino0_optoIn0.state !== '0')
+                  text: Antifurto inserito
+                  style:
+                    font-size: 14px
+                    color: orange
+          - component: div
+            config:
+              style:
+                display: grid
+                grid-template-columns: 1fr 1fr
+                gap: 8px
+                margin: 6px 0
+            slots:
+              default:
+              - component: oh-button
+                config:
+                  action: command
+                  actionItem: =props.item
+                  actionCommand: '0'
+                  outline: true
+                  iconF7: arrow_up
+                  iconSize: 18px
+                  text: Apri
+                  style:
+                    width: 100%
+                    height: 38px
+                    font-size: 16px
+                    margin: '0'
+                  actionConfirmation: '=(items.Prodino0_optoIn0.state !== ''0'') ? ''Antifurto inserito o stato sconosciuto: muovere le tapparelle può far suonare l\''allarme. Procedere?'' : '''''
+              - component: oh-button
+                config:
+                  action: command
+                  actionItem: =props.item
+                  actionCommand: '100'
+                  outline: true
+                  iconF7: arrow_down
+                  iconSize: 18px
+                  text: Chiudi
+                  style:
+                    width: 100%
+                    height: 38px
+                    font-size: 16px
+                    margin: '0'
+                  actionConfirmation: '=(items.Prodino0_optoIn0.state !== ''0'') ? ''Antifurto inserito o stato sconosciuto: muovere le tapparelle può far suonare l\''allarme. Procedere?'' : '''''
+              - component: oh-button
+                config:
+                  action: command
+                  actionItem: =props.item
+                  actionCommand: STOP
+                  outline: true
+                  iconF7: stop_fill
+                  iconSize: 18px
+                  text: Stop
+                  style:
+                    width: 100%
+                    height: 38px
+                    font-size: 16px
+                    margin: '0'
+              - component: oh-button
+                config:
+                  action: command
+                  actionItem: =props.item
+                  actionCommand: =props.notte.toString()
+                  outline: true
+                  iconF7: moon_fill
+                  iconSize: 18px
+                  text: Notte
+                  style:
+                    width: 100%
+                    height: 38px
+                    font-size: 16px
+                    margin: '0'
+                  actionConfirmation: '=(items.Prodino0_optoIn0.state !== ''0'') ? ''Antifurto inserito o stato sconosciuto: muovere le tapparelle può far suonare l\''allarme. Procedere?'' : '''''
+          - component: div
+            config:
+              style:
+                display: flex
+                align-items: center
+                justify-content: space-between
+                height: 28px
+                white-space: nowrap
+            slots:
+              default:
+              - component: Label
+                config:
+                  text: '=items[''v'' + props.item + ''OverrideManuale''].state === ''ON'' ? ''Comandata a mano'' : items.vFaseTapparelle.state === ''GIORNO'' ? ''Auto · stanotte al '' + props.notte + ''%'' : items.vFaseTapparelle.state === ''NOTTE'' ? ''Auto · '' + (props.mattino ? ''feriali apre al '' + props.mattino + ''%'' : ''al mattino resta chiusa'') : ''Fascia sconosciuta'''
+                  style:
+                    font-size: 14px
+                    opacity: '0.8'
+              - component: oh-button
+                config:
+                  visible: =items['v' + props.item + 'OverrideManuale'].state === 'ON'
+                  action: command
+                  actionItem: ='v' + props.item + 'OverrideManuale'
+                  actionCommand: 'OFF'
+                  text: Auto
+                  iconF7: arrow_counterclockwise
+                  iconSize: 14px
+                  outline: true
+                  style:
+                    font-size: 14px
+                    height: 26px
+                    padding: 0 8px
+  casa_tapparelle_tutte:
+    tags:
+    - casa
+    component: f7-card
+    config:
+      outline: true
+      style:
+        margin: 0 4px 8px 4px
+    slots:
+      default:
+      - component: div
+        config:
+          style:
+            padding: 8px 12px
+        slots:
+          default:
+          - component: div
+            config:
+              style:
+                display: flex
+                align-items: center
+                justify-content: space-between
+                height: 28px
+                white-space: nowrap
+            slots:
+              default:
+              - component: Label
+                config:
+                  text: Tutte
+                  style:
+                    font-size: 16px
+                    font-weight: '600'
+              - component: Label
+                config:
+                  text: '=items.vFaseTapparelle.state === ''GIORNO'' ? ''Fascia giorno'' : items.vFaseTapparelle.state === ''NOTTE'' ? ''Fascia notte'' : ''Fascia sconosciuta'''
+                  style:
+                    font-size: 16px
+                    font-weight: bold
+          - component: div
+            config:
+              style:
+                height: 34px
+            slots:
+              default:
+              - component: Label
+                config:
+                  text: '=items.Prodino_LWT.state === ''OFF'' ? ''Antifurto non raggiungibile'' : items.Prodino0_optoIn0.state === ''1'' ? ''Antifurto inserito'' : items.Prodino0_optoIn0.state === ''0'' ? ''Antifurto disinserito'' : ''Antifurto sconosciuto'''
+                  style:
+                    font-size: 14px
+                    color: '=items.Prodino0_optoIn0.state === ''0'' ? ''green'' : ''orange'''
+          - component: div
+            config:
+              style:
+                display: grid
+                grid-template-columns: 1fr 1fr
+                gap: 8px
+                margin: 6px 0
+            slots:
+              default:
+              - component: oh-button
+                config:
+                  action: command
+                  actionItem: Tapparelle
+                  actionCommand: UP
+                  outline: true
+                  iconF7: arrow_up
+                  iconSize: 18px
+                  text: Apri
+                  style:
+                    width: 100%
+                    height: 38px
+                    font-size: 16px
+                    margin: '0'
+                  actionConfirmation: '=(items.Prodino0_optoIn0.state !== ''0'') ? ''Antifurto inserito o stato sconosciuto: muovere le tapparelle può far suonare l\''allarme. Procedere?'' : '''''
+              - component: oh-button
+                config:
+                  action: command
+                  actionItem: Tapparelle
+                  actionCommand: DOWN
+                  outline: true
+                  iconF7: arrow_down
+                  iconSize: 18px
+                  text: Chiudi
+                  style:
+                    width: 100%
+                    height: 38px
+                    font-size: 16px
+                    margin: '0'
+                  actionConfirmation: '=(items.Prodino0_optoIn0.state !== ''0'') ? ''Antifurto inserito o stato sconosciuto: muovere le tapparelle può far suonare l\''allarme. Procedere?'' : '''''
+              - component: oh-button
+                config:
+                  action: command
+                  actionItem: Tapparelle
+                  actionCommand: STOP
+                  outline: true
+                  iconF7: stop_fill
+                  iconSize: 18px
+                  text: Stop
+                  style:
+                    width: 100%
+                    height: 38px
+                    font-size: 16px
+                    margin: '0'
+                    grid-column: 1 / 3
+          - component: div
+            config:
+              style:
+                display: flex
+                align-items: center
+                justify-content: space-between
+                height: 28px
+                white-space: nowrap
+            slots:
+              default:
+              - component: Label
+                config:
+                  text: '=((items.vTapparellaSoggiornoOverrideManuale.state === ''ON'' ? 1 : 0) + (items.vTapparellaStudioOverrideManuale.state === ''ON'' ? 1 : 0) + (items.vTapparellaLettoOverrideManuale.state === ''ON'' ? 1 : 0) + (items.vTapparellaCamerettaOverrideManuale.state === ''ON'' ? 1 : 0)) === 0 ? ''Tutte in automatico'' : ((items.vTapparellaSoggiornoOverrideManuale.state === ''ON'' ? 1 : 0) + (items.vTapparellaStudioOverrideManuale.state === ''ON'' ? 1 : 0) + (items.vTapparellaLettoOverrideManuale.state === ''ON'' ? 1 : 0) + (items.vTapparellaCamerettaOverrideManuale.state === ''ON'' ? 1 : 0)) + '' su 4 comandate a mano'''
+                  style:
+                    font-size: 14px
+                    opacity: '0.8'
+pages:
+  casa_tapparelle:
+    component: oh-layout-page
+    config:
+      label: Tapparelle e tenda
+      sidebar: true
+      order: '2'
+      icon: f7:rectangle_split_1x2
+    slots:
+      default:
+      - component: oh-block
+        config:
+          style:
+            margin-top: 8px
+            margin-bottom: '0'
+        slots:
+          default:
+          - component: oh-grid-row
+            config: {}
+            slots:
+              default:
+              - component: oh-grid-col
+                config:
+                  width: '100'
+                  medium: '33'
+                slots:
+                  default:
+                  - component: widget:casa_tapparelle_tutte
+                    config: {}
+              - component: oh-grid-col
+                config:
+                  width: '100'
+                  medium: '33'
+                slots:
+                  default:
+                  - component: widget:casa_tapparella
+                    config:
+                      item: TapparellaSoggiorno
+                      title: Soggiorno
+                      notte: 97
+                      gen1: false
+                      mattino: 50
+              - component: oh-grid-col
+                config:
+                  width: '100'
+                  medium: '33'
+                slots:
+                  default:
+                  - component: widget:casa_tapparella
+                    config:
+                      item: TapparellaStudio
+                      title: Studio
+                      notte: 92
+                      gen1: true
+                      mattino: 50
+              - component: oh-grid-col
+                config:
+                  width: '100'
+                  medium: '33'
+                slots:
+                  default:
+                  - component: widget:casa_pergotenda
+                    config:
+                      item: FGR223_014_BlindsControl
+              - component: oh-grid-col
+                config:
+                  width: '100'
+                  medium: '33'
+                slots:
+                  default:
+                  - component: widget:casa_tapparella
+                    config:
+                      item: TapparellaLetto
+                      title: Letto
+                      notte: 92
+                      gen1: true
+              - component: oh-grid-col
+                config:
+                  width: '100'
+                  medium: '33'
+                slots:
+                  default:
+                  - component: widget:casa_tapparella
+                    config:
+                      item: TapparellaCameretta
+                      title: Cameretta
+                      notte: 97
+                      gen1: false
